@@ -9,10 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>if(window.self!==window.top)document.documentElement.classList.add('embed');</script>
-<style>/* mode tersemat di e-modul: header & catatan kaki ditampilkan oleh halaman induk */
+<style>/* mode tersemat di E-Module: header & catatan kaki ditampilkan oleh halaman induk */
 .embed .top,.embed footer{display:none}
 @media (min-width:981px){.embed .layout{height:100vh;min-height:560px;padding-top:12px;padding-bottom:12px}}
 @media (max-width:980px){.embed .layout{padding-top:10px}}
+
+:focus-visible{outline:3px solid #1b2b29!important;outline-offset:2px!important}
 </style>
 <script type="importmap">
 { "imports": {
@@ -22,9 +24,9 @@
 </script>
 <style>
 :root{
-  --bg:#f5efe4; --bg2:#efe6d6; --ink:#2a2520; --ink2:#5e554b; --ink3:#8a7f72;
+  --bg:#faf9f5; --bg2:#f4eee2; --ink:#2a2520; --ink2:#5e554b; --ink3:#8a7f72;
   --glass:rgba(255,252,246,.62); --glass2:rgba(255,253,249,.82); --line:rgba(110,90,60,.15); --line2:rgba(110,90,60,.26);
-  --accent:#1f6f6a; --accent2:#e3efe9; --warm:#c8434f; --cool:#3a6fc4;
+  --accent:#0b6e66; --accent2:#e8f8f3; --warm:#e0605e; --cool:#5b8ee0;
   --r:18px; --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 12px 34px -18px rgba(70,50,20,.35);
 }
 *{box-sizing:border-box}
@@ -91,7 +93,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- panggung ---------- */
 .stage-shell{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px}
-.stage{position:relative;flex:1;min-height:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(80% 70% at 50% 42%,#fffdf8 0,#f7f1e6 55%,#efe6d6 100%);box-shadow:var(--shadow)}
+.stage{position:relative;flex:1;min-height:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(80% 70% at 50% 42%,#fffdf8 0,#f7f1e6 55%,#f4eee2 100%);box-shadow:var(--shadow)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;background:transparent}
 #gl:active{cursor:grabbing}
 .pseudo-full{position:fixed!important;inset:0;z-index:50;padding:10px;background:var(--bg)}
@@ -146,8 +148,8 @@ input[type=range]{width:96px;accent-color:var(--accent);margin:0 4px}
 .seg:hover::before{background:rgba(31,111,106,.25)}
 .track{position:relative;flex:1;height:24px;cursor:pointer;touch-action:none;outline:none}
 .track::before{content:"";position:absolute;left:0;right:0;top:50%;height:8px;margin-top:-4px;border-radius:99px;background:#ececef;border:1px solid #c8c8ce;box-sizing:border-box}
-.track-fill{position:absolute;left:0;top:50%;height:8px;margin-top:-4px;border-radius:99px;background:#2563eb;width:0}
-.track-thumb{position:absolute;left:0;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#2563eb;box-shadow:0 1px 4px rgba(0,0,0,.28)}
+.track-fill{position:absolute;left:0;top:50%;height:8px;margin-top:-4px;border-radius:99px;background:#0b6e66;width:0}
+.track-thumb{position:absolute;left:0;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#0b6e66;box-shadow:0 1px 4px rgba(0,0,0,.28)}
 .track:focus-visible .track-thumb,.track.drag .track-thumb{box-shadow:0 0 0 5px rgba(37,99,235,.2),0 1px 4px rgba(0,0,0,.28)}
 .count{font-size:12.5px;font-weight:650;color:var(--ink2);min-width:46px;text-align:center}
 /* tinggi tetap: penjelasan yang lebih panjang bergulir di dalam kotaknya sehingga layar 3D tidak berubah ukuran saat berganti fase */
@@ -167,7 +169,7 @@ input[type=range]{width:96px;accent-color:var(--accent);margin:0 4px}
 .cyc-legend>div{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .cyc-legend .cyc-note,.cyc-legend .cyc-hint{background:none;border:0;padding:0 4px;font-size:12.5px;color:var(--ink2)}
 .cyc-legend .cyc-hint{color:var(--accent);font-weight:600}
-.cp{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c8434f;border:2px solid #fff;box-shadow:0 0 0 1px #c8434f;vertical-align:-1px;margin-right:4px}
+.cp{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e0605e;border:2px solid #fff;box-shadow:0 0 0 1px #e0605e;vertical-align:-1px;margin-right:4px}
 .stage.cycle-on #labels,.stage.cycle-on #leaders,.stage.cycle-on .label-info,.stage.cycle-on .ploidy{display:none!important}
 @media (max-width:900px){.cyc-card{flex-direction:column;gap:10px}.cyc-card svg{width:100%;max-width:520px}.cycle-view{align-items:flex-start;padding-top:88px}}
 .procs{display:flex;flex-direction:column;min-height:0;overflow:hidden}
@@ -326,11 +328,11 @@ footer a{color:var(--accent)}
 .g-opts button{border:1px solid var(--line2);background:#fff;border-radius:9px;padding:6px 6px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--ink);line-height:1.25}
 .g-opts button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
 .g-opts button:disabled{cursor:default}
-.g-opts button.ok{background:#dcfce7;border-color:#86efac;color:#14532d}
+.g-opts button.ok{background:#e2f4ee;border-color:#5fa892;color:#0a4a3b}
 .g-opts button.bad{background:#fee2e2;border-color:#fca5a5;color:#7f1d1d}
 .g-fb{margin-top:8px;font-size:12.5px;line-height:1.45;border-radius:9px}
 .g-fb:not(:empty){padding:8px 10px}
-.g-fb.ok{background:#dcfce7;color:#14532d}.g-fb.bad{background:#fee2e2;color:#7f1d1d}
+.g-fb.ok{background:#e2f4ee;color:#0a4a3b}.g-fb.bad{background:#fee2e2;color:#7f1d1d}
 .g-row{display:flex;gap:6px;margin-top:8px}
 .g-row button{flex:1;border:1px solid var(--line2);background:#fff;border-radius:9px;padding:7px 6px;font-size:12.5px;font-weight:650;cursor:pointer}
 .g-row #gNext{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -341,6 +343,16 @@ footer a{color:var(--accent)}
 .guessing .play-group{opacity:.35;pointer-events:none}
 .guessing .proc-head{pointer-events:none}
 @media (max-width:980px){.guess{max-height:none}}
+
+/* ===== Tombol: latar putih secara default, warna muncul hanya saat kursor diarahkan ===== */
+.tb,.tb.play,.tb.play[aria-pressed="true"],.btn-show,.g-start,.g-row button,.li-actions button,.li-zoom,.g-opts button:not(.ok):not(.bad){background:#fff!important;color:var(--accent)!important;border:1px solid #b8d6cf!important;box-shadow:none!important}
+.tb:hover,.tb:focus-visible,.btn-show:hover:not(:disabled),.g-start:hover,.g-start:focus-visible,.g-row button:hover:not(:disabled),.li-actions button:hover:not(:disabled),.li-zoom:hover,.g-opts button:hover:not(:disabled):not(.ok):not(.bad){background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+.tb[aria-pressed="true"]:not(.play){box-shadow:inset 0 0 0 2px var(--accent)!important}
+.btn-show:disabled{opacity:.5}
+.ph.cur{background:#fff!important;color:var(--accent)!important;box-shadow:inset 0 0 0 2px var(--accent)}
+.ph.cur .num{background:var(--accent)!important;color:#fff!important}.ph.sub.cur .dot{background:var(--accent)!important}
+.ph:hover{background:var(--accent)!important;color:#fff!important}.ph:hover .num{background:rgba(255,255,255,.25)!important;color:#fff!important}.ph:hover .cnt{color:#fff!important}
+.tb:hover,.tb:focus-visible,.btn-show:hover:not(:disabled),.g-start:hover,.g-start:focus-visible,.g-row button:hover:not(:disabled),.li-actions button:hover:not(:disabled),.li-zoom:hover,.g-opts button:hover:not(:disabled):not(.ok):not(.bad),.ph:hover{background:#0b6e66!important;border-color:#0b6e66!important;color:#fff!important}
 </style>
 </head>
 <body>
@@ -873,16 +885,16 @@ const INTER = new Set(['siklus', 'interfase', 'g1', 's', 'g2']);
 // interfase dan mitosis: semua kromosom biru (meiosis tetap maternal/paternal untuk menunjukkan homolog & pindah silang)
 const MITO = new Set(['profase', 'prometafase', 'metafase', 'anafase', 'telofase', 'sitokinesis']);
 const blueAll = (ph) => INTER.has(ph) || MITO.has(ph);
-const COL_ORIG = '#3a6fc4', COL_COPY = '#3a6fc4';   // salinan DNA berwarna sama dengan kromatin asal
+const COL_ORIG = '#5b8ee0', COL_COPY = '#5b8ee0';   // salinan DNA berwarna sama dengan kromatin asal
 
 /* ======================================================================
    Kromosom: setiap lengan kromatid = serat DNA yang berpilin (shader GPU).
    cond = tingkat pemadatan (0 = kromatin tipis memanjang, 1 = kromosom metafase).
    ====================================================================== */
-const COL_M = new THREE.Color('#c8434f');   // maternal
-const COL_P = new THREE.Color('#3a6fc4');   // paternal
+const COL_M = new THREE.Color('#e0605e');   // maternal
+const COL_P = new THREE.Color('#5b8ee0');   // paternal
 // warna kromosom per model (model Kromosom & DNA memakai palet toska seperti ilustrasi)
-const MODEL_COLORS = { hewan: { m: '#c8434f', p: '#3a6fc4' }, tumbuhan: { m: '#c8434f', p: '#3a6fc4' }, kromosom: { m: '#2fa9b8', p: '#6c63d6' } };
+const MODEL_COLORS = { hewan: { m: '#e0605e', p: '#5b8ee0' }, tumbuhan: { m: '#e0605e', p: '#5b8ee0' }, kromosom: { m: '#2fa9b8', p: '#6c63d6' } };
 const ARMS = [{ up: 0.30, down: 0.40 }, { up: 0.25, down: 0.31 }, { up: 0.20, down: 0.25 }, { up: 0.15, down: 0.18 }];
 const R0 = 0.055;
 // kromatid saudara menyatu rapat (kohesin) sampai anafase: jarak pusat kecil & lengan hampir sejajar
@@ -2153,7 +2165,7 @@ const stage = $('#stage');
 const canvas = $('#gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-renderer.setClearColor('#f5efe4', 1);
+renderer.setClearColor('#faf9f5', 1);
 const scene = new THREE.Scene();
 scene.add(new THREE.HemisphereLight('#fffaf0', '#d9ccb4', 1.25));
 const dl = new THREE.DirectionalLight('#ffffff', 1.7); dl.position.set(4, 7, 6); scene.add(dl);
@@ -2538,10 +2550,10 @@ function arcPath(r0, r1, f0, f1) {
 // ikon sel: kromosom belum tereplikasi (satu batang), tereplikasi (bentuk X), atau dua sel anak
 function cellIcon(x, y, kind, r = 26) {
   const chrom = kind === 'single'
-    ? `<path d="M${x - 3},${y - 9} q4,9 0,18 M${x + 5},${y - 7} q-4,8 0,14" stroke="#3a6fc4" stroke-width="3" fill="none" stroke-linecap="round"/>`
-    : `<path d="M${x - 7},${y - 9} L${x + 7},${y + 9} M${x + 7},${y - 9} L${x - 7},${y + 9}" stroke="#3a6fc4" stroke-width="3.4" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="2.6" fill="#2b2733"/>`;
+    ? `<path d="M${x - 3},${y - 9} q4,9 0,18 M${x + 5},${y - 7} q-4,8 0,14" stroke="#5b8ee0" stroke-width="3" fill="none" stroke-linecap="round"/>`
+    : `<path d="M${x - 7},${y - 9} L${x + 7},${y + 9} M${x + 7},${y - 9} L${x - 7},${y + 9}" stroke="#5b8ee0" stroke-width="3.4" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="2.6" fill="#2b2733"/>`;
   if (kind === 'two') {
-    return `<g>${[-1, 1].map((s) => `<circle cx="${x + s * 15}" cy="${y}" r="${r * 0.62}" fill="#fff6ec" stroke="#e48c80" stroke-width="2"/><circle cx="${x + s * 15}" cy="${y}" r="${r * 0.3}" fill="#efe3fa" stroke="#9a6fc4" stroke-width="1.5"/><path d="M${x + s * 15 - 2},${y - 4} q3,4 0,8" stroke="#3a6fc4" stroke-width="2.2" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
+    return `<g>${[-1, 1].map((s) => `<circle cx="${x + s * 15}" cy="${y}" r="${r * 0.62}" fill="#fff6ec" stroke="#e48c80" stroke-width="2"/><circle cx="${x + s * 15}" cy="${y}" r="${r * 0.3}" fill="#efe3fa" stroke="#9a6fc4" stroke-width="1.5"/><path d="M${x + s * 15 - 2},${y - 4} q3,4 0,8" stroke="#5b8ee0" stroke-width="2.2" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
   }
   return `<g><circle cx="${x}" cy="${y}" r="${r}" fill="#fff6ec" stroke="#e48c80" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r * 0.62}" fill="#efe3fa" stroke="#9a6fc4" stroke-width="1.6"/>${chrom}</g>`;
 }
@@ -2562,7 +2574,7 @@ function cycleSVG() {
   const [cx2, cy2] = pol(RO + 8, 0.978), [kx, ky] = pol(RO + 46, 0.985);
   labels += `<path d="M${cx2},${cy2} L${kx},${ky + 6}" stroke="#a07a3a" stroke-width="1"/><text x="${kx}" y="${ky - 2}" text-anchor="middle" class="cyc-name" fill="#6b3008">Sitokinesis</text>`;
   // pita luar: INTERFASE dan FASE M, dengan panah searah jarum jam
-  ring += `<path d="${arcPath(RO + 8, RO + 26, 0.005, 0.865)}" fill="#1f6f6a" opacity=".9"/>`;
+  ring += `<path d="${arcPath(RO + 8, RO + 26, 0.005, 0.865)}" fill="#0b6e66" opacity=".9"/>`;
   ring += `<path d="${arcPath(RO + 8, RO + 26, 0.875, 0.995)}" fill="#c9862e" opacity=".95"/>`;
   ring += `<path id="cycArcI" d="M${pol(RO + 17, 0.18).join(',')} A${RO + 17},${RO + 17} 0 0 1 ${pol(RO + 17, 0.5).join(',')}" fill="none"/>`;
   ring += `<text class="cyc-band"><textPath href="#cycArcI" startOffset="50%" text-anchor="middle">INTERFASE</textPath></text>`;
@@ -2570,7 +2582,7 @@ function cycleSVG() {
   // titik kendali
   let cps = '';
   [[0.4, 'Titik kendali G1'], [0.87, 'Titik kendali G2'], [0.925, 'Titik kendali M']].forEach(([f], i) => {
-    const [x, y] = pol(RO - 4, f); cps += `<circle cx="${x}" cy="${y}" r="5.5" fill="#c8434f" stroke="#fff" stroke-width="2"/>`;
+    const [x, y] = pol(RO - 4, f); cps += `<circle cx="${x}" cy="${y}" r="5.5" fill="#e0605e" stroke="#fff" stroke-width="2"/>`;
   });
   // ikon sel di sekeliling roda
   const icons = [[0.2, 'single'], [0.54, 'double'], [0.78, 'double'], [0.96, 'two']].map(([f, k]) => { const [x, y] = pol(RO + 62, f); return cellIcon(x, y, k); }).join('');
@@ -2583,7 +2595,7 @@ function cycleThumb() {
   if (CYC_THUMB) return CYC_THUMB;
   let segs = '';
   for (const s of CYCLE) segs += `<path d="${arcPath(RI, RO, s.f0 + 0.004, s.f1 - 0.004)}" fill="${s.col}"/>`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 30 420 390"><rect x="70" y="30" width="420" height="390" fill="#f6efe2"/><path d="${arcPath(RO + 8, RO + 26, 0.005, 0.865)}" fill="#1f6f6a"/><path d="${arcPath(RO + 8, RO + 26, 0.875, 0.995)}" fill="#c9862e"/>${segs}<circle cx="${CX}" cy="${CY}" r="${RI - 4}" fill="#fffdf8"/></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 30 420 390"><rect x="70" y="30" width="420" height="390" fill="#f6efe2"/><path d="${arcPath(RO + 8, RO + 26, 0.005, 0.865)}" fill="#0b6e66"/><path d="${arcPath(RO + 8, RO + 26, 0.875, 0.995)}" fill="#c9862e"/>${segs}<circle cx="${CX}" cy="${CY}" r="${RI - 4}" fill="#fffdf8"/></svg>`;
   CYC_THUMB = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   return CYC_THUMB;
 }
@@ -2595,7 +2607,7 @@ function showCycle(on) {
     v.dataset.built = '1';
     v.innerHTML = `<div class="cyc-card">${cycleSVG()}
       <div class="cyc-legend">
-        <div><b style="color:#1f6f6a">Interfase</b> — sel tumbuh dan menyiapkan pembelahan: <b>G1</b> (pertumbuhan, satu kromatid per kromosom), <b>S</b> (replikasi DNA, terbentuk kromatid saudara), <b>G2</b> (persiapan pembelahan).</div>
+        <div><b style="color:#0b6e66">Interfase</b> — sel tumbuh dan menyiapkan pembelahan: <b>G1</b> (pertumbuhan, satu kromatid per kromosom), <b>S</b> (replikasi DNA, terbentuk kromatid saudara), <b>G2</b> (persiapan pembelahan).</div>
         <div><b style="color:#9a6114">Fase M</b> — <b>mitosis</b> membagi kromosom ke dua nukleus anak; <b>sitokinesis</b> membagi sitoplasma sehingga terbentuk dua sel anak yang masing-masing dapat memulai siklus baru.</div>
         <div class="cyc-note"><span class="cp"></span> Titik kendali (G1, G2, M) memeriksa kesiapan sel sebelum siklus berlanjut. Panjang busur hanya ilustratif.</div>
         <div class="cyc-hint">Klik bagian diagram untuk membuka fasenya pada model 3D.</div>
@@ -2681,7 +2693,7 @@ function renderDetail() {}
 
 
 /* ---------- tampilkan pada model ---------- */
-const markerMesh = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.2, 40), new THREE.MeshBasicMaterial({ color: '#1f6f6a', transparent: true, depthTest: false, side: THREE.DoubleSide }));
+const markerMesh = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.2, 40), new THREE.MeshBasicMaterial({ color: '#0b6e66', transparent: true, depthTest: false, side: THREE.DoubleSide }));
 markerMesh.renderOrder = 20; markerMesh.visible = false; scene.add(markerMesh);
 let marker = null;
 function showOnModel(id) {
@@ -2707,6 +2719,7 @@ function labelName(id) {
 }
 function selectLabel(id) {
   state.sel = id; state.focus = id;
+  if (id) { try { if (window.parent !== window) window.parent.postMessage({ vivaLabel: { track: state.track, id: String(id), fase: PHASE_NAME[state.phase] || '' } }, '*'); } catch (_) {} }
   document.querySelectorAll('.sl').forEach((b) => b.classList.toggle('on', b.dataset.id === id));
   if (id) { marker = { id, t: 0 }; markerMesh.visible = true; }
   else { marker = null; markerMesh.visible = false; }
@@ -2973,6 +2986,7 @@ function gAnswer(i) {
   const ok = i === G.ans; if (ok) G.score++;
   $('#gOpts').querySelectorAll('button').forEach((b, j) => { b.disabled = true; if (j === G.ans) b.className = 'ok'; else if (j === i) b.className = 'bad'; });
   const name = GUESS_SETS[G.ans][0];
+  try { if (window.parent !== window) window.parent.postMessage({ vivaGuess: { track: state.track, fase: name, jawab: GUESS_SETS[i][0], benar: ok, skor: G.score, total: G.total } }, '*'); } catch (_) {}
   $('#gFb').className = 'g-fb ' + (ok ? 'ok' : 'bad');
   $('#gFb').innerHTML = ok ? `<b>Tepat!</b> Ini fase ${name}. Penjelasannya ada di bawah layar.` : `<b>Belum tepat.</b> Ini fase ${name}. Baca penjelasannya di bawah layar, lalu coba soal berikutnya.`;
   $('#gScore').textContent = `${G.score}/${G.total}`;
@@ -2997,10 +3011,11 @@ $('#gStart').addEventListener('click', gStart);
 $('#gNext').addEventListener('click', gRound);
 $('#gStop').addEventListener('click', gStop);
 
-/* ---------- integrasi e-modul: terima perintah fase dari halaman induk ---------- */
+/* ---------- integrasi E-Module: terima perintah fase dari halaman induk ---------- */
 window.addEventListener('message', (e) => {
   const d = e.data || {};
   if (d.vivaPhase && ORDER[state.track].includes(d.vivaPhase)) { stopPlay(); setPhase(d.vivaPhase); }
+  if (d.vivaGetText) { try { window.parent.postMessage({ vivaText: [$('#phaseTitle').textContent.trim(), $('#explain').textContent.trim()].filter(Boolean) }, '*'); } catch (_) {} }
 });
 try { if (window.parent !== window) window.parent.postMessage({ vivaReady: state.track }, '*'); } catch (e) {}
 

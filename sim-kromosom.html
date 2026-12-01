@@ -9,18 +9,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>if(window.self!==window.top)document.documentElement.classList.add('embed');</script>
-<style>/* mode tersemat di e-modul: header & catatan kaki ditampilkan oleh halaman induk */
+<style>/* mode tersemat di E-Module: header & catatan kaki ditampilkan oleh halaman induk */
 .embed .top,.embed footer{display:none}
 .embed body{background:var(--bg)}
 .embed .layout{padding-top:16px}
 .embed .stage{height:560px;min-height:0}
 @media (max-width:980px){.embed .stage{height:440px}}
+
+:focus-visible{outline:3px solid #1b2b29!important;outline-offset:2px!important}
 </style>
 <style>
 :root{
-  --bg:#f5efe4; --bg2:#efe6d6; --ink:#2a2520; --ink2:#5e554b; --ink3:#8a7f72;
+  --bg:#faf9f5; --bg2:#f4eee2; --ink:#2a2520; --ink2:#5e554b; --ink3:#8a7f72;
   --glass:rgba(255,252,246,.62); --glass2:rgba(255,253,249,.82); --line:rgba(110,90,60,.15); --line2:rgba(110,90,60,.26);
-  --accent:#1f6f6a; --accent2:#e3efe9; --warm:#c8434f; --cool:#3a6fc4;
+  --accent:#0b6e66; --accent2:#e8f8f3; --warm:#e0605e; --cool:#5b8ee0;
   --r:18px; --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 12px 34px -18px rgba(70,50,20,.35);
 }
 *{box-sizing:border-box}
@@ -40,7 +42,7 @@ button{font:inherit;color:inherit}
 /* ---------- layout ---------- */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:16px;padding:0 22px 22px;max-width:1720px;margin:0 auto;align-items:start}
 .stage-shell{position:relative;min-width:0;display:flex;flex-direction:column;gap:10px}
-.stage{position:relative;height:min(72vh,740px);min-height:480px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(80% 70% at 50% 42%,#fffdf8 0,#f7f1e6 55%,#efe6d6 100%);box-shadow:var(--shadow);touch-action:none;user-select:none;cursor:grab}
+.stage{position:relative;height:min(72vh,740px);min-height:480px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(80% 70% at 50% 42%,#fffdf8 0,#f7f1e6 55%,#f4eee2 100%);box-shadow:var(--shadow);touch-action:none;user-select:none;cursor:grab}
 .stage:active{cursor:grabbing}
 .stage:fullscreen{height:100vh;border-radius:0}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -116,6 +118,33 @@ footer li{margin-bottom:4px}
   .cap{font-size:10.5px;padding:3px 10px}.cap b{font-size:11.5px}.cap .csub{display:none}
 }
 @media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
+
+/* ---------- penjelasan label di kanan atas layar utama (mengikuti simulasi mitosis/meiosis) ---------- */
+.label-info{position:absolute;right:16px;top:16px;width:min(340px,42%);max-height:calc(100% - 32px);display:flex;flex-direction:column;padding:12px 14px;border-radius:16px;z-index:4;font-size:13px;line-height:1.5;cursor:auto;transition:box-shadow .25s,opacity .25s}
+.label-info:not(.has){width:auto;max-width:260px;padding:5px 10px;font-size:11.5px;border-radius:999px;opacity:.92}
+.label-info.has{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 16px 38px -18px rgba(31,111,106,.55);border-color:rgba(31,111,106,.35)}
+.li-empty{display:flex;gap:6px;align-items:center;color:var(--ink2);white-space:nowrap}
+.li-empty svg{width:15px;height:15px;flex:none;color:var(--accent)}
+.li-head{display:flex;align-items:center;gap:8px}
+.li-dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 4px rgba(31,111,106,.15)}
+.li-head h3{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.01em;flex:1;min-width:0}
+.li-x{border:0;background:transparent;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink2);flex:none}
+.li-x:hover{background:rgba(110,90,60,.1);color:var(--ink)}
+.li-x svg{width:16px;height:16px}
+.li-fn{margin:4px 0 6px;font-weight:600;color:var(--accent);font-size:12.5px}
+.li-body{overflow:auto;min-height:0;flex:1;padding-right:4px;scrollbar-width:thin}
+.li-body p{margin:0 0 6px;color:var(--ink);text-align:left}
+@media (max-width:620px){.label-info.has{width:calc(100% - 24px);right:12px;top:12px;max-height:58%}.label-info:not(.has){right:12px;top:auto;bottom:12px}}
+
+/* ===== Tombol: latar putih secara default, warna muncul hanya saat kursor diarahkan ===== */
+.tb,.tb.play,.tb.play[aria-pressed="true"],.btn-show,.g-start,.g-row button,.li-actions button,.li-zoom,.g-opts button:not(.ok):not(.bad){background:#fff!important;color:var(--accent)!important;border:1px solid #b8d6cf!important;box-shadow:none!important}
+.tb:hover,.tb:focus-visible,.btn-show:hover:not(:disabled),.g-start:hover,.g-start:focus-visible,.g-row button:hover:not(:disabled),.li-actions button:hover:not(:disabled),.li-zoom:hover,.g-opts button:hover:not(:disabled):not(.ok):not(.bad){background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+.tb[aria-pressed="true"]:not(.play){box-shadow:inset 0 0 0 2px var(--accent)!important}
+.btn-show:disabled{opacity:.5}
+.ph.cur{background:#fff!important;color:var(--accent)!important;box-shadow:inset 0 0 0 2px var(--accent)}
+.ph.cur .num{background:var(--accent)!important;color:#fff!important}.ph.sub.cur .dot{background:var(--accent)!important}
+.ph:hover{background:var(--accent)!important;color:#fff!important}.ph:hover .num{background:rgba(255,255,255,.25)!important;color:#fff!important}.ph:hover .cnt{color:#fff!important}
+.tb:hover,.tb:focus-visible,.btn-show:hover:not(:disabled),.g-start:hover,.g-start:focus-visible,.g-row button:hover:not(:disabled),.li-actions button:hover:not(:disabled),.li-zoom:hover,.g-opts button:hover:not(:disabled):not(.ok):not(.bad),.ph:hover{background:#0b6e66!important;border-color:#0b6e66!important;color:#fff!important}
 </style>
 </head>
 <body>
@@ -138,6 +167,7 @@ footer li{margin-bottom:4px}
         <div class="crumb">Simulasi Virtual 3D</div>
         <h1>Struktur Kromosom</h1>
       </div>
+      <div class="label-info glass" id="detail" aria-live="polite"></div>
       <div class="nogl" id="nogl">Peramban ini tidak mendukung WebGL sehingga model 3D tidak dapat ditampilkan.</div>
     </section>
 
@@ -161,7 +191,6 @@ footer li{margin-bottom:4px}
       </div>
     </div>
 
-    <div class="det glass" id="detail" aria-live="polite"></div>
   </div>
 
   <aside class="panel glass" aria-label="Daftar bagian kromosom">
@@ -195,7 +224,7 @@ footer li{margin-bottom:4px}
 /* ===================== DATA BAGIAN ===================== */
 const Y0=-3.6, Y1=3.4, YC=0.9;
 const PARTS = {
-  kromosom:{name:"Kromosom", en:"Chromosome", color:"#3a6fc4",
+  kromosom:{name:"Kromosom", en:"Chromosome", color:"#5b8ee0",
     text:["Kromosom adalah struktur pembawa informasi genetik yang tersusun atas molekul DNA dan protein, terutama histon, yang bersama-sama membentuk kromatin. Selama interfase, kromatin berada dalam keadaan longgar; menjelang pembelahan, kromatin mengalami kondensasi sehingga kromosom tampak jelas di bawah mikroskop dan mencapai keadaan paling padat pada tahap metafase.",
           "Kedua model menggambarkan satu kromosom metafase yang telah bereplikasi, yang terdiri atas dua kromatid saudara yang dihubungkan oleh sentromer."],
     sel:null},
@@ -215,11 +244,11 @@ const PARTS = {
     text:["Lengan q adalah lengan kromosom yang lebih panjang dan terletak pada sisi sentromer yang berlawanan dengan lengan p. Huruf q dipilih karena merupakan huruf berikutnya setelah p dalam abjad Latin.",
           "Perbandingan panjang lengan p terhadap panjang seluruh kromosom (indeks sentromer) digunakan untuk menggolongkan kromosom dalam analisis kariotipe."],
     sel:{range:[-99,YC-0.42],ch:"all",telo:0,kin:0,cen:0}},
-  sentromer:{name:"Sentromer", en:"Centromere", color:"#1f6f6a",
+  sentromer:{name:"Sentromer", en:"Centromere", color:"#0b6e66",
     text:["Sentromer adalah daerah penyempitan primer (konstriksi primer) pada kromosom, tempat kedua kromatid saudara melekat paling erat. Sentromer tersusun atas sekuens DNA berulang dan protein khusus, antara lain CENP-A, yaitu varian histon H3 yang menandai lokasi sentromer.",
           "Letak sentromer membagi kromosom menjadi lengan p dan lengan q serta menjadi dasar penggolongan kromosom menjadi metasentrik, submetasentrik, akrosentrik, dan telosentrik."],
     sel:{range:[YC-0.42,YC+0.42],ch:"all",telo:0,kin:0,cen:1}},
-  kinetokor:{name:"Kinetokor", en:"Kinetochore", color:"#c8434f",
+  kinetokor:{name:"Kinetokor", en:"Kinetochore", color:"#e0605e",
     text:["Kinetokor adalah kompleks protein berlapis yang terbentuk pada daerah sentromer, satu pada setiap kromatid saudara dengan arah yang saling berlawanan. Kinetokor merupakan tempat melekatnya mikrotubulus benang spindel sehingga kromosom dapat digerakkan selama pembelahan sel.",
           "Kinetokor juga berperan dalam titik kendali perakitan spindel (spindle assembly checkpoint), yaitu mekanisme yang menunda dimulainya anafase hingga seluruh kromosom terikat dengan benar pada mikrotubulus dari kedua kutub."],
     sel:{range:[99,99],ch:"none",telo:0,kin:1,cen:0}},
@@ -347,7 +376,7 @@ void main(){
   float cen=1.0-smoothstep(0.18,0.42,abs(y-uYc));
   if(uMode<0.5){
     if(uStyle<0.5){
-      base=vec3(0.40,0.79,0.94);
+      base=vec3(0.56,0.81,0.92);
       base=mix(base,vec3(0.70,0.92,0.99),telo*0.45);
     } else {
       sem=1.0;
@@ -375,7 +404,7 @@ void main(){
     /* gaya ilustrasi: bayangan lembut, kilau tajam, tepi lebih gelap */
     float t=0.62+0.38*smoothstep(0.0,0.7,d);
     col=base*t+vec3(pow(max(dot(n,H),0.0),70.0)*0.65);
-    col=mix(col,vec3(0.13,0.46,0.70),smoothstep(0.62,0.97,fr)*0.85);
+    col=mix(col,vec3(0.32,0.60,0.72),smoothstep(0.62,0.97,fr)*0.7);
   } else {
     float sp=pow(max(dot(n,H),0.0),36.0)*0.3*(1.0-sem*0.7);
     col=base*(0.34+0.74*d+d2)+vec3(sp)+pow(fr,2.5)*0.25*vec3(0.9);
@@ -437,9 +466,25 @@ function resize(){
 window.addEventListener("resize",resize);resize();
 if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);
 
+/* geser tampilan model saat penjelasan label tampil di kanan atas, kembali ke tengah saat ditutup */
+const vOff={x:0,y:0,tx:0,ty:0};
+function targetOff(){
+  vOff.tx=0;vOff.ty=0;
+  const d=document.getElementById("detail");
+  if(!d||!d.classList.contains("has")||!W||!H)return;
+  const r=stage.getBoundingClientRect(),ir=d.getBoundingClientRect();
+  if(r.width>=700)vOff.tx=-(ir.width+28)/W;                                  // ke kiri, menjauhi panel kanan
+  else vOff.ty=-2*Math.min(r.height*0.3,(ir.bottom-r.top+12)/2)/H;         // layar sempit: ke bawah
+}
+function stepOff(dt){
+  const k=matchMedia("(prefers-reduced-motion: reduce)").matches?1:1-Math.exp(-dt*6);
+  vOff.x+=(vOff.tx-vOff.x)*k;vOff.y+=(vOff.ty-vOff.y)*k;
+  if(Math.abs(vOff.x-vOff.tx)<1e-4)vOff.x=vOff.tx;if(Math.abs(vOff.y-vOff.ty)<1e-4)vOff.y=vOff.ty;
+}
 function computeCam(){
   eye=[cam.tx,cam.ty+0.15,cam.dist];
-  PV=mul(persp(FOV,W/H,0.1,120),trans(-eye[0],-eye[1],-eye[2]));
+  const Pm=persp(FOV,W/H,0.1,120);Pm[8]=-vOff.x;Pm[9]=-vOff.y;
+  PV=mul(Pm,trans(-eye[0],-eye[1],-eye[2]));
   MODELS.forEach(M=>{M.mat=mul(trans(M.cx,0,0),mul(rotY(cam.yaw),rotX(cam.pitch)));});
 }
 function project(p){
@@ -485,15 +530,15 @@ function layoutOverlay(){
     const w=L.el.offsetWidth,x=cxScreen-w/2;
     L.el.style.left=x+"px";L.el.style.top=L.y+"px";
     const on=selected===L.part;L.el.classList.toggle("focus",on);
-    octx.strokeStyle=on?"#1f6f6a":"rgba(42,37,32,.55)";octx.lineWidth=on?1.7:1;
+    octx.strokeStyle=on?"#0b6e66":"rgba(42,37,32,.55)";octx.lineWidth=on?1.7:1;
     L.sides.forEach((pts,mi)=>{
       const sx=mi===0?x:x+w, ex=mi===0?sx-14:sx+14;
       pts.forEach(p=>{
         octx.beginPath();octx.moveTo(sx,L.y);octx.lineTo(ex,L.y);octx.lineTo(p[0],p[1]);octx.stroke();
         octx.beginPath();octx.arc(p[0],p[1],3.4,0,Math.PI*2);
-        octx.fillStyle=on?"#1f6f6a":"#fff";octx.fill();
-        octx.lineWidth=1.4;octx.strokeStyle=on?"#1f6f6a":"#2a2520";octx.stroke();
-        octx.lineWidth=on?1.7:1;octx.strokeStyle=on?"#1f6f6a":"rgba(42,37,32,.55)";
+        octx.fillStyle=on?"#0b6e66":"#fff";octx.fill();
+        octx.lineWidth=1.4;octx.strokeStyle=on?"#0b6e66":"#2a2520";octx.stroke();
+        octx.lineWidth=on?1.7:1;octx.strokeStyle=on?"#0b6e66":"rgba(42,37,32,.55)";
       });
     });
   });
@@ -509,6 +554,7 @@ function sliderToDist(v){return v>=40?DEF.dist*Math.pow(DMIN/DEF.dist,(v-40)/60)
 function frame(t){
   const dt=Math.min(0.05,(t-last)/1000);last=t;
   if(autoRot&&!dragging)cam.yaw+=dt*0.3;
+  targetOff();stepOff(dt);
   computeCam();
   if(gl){
     gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -590,15 +636,21 @@ ORDER.forEach(k=>{
 });
 function select(k){
   selected=k;
+  if(k){try{if(window.parent!==window)window.parent.postMessage({vivaLabel:{track:"kromosom",id:String(k),fase:""}},"*");}catch(e){}}
   document.querySelectorAll(".sl").forEach(el=>el.classList.toggle("on",el.dataset.k===k));
-  if(!k){detail.innerHTML="<p class='eyebrow'>Penjelasan Bagian</p><h2>Pilih salah satu bagian</h2><p>Klik label pada layar utama atau nama bagian pada panel Struktur untuk menyorot struktur yang dimaksud pada kedua model dan menampilkan penjelasannya.</p>";return;}
+  if(!k){detail.classList.remove("has");detail.innerHTML='<div class="li-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V4.5a1.5 1.5 0 0 1 3 0V10m0-1a1.5 1.5 0 0 1 3 0v4.5c0 3.6-2.4 6.5-6 6.5-2.6 0-4.1-1.3-5.4-3.3L4.3 13a1.4 1.4 0 0 1 2.3-1.6L9 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Klik label untuk melihat penjelasan</span></div>';return;}
   const P=PARTS[k];
-  detail.innerHTML="<p class='eyebrow'>Penjelasan Bagian</p><h2>"+P.name+"</h2><div class='en'>Istilah dalam bahasa Inggris: "+P.en+"</div>"+P.text.map(t=>"<p>"+t+"</p>").join("");
+  detail.classList.add("has");
+  detail.innerHTML='<div class="li-head"><span class="li-dot" style="background:'+P.color+'"></span><h3>'+P.name+'</h3><button class="li-x" type="button" aria-label="Tutup penjelasan" title="Tutup"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>'
+    +'<p class="li-fn">Istilah dalam bahasa Inggris: '+P.en+'</p><div class="li-body">'+P.text.map(t=>"<p>"+t+"</p>").join("")+'</div>';
+  detail.querySelector(".li-x").onclick=()=>select(null);
 }
-select("kromosom");
+["pointerdown","mousedown","touchstart","wheel","dblclick","contextmenu"].forEach(ev=>detail.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+select(null);
 
-/* ---------- integrasi e-modul: pilih bagian dari halaman induk & laporkan tinggi konten ---------- */
-window.addEventListener("message",e=>{const d=e.data||{};if(d.vivaPhase&&PARTS[d.vivaPhase])select(d.vivaPhase);});
+/* ---------- integrasi E-Module: pilih bagian dari halaman induk & laporkan tinggi konten ---------- */
+window.addEventListener("message",e=>{const d=e.data||{};if(d.vivaPhase&&PARTS[d.vivaPhase])select(d.vivaPhase);
+  if(d.vivaGetText){try{window.parent.postMessage({vivaText:Array.from(detail.querySelectorAll("h3,.li-fn,.li-body p,.li-empty span")).map(x=>x.textContent.trim()).filter(Boolean)},"*");}catch(_){}}});
 if(window.parent!==window){
   const postH=()=>{try{window.parent.postMessage({vivaHeight:Math.ceil(document.body.getBoundingClientRect().height)},"*");}catch(e){}};
   try{window.parent.postMessage({vivaReady:"kromosom"},"*");}catch(e){}
