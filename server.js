@@ -26,7 +26,7 @@ const crypto = require('crypto');
 const ROOT = __dirname;
 const DATA = path.join(ROOT, 'data-lokal');
 const KKM_DEFAULT = 75;
-const TOKEN_MS = 120000;
+const TOKEN_MS = 300000; // token berganti setiap 5 menit
 
 /* ---------------- penyimpanan ---------------- */
 if (!fs.existsSync(DATA)) fs.mkdirSync(DATA, { recursive: true });
@@ -34,6 +34,9 @@ const F = {
   config: path.join(DATA, 'pengaturan.json'),
   log: path.join(DATA, 'aktivitas.jsonl'),
   bank: path.join(DATA, 'bank-soal.json'),
+  kuis: path.join(DATA, 'bank-kuis.json'),
+  pa: path.join(DATA, 'perangkat-ajar.json'),
+  paDir: path.join(DATA, 'perangkat-ajar'),
   roster: path.join(DATA, 'daftar-siswa.json'),
 };
 function bacaJSON(f, d) { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } }
@@ -41,7 +44,8 @@ function tulisJSON(f, v) { const t = f + '.tmp'; fs.writeFileSync(t, JSON.string
 
 let CFG = Object.assign({
   passwordGuru: 'guru123', kkm: KKM_DEFAULT,
-  pretes: 'pretes123', postes: 'postes123', durasi: 75, maxPel: 3, jumlah: 0, mode: 'urut', tokenOn: false,
+  pretes: 'pretes123', postes: 'postes123', durasi: 75, maxPel: 3, jumlah: 0, mode: 'urut', tokenOn: true,
+  kuisJumlah: 0, kuisMode: 'urut',
   tokenSecret: '', alamatSiswa: '', port: 3000
 }, bacaJSON(F.config, {}));
 if (!CFG.tokenSecret) CFG.tokenSecret = crypto.randomUUID();
@@ -106,7 +110,8 @@ function cekTes(jenis, pw, token) {
   if (jenis !== 'pretes' && jenis !== 'postes') throw new Error('Jenis tes tidak dikenal');
   let viaToken = false;
   if (token) { try { cekToken(token); viaToken = true; } catch (e) { viaToken = false; } }
-  if (!viaToken && String(pw) !== String(CFG[jenis])) throw new Error('Password ' + jenis + ' salah. Tanyakan password kepada guru.');
+  // Password tes sudah tidak dipakai: tes dibuka dengan token (bila token diwajibkan guru).
+  if (!viaToken && CFG.tokenOn) throw new Error('Token salah atau sudah kedaluwarsa. Mintalah token terbaru kepada guru.');
   return { ok: true, durasi: CFG.durasi, maxPel: CFG.maxPel, kkm: CFG.kkm, jumlah: CFG.jumlah, mode: CFG.mode, tokenOn: !!CFG.tokenOn };
 }
 function setTes(b) {
@@ -125,6 +130,108 @@ function setBank(bank) {
   if (Array.isArray(bank) && bank.length > 200) throw new Error('Maksimal 200 soal');
   tulisJSON(F.bank, Array.isArray(bank) ? bank : []); return { ok: true, jumlahBank: Array.isArray(bank) ? bank.length : 0 };
 }
+// ---------- Bank soal KUIS (Kelola Kuis di Portal Guru) ----------
+function getKuis() { const bank = bacaJSON(F.kuis, null); return { ok: true, bank: Array.isArray(bank) && bank.length ? bank : null, jumlah: CFG.kuisJumlah || 0, mode: CFG.kuisMode || 'urut' }; }
+function setKuis(b) {
+  if (Array.isArray(b.bank)) { if (b.bank.length > 200) throw new Error('Maksimal 200 soal kuis'); tulisJSON(F.kuis, b.bank); }
+  const n = Math.round(Number(b.jumlah)); if (isFinite(n) && n >= 0 && n <= 200) CFG.kuisJumlah = n;
+  if (b.mode === 'urut' || b.mode === 'acak') CFG.kuisMode = b.mode;
+  simpanCfg(); return getKuis();
+}
+// ---------- Berkas guru: Modul Ajar (pa, disimpan di folder data-lokal/perangkat-ajar; khusus guru) & Bahan Ajar (ba, dibaca siswa) ----------
+const FILE_MAX = 25 * 1024 * 1024;
+const fDir = (k) => path.join(DATA, k === 'ba' ? 'bahan-ajar' : 'perangkat-ajar');
+const fIdx = (k) => path.join(DATA, k === 'ba' ? 'bahan-ajar.json' : 'perangkat-ajar.json');
+function fList(k) { const l = bacaJSON(fIdx(k), []); return Array.isArray(l) ? l : []; }
+function fUpload(k, b) {
+  const m = b.meta || {}, data = String(b.data || ''), url = k === 'ba' ? s(m.url || '', 600) : '';
+  if (!data && !url) throw new Error('Berkas kosong');
+  if (url && !/^https?:\/\//i.test(url)) throw new Error('Tautan harus diawali http:// atau https://');
+  const id = k + Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
+  let size = 0;
+  if (data) {
+    const buf = Buffer.from(data, 'base64'); if (buf.length > FILE_MAX) throw new Error('Berkas terlalu besar (maksimal 25 MB)');
+    if (!fs.existsSync(fDir(k))) fs.mkdirSync(fDir(k), { recursive: true });
+    fs.writeFileSync(path.join(fDir(k), id), buf); size = buf.length;
+  }
+  const meta = { id, judul: s(m.judul || m.nama || 'Berkas', 150), jenis: s(m.jenis || 'Lainnya', 60), ket: s(m.ket || '', 300), nama: s(m.nama || '', 150), tipe: s(m.tipe || '', 120), ukuran: size, waktu: new Date().toISOString(), oleh: s(m.oleh || '', 80) };
+  if (k === 'ba') { meta.hal = s(m.hal || 'materi', 20); if (url) meta.url = url; }
+  meta.topik = s(m.topik || 'Pembelahan Sel', 150);
+  const l = fList(k); l.push(meta); tulisJSON(fIdx(k), l); return { ok: true, item: meta };
+}
+function fGet(k, id) {
+  const meta = fList(k).find((x) => x.id === id); if (!meta) throw new Error('Berkas tidak ditemukan');
+  if (meta.url) return { ok: true, item: meta, data: '' };
+  return { ok: true, item: meta, data: fs.readFileSync(path.join(fDir(k), path.basename(meta.id))).toString('base64') };
+}
+function fDel(k, id) {
+  const l = fList(k), i = l.findIndex((x) => x.id === id); if (i < 0) throw new Error('Berkas tidak ditemukan');
+  try { fs.unlinkSync(path.join(fDir(k), path.basename(l[i].id))); } catch (e) {}
+  l.splice(i, 1); tulisJSON(fIdx(k), l); return { ok: true };
+}
+function fOrder(k, ids) { const l = fList(k); if (!Array.isArray(ids)) throw new Error('Urutan tidak valid'); l.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id)); tulisJSON(fIdx(k), l); return { ok: true }; }
+// Informasi Bahan Ajar (identitas, CP, TP, ATP) yang menentukan isi E-Module
+const fInfo = () => path.join(DATA, 'bahan-ajar-info.json');
+function getBahan() { return { ok: true, info: bacaJSON(fInfo(), null), items: fList('ba') }; }
+function setBahan(info) {
+  if (!info || typeof info !== 'object') throw new Error('Informasi bahan ajar tidak valid');
+  const o = {}; ['topik', 'penyusun', 'kurikulum', 'mapel', 'fase', 'kelas', 'materi', 'alokasi'].forEach((k) => { o[k] = s(info[k] || '', 150); });
+  ['cp', 'tp', 'atp', 'iktp'].forEach((k) => { o[k] = s(info[k] || '', 20000); }); o.bawaan = info.bawaan !== false; o.waktu = new Date().toISOString();
+  if (!o.topik) o.topik = o.materi || 'Pembelahan Sel';
+  tulisJSON(fInfo(), o); return { ok: true, info: o };
+}
+// Salin materi Bahan Ajar ke topik lain (dipakai "Simpan Sebagai Topik Pembelajaran")
+function fCopy(k, ids, topik) {
+  const l = fList(k), out = [];
+  (Array.isArray(ids) ? ids : []).forEach((id) => {
+    const it = l.find((x) => x.id === id); if (!it) return;
+    const nid = k + Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
+    if (!it.url) { try { fs.copyFileSync(path.join(fDir(k), path.basename(it.id)), path.join(fDir(k), nid)); } catch (e) { return; } }
+    const c = Object.assign({}, it, { id: nid, topik: s(topik, 150), waktu: new Date().toISOString() }); l.push(c); out.push(c);
+  });
+  tulisJSON(fIdx(k), l); return { ok: true, items: out };
+}
+// ---------- Database Topik Pembelajaran: satu catatan per topik (Pendahuluan, bahan ajar, bank kuis, bank tes) ----------
+const fTopik = () => path.join(DATA, 'topik-pembelajaran.json');
+function topikList(full) { const l = bacaJSON(fTopik(), []); return (Array.isArray(l) ? l : []).map((t) => full ? t : { nama: t.nama, waktu: t.waktu, ringkas: t.ringkas || {} }); }
+function topikGet(nama) { const t = bacaJSON(fTopik(), []).find((x) => x.nama === nama); if (!t) throw new Error('Topik pembelajaran tidak ditemukan'); return { ok: true, topik: t }; }
+function topikSave(t) {
+  if (!t || !String(t.nama || '').trim()) throw new Error('Nama topik pembelajaran wajib diisi');
+  const nama = s(String(t.nama).trim(), 150), l = bacaJSON(fTopik(), []);
+  const o = Object.assign({}, t, { nama, waktu: new Date().toISOString() });
+  const i = l.findIndex((x) => x.nama === nama); if (i >= 0) l[i] = o; else l.push(o);
+  if (JSON.stringify(l).length > 150e6) throw new Error('Database topik terlalu besar');
+  tulisJSON(fTopik(), l); return { ok: true, nama };
+}
+function topikDel(nama) { const l = bacaJSON(fTopik(), []).filter((x) => x.nama !== nama); tulisJSON(fTopik(), l); return { ok: true }; }
+// ---------- Database Bank Soal Tes: banyak bank soal bernama, masing-masing dengan topik dan jumlah soal ----------
+const fDBank = () => path.join(DATA, 'database-bank-soal.json');
+const dbRingkas = (x) => ({ id: x.id, nama: x.nama, topik: x.topik, jenis: x.jenis === 'kuis' ? 'kuis' : 'tes', untuk: x.untuk || '', jumlah: x.jumlah, jumlahUji: x.jumlahUji || 0, mode: x.mode || 'urut', sig: x.sig || '', waktu: x.waktu });
+function dbankList() { const l = bacaJSON(fDBank(), []); return { ok: true, items: (Array.isArray(l) ? l : []).map(dbRingkas) }; }
+function dbankGet(id) { const x = bacaJSON(fDBank(), []).find((y) => y.id === id); if (!x) throw new Error('Bank soal tidak ditemukan di database'); return { ok: true, bank: x }; }
+function dbankSave(bk) {
+  if (!bk || !String(bk.nama || '').trim()) throw new Error('Nama bank soal wajib diisi');
+  if (!Array.isArray(bk.soal) || !bk.soal.length) throw new Error('Bank soal masih kosong');
+  if (bk.soal.length > 500) throw new Error('Maksimal 500 soal per bank');
+  const l = bacaJSON(fDBank(), []), id = s(bk.id, 60) || ('db' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+  const o = { id, nama: s(String(bk.nama).trim(), 150), topik: s(bk.topik, 150), jenis: bk.jenis === 'kuis' ? 'kuis' : 'tes', untuk: ['pretes', 'postes'].includes(bk.untuk) ? bk.untuk : '', jumlah: bk.soal.length, jumlahUji: Math.max(0, Math.min(500, Math.round(+bk.jumlahUji) || 0)),
+    mode: bk.mode === 'acak' ? 'acak' : 'urut', sig: s(bk.sig, 40), soal: bk.soal, waktu: new Date().toISOString() };
+  const i = l.findIndex((x) => x.id === id); if (i >= 0) l[i] = o; else l.push(o);
+  if (JSON.stringify(l).length > 200e6) throw new Error('Database bank soal terlalu besar');
+  tulisJSON(fDBank(), l); return { ok: true, item: dbRingkas(o) };
+}
+function dbankRename(id, nama) {
+  nama = s(String(nama || '').trim(), 150); if (!nama) throw new Error('Nama bank soal wajib diisi');
+  const l = bacaJSON(fDBank(), []), x = l.find((y) => y.id === id); if (!x) throw new Error('Bank soal tidak ditemukan di database');
+  x.nama = nama; tulisJSON(fDBank(), l); return { ok: true, item: dbRingkas(x) };
+}
+function dbankMeta(id, o) {
+  const l = bacaJSON(fDBank(), []), x = l.find((y) => y.id === id); if (!x) throw new Error('Bank soal tidak ditemukan di database');
+  if (o.nama != null) { const n = s(String(o.nama).trim(), 150); if (!n) throw new Error('Nama bank soal wajib diisi'); x.nama = n; }
+  if (o.untuk != null) x.untuk = ['pretes', 'postes'].includes(o.untuk) ? o.untuk : '';
+  tulisJSON(fDBank(), l); return { ok: true, item: dbRingkas(x) };
+}
+function dbankDel(id) { tulisJSON(fDBank(), bacaJSON(fDBank(), []).filter((x) => x.id !== id)); return { ok: true }; }
 function getRoster(full) { return { ok: true, siswa: rosterRows().map((r) => ({ id: r.id, nama: r.nama, kelas: r.kelas, nisn: full ? r.nisn : (r.nisn ? '******' + String(r.nisn).slice(-4) : '') })) }; }
 function setRoster(list) {
   if (!Array.isArray(list)) throw new Error('Data siswa tidak valid');
@@ -165,6 +272,29 @@ function aksi(b) {
     case 'cektes': return cekTes(b.jenis, b.pw, b.token);
     case 'settes': auth(b.pw); return setTes(b);
     case 'getbank': return getBank();
+    case 'getkuis': return getKuis();
+    case 'palist': auth(b.pw); return { ok: true, items: fList('pa') };
+    case 'paupload': auth(b.pw); return fUpload('pa', b);
+    case 'paget': auth(b.pw); return fGet('pa', String(b.id || ''));
+    case 'padel': auth(b.pw); return fDel('pa', String(b.id || ''));
+    case 'getbahan': return getBahan();
+    case 'setbahan': auth(b.pw); return setBahan(b.info);
+    case 'baupload': auth(b.pw); return fUpload('ba', b);
+    case 'bafile': return fGet('ba', String(b.id || ''));
+    case 'badel': auth(b.pw); return fDel('ba', String(b.id || ''));
+    case 'baorder': auth(b.pw); return fOrder('ba', b.ids);
+    case 'bacopy': auth(b.pw); return fCopy('ba', b.ids, b.topik);
+    case 'topiklist': auth(b.pw); return { ok: true, items: topikList(false) };
+    case 'topikget': auth(b.pw); return topikGet(String(b.nama || ''));
+    case 'topiksave': auth(b.pw); return topikSave(b.topik);
+    case 'topikdel': auth(b.pw); return topikDel(String(b.nama || ''));
+    case 'dbanklist': auth(b.pw); return dbankList();
+    case 'dbankget': auth(b.pw); return dbankGet(String(b.id || ''));
+    case 'dbanksave': auth(b.pw); return dbankSave(b.bank);
+    case 'dbankrename': auth(b.pw); return dbankRename(String(b.id || ''), b.nama);
+    case 'dbankdel': auth(b.pw); return dbankDel(String(b.id || ''));
+    case 'dbankmeta': auth(b.pw); return dbankMeta(String(b.id || ''), { nama: b.nama, untuk: b.untuk });
+    case 'setkuis': auth(b.pw); return setKuis(b);
     case 'getroster': return getRoster(false);
     case 'roster': auth(b.pw); return getRoster(true);
     case 'setroster': auth(b.pw); return setRoster(b.siswa);

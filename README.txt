@@ -11,7 +11,7 @@ DAFTAR ISI
   Bagian 5. Memasukkan daftar siswa (nama, kelas, NISN)
   Bagian 6. Mengatur tes: password, durasi, jumlah soal
   Bagian 7. Mengelola bank soal (tambah, edit, hapus, unggah PDF/Word)
-  Bagian 8. Token tes (5 huruf, berganti setiap 2 menit)
+  Bagian 8. Token tes (5 huruf, berganti setiap 5 menit)
   Bagian 9. Alur siswa: masuk, belajar, kuis, pretes/postes
   Bagian 10. Memantau hasil, Export Excel, Cetak/PDF, Reset
   Bagian 11. Jadwal pemakaian di kelas (ringkas)
@@ -27,6 +27,9 @@ BAGIAN 1. ISI FOLDER
   sim-kromosom.html          Simulasi 3D struktur kromosom
   sim-mitosis.html           Simulasi 3D mitosis
   sim-meiosis.html           Simulasi 3D meiosis
+  viva-viewer.js             Penampil berkas (PDF, slide, video, Word, Aktivitas 3D) untuk Portal Guru & E-Module
+  viva-media.js              Media soal: stimulus & pilihan berupa gambar/tabel/diagram, dan model 3D dari gambar guru
+  kuis-soal.js               Bank 10 soal kuis bawaan (dapat diubah di Portal Guru > Kelola Kuis)
   tes-soal.js                Bank 30 soal bawaan pretes/postes berbasis model 3D
   lib/                       Pembaca PDF (pdf.js, lisensi Apache 2.0) untuk unggah soal
   server/Code.gs             Kode server Google Apps Script
@@ -40,6 +43,7 @@ BAGIAN 1. ISI FOLDER
   UNDUH-PUSTAKA-3D.bat       Menyimpan pustaka 3D ke laptop agar simulasi jalan tanpa internet
   jalankan-server.command    Menjalankan server jaringan lokal di macOS/Linux
   viva-config.js             Sengaja kosong; diisi otomatis oleh server jaringan lokal
+  siswa-contoh.js            Data contoh (dummy) 30 siswa, dipakai bila daftar siswa asli belum disimpan
   data-lokal/                (muncul sendiri) data siswa mode jaringan lokal. JANGAN diunggah ke GitHub.
 
   Jangan memindahkan file ke folder lain. Folder lib dan server harus tetap ada.
@@ -55,10 +59,10 @@ BAGIAN 2. MENGUNGGAH E-MODULE KE GITHUB PAGES
   4. Tunggu 1–2 menit. Alamat E-Module tampil di halaman itu, misalnya
      https://namaakun.github.io/vivabiology/
      Portal Guru ada di alamat yang sama ditambah guru.html, atau tekan tombol
-     "🔒 Portal Guru" di kanan atas E-Module (urutannya: "👤 Portal Siswa",
-     "🔒 Portal Guru", "♿ Aksesibilitas").
+     "Portal Guru" di kanan atas E-Module (urutannya: "Portal Siswa",
+     "Portal Guru", "♿ Aksesibilitas").
   5. Setiap kali memperbarui file, naikkan nomor versi di sw.js
-     (misalnya dari '...-v2-33' menjadi '...-v2-34') agar perangkat siswa mengambil
+     (misalnya dari '...-v2-35' menjadi '...-v2-36') agar perangkat siswa mengambil
      versi terbaru.
 
 
@@ -71,8 +75,9 @@ perangkat mana pun.
   1. Buka sheets.new untuk membuat Google Spreadsheet baru.
   2. Pilih Ekstensi > Apps Script. Hapus isi editor, lalu tempel seluruh isi file
      server/Code.gs.
-  3. Ubah baris paling atas: const PASSWORD_GURU = 'guru123';  menjadi password
-     pilihan Anda. Simpan.
+  3. Password bawaan guru123 (const PASSWORD_GURU). Tidak perlu diubah di sini:
+     setelah masuk, ganti lewat Portal Guru > ⚙ Pengaturan > Simpan password.
+     Simpan.
   4. Pilih Terapkan > Deployment baru > (ikon roda gigi) Aplikasi web.
        Jalankan sebagai : Saya
        Yang memiliki akses : Siapa saja (Anyone)
@@ -90,19 +95,21 @@ perangkat mana pun.
 
 BAGIAN 4. MASUK KE PORTAL GURU
 ------------------------------
-  1. Buka E-Module, lalu tekan "🔒 Portal Guru" di kanan atas Beranda (atau buka
+  1. Buka E-Module, lalu tekan "Portal Guru" di kanan atas Beranda (atau buka
      guru.html).
   2. Jendela "Portal Guru" muncul. Isi NAMA GURU (wajib, misalnya
      "Leonardus, S.Pd.") dan PASSWORD GURU, lalu tekan "Masuk Portal Guru".
      Portal Guru langsung terbuka tanpa perlu mengetik ulang. Nama guru tampil
      di samping judul Portal Guru dan otomatis terisi saat masuk berikutnya
-     di perangkat yang sama. Password:
-       - Dengan server  : password dari Code.gs (awalnya guru123).
-       - Tanpa server   : password lokal, awalnya guru123. Ubah lewat
-                          ⚙ Pengaturan > Password lokal.
+     di perangkat yang sama.
+     Password bawaan Portal Guru: guru123 (semua mode). Untuk menggantinya:
+     Portal Guru > ⚙ Pengaturan > kotak "Password Portal Guru" > isi Password
+     baru dan Ulangi password baru > tekan "Simpan password".
+       - Server Google Sheet : tersimpan di server (perlu Code.gs terbaru).
+       - Jaringan lokal      : tersimpan di server laptop guru.
+       - Tanpa server        : tersimpan di browser perangkat ini.
      Tekan ikon mata di ujung kolom password untuk melihat/menyembunyikan
-     password yang diketik (juga tersedia pada password pretes/postes di
-     Kelola Tes dan password baru di Pengaturan).
+     password yang diketik (juga tersedia pada password baru di Pengaturan).
      Catatan: bila server belum diatur, data yang ditampilkan berasal dari perangkat
      ini saja.
   2a. Membuka E-Module sebagai guru: tekan "← Kembali ke E-Module" di kanan
@@ -120,10 +127,11 @@ BAGIAN 4. MASUK KE PORTAL GURU
        - Kelola             : Daftar Siswa, Kelola Tes
        - Aksi               : Muat ulang, Export Excel, Cetak/Simpan PDF, Pengaturan,
                               Reset, Keluar
-     Tekan "«" di menu atau "☰ Sembunyikan menu" untuk menyembunyikan menu agar
-     layar utama lebih luas; tekan "☰ Menu" untuk memunculkannya lagi. Pilihan ini
-     diingat di perangkat itu. Di HP, menu muncul sebagai panel pop-up dan tertutup
-     otomatis setelah guru memilih fitur (atau tekan area gelap / Esc).
+     Di laptop/PC yang di-maximize, menu tampil di kiri; tekan tanda panah "←"
+     di atas menu untuk menyembunyikannya, lalu tekan "☰" untuk memunculkannya
+     lagi (pilihan ini diingat di perangkat itu). Di HP, tablet,
+     atau jendela Restore Down, menu dibuka lewat garis tiga kiri dan tertutup
+     otomatis setelah guru memilih fitur (atau tekan ✕ / area gelap / Esc).
 
 
 BAGIAN 5. MEMASUKKAN DAFTAR SISWA (NAMA, KELAS, NISN)
@@ -152,18 +160,29 @@ dan namanya.
   4. Mengubah atau menghapus: gunakan tombol ✏ atau 🗑 pada baris siswa.
   5. WAJIB tekan "💾 Simpan daftar siswa" agar daftar muncul di perangkat siswa.
   6. Kolom "Sudah masuk E-Module" menunjukkan siswa yang sudah pernah masuk.
+  7. DATA CONTOH (DUMMY): selama guru belum menyimpan daftar siswa asli, E-Module
+     memakai 30 data contoh (XII IPA 1, XII IPA 2, XII IPA 3; masing-masing 10
+     nama) dari berkas siswa-contoh.js, sehingga siswa sudah bisa memilih kelas
+     dan nama. Di tab Daftar Siswa, data contoh ditandai "contoh" dan ada kotak
+     kuning penjelasannya. Untuk menggantinya dengan data asli, cukup tambahkan,
+     tempel, atau unggah data siswa asli lalu tekan "Simpan daftar siswa": data
+     contoh otomatis terhapus. Tombol "Hapus semua data contoh" juga tersedia.
+     Catatan: bila daftar siswa disimpan dalam keadaan kosong, data contoh
+     muncul lagi. Isi nama dan kelas dummy juga bisa diubah langsung di berkas
+     siswa-contoh.js.
 
   Keamanan data: kepada siswa, NISN hanya ditampilkan 4 angka terakhir
   (contoh ******4568). NISN lengkap hanya terlihat di Portal Guru dan Google Sheet.
   Tanpa server, daftar siswa hanya tersimpan di perangkat tempat guru mengisinya.
 
 
-BAGIAN 6. MENGATUR TES: PASSWORD, DURASI, JUMLAH SOAL
------------------------------------------------------
-Password awal:  Pretes = pretes123   Postes = postes123
+BAGIAN 6. MENGATUR TES: DURASI, JUMLAH SOAL
+-------------------------------------------
+  Pretes dan postes tidak memakai password lagi; siswa memulai tes dengan token
+  (lihat Bagian 8).
 
   1. Portal Guru > tab "Kelola Tes" > kotak "⚙ Pengaturan tes".
-  2. Isi password pretes, password postes, durasi tes (menit, awalnya 75), batas
+  2. Isi durasi tes (menit, awalnya 75), batas
      pelanggaran (awalnya 3), dan jumlah soal yang diujikan.
   3. Cara memilih soal:
        - "Soal nomor 1 s.d. jumlah di atas" (disarankan untuk pretes–postes dan
@@ -171,25 +190,80 @@ Password awal:  Pretes = pretes123   Postes = postes123
        - "Acak dari bank untuk setiap siswa".
      Urutan soal dan pilihan jawaban tetap diacak untuk setiap siswa.
   4. Tekan "Simpan pengaturan tes".
-  5. Password hanya diperlukan bila siswa memulai tes TANPA token. Siswa yang sudah
-     memasukkan token yang benar langsung bisa memulai pretes/postes tanpa
-     password. Bila tidak memakai token, beritahukan password pretes saat pretes
-     dan password postes saat postes, lalu ganti password setelah setiap sesi.
+  5. Siswa memulai pretes/postes dengan token dari guru (Bagian 8).
 
   Dengan server, pengaturan berlaku untuk semua perangkat siswa (siswa harus online
   saat menekan Mulai). Tanpa server, simpan pengaturan di setiap komputer
-  laboratorium; perangkat yang belum diatur memakai password awal.
+  laboratorium.
 
 
 BAGIAN 7. MENGELOLA BANK SOAL (TAMBAH, EDIT, HAPUS, UNGGAH PDF/WORD)
 --------------------------------------------------------------------
+PENTING – awal penggunaan: Bank soal tes dan Bank soal kuis KOSONG, begitu juga
+kolom "Jumlah soal yang diujikan/dikerjakan". Selama kosong, siswa melihat pesan
+"Soal ... belum disiapkan guru". Isi lewat salah satu cara berikut:
+  - Isi Jumlah soal (mis. 12) lalu tekan "Simpan pengaturan": Bank soal langsung
+    menampilkan 12 slot kosong bertanda "Belum diisi". Tekan ✏ (atau "＋ Tambah
+    soal") untuk mengisi slot, lalu "💾 Simpan bank soal/kuis". Slot yang belum
+    diisi tidak diujikan; siswa mendapat soal yang sudah terisi saja.
+  - "⬆ Unggah soal (Word/Excel/PDF)", atau "↺ Isi dengan soal bawaan" (30 soal tes /
+    10 soal kuis bawaan E-Module).
+  - "Kosongkan daftar soal" (Bank Soal Tes) menghapus seluruh soal di tabel setelah
+    konfirmasi; bila jumlah soal yang diujikan sudah diatur, tersisa slot kosong
+    sejumlah itu. Perubahan berlaku bagi siswa setelah "💾 Simpan bank soal" (ada
+    konfirmasi bila bank disimpan dalam keadaan kosong). Simpan dulu ke Database
+    Bank Soal atau unduh bank soal bila soal lama masih diperlukan.
+Soal dan pengaturan yang disimpan tetap ada pada penggunaan berikutnya.
+
+Bank Soal Tes menampilkan:
+  - Kotak "Keterangan": Mata Pelajaran, Topik Pembelajaran/Materi Pokok, Fase,
+    Kelas, dan Capaian Pembelajaran (diambil dari Kelola Pendahuluan).
+  - Kolom tabel: No · Tujuan Pembelajaran · Indikator Soal · Keterangan (Aspek
+    dan Indikator Kemampuan Visual-Spasial, Model 3D) · Butir Soal · Level
+    Kognitif · Kunci · Diujikan · Aksi · Pratinjau.
+  - Tombol mata (Pratinjau) langsung membuka halaman 8. Tes E-Module pada soal
+    tersebut dalam MODE GURU: tanpa layar penuh, token, timer, atau aturan
+    pelanggaran (hanya bisa dibuka setelah masuk Portal Guru). Gunakan
+    "Sebelumnya/Berikutnya", centang "Tampilkan kunci & pembahasan" bila perlu,
+    lalu "Kembali ke Portal Guru" untuk kembali ke Kelola Tes (perubahan bank
+    soal yang belum disimpan tetap ada). Saat tes berlangsung, urutan pilihan
+    jawaban diacak untuk setiap siswa.
+    Data pratinjau dibawa lewat alamat halaman dan berlaku 2 jam, sehingga
+    pratinjau juga berfungsi saat file dibuka langsung dari folder (offline)
+    di browser apa pun, termasuk Firefox dan Safari.
+  - Editor soal tes memuat isian Tujuan Pembelajaran (pilihan dari Kelola
+    Pendahuluan), Indikator Soal, Aspek dan Indikator Kemampuan Visual-Spasial,
+    serta Level Kognitif (C1–C6). Pada berkas Word, tulis baris
+    "Tujuan Pembelajaran: …", "Indikator Soal: …", "Aspek Kemampuan
+    Visual-Spasial: …", "Indikator Kemampuan Visual-Spasial: …", dan
+    "Level Kognitif: …" di bawah setiap soal.
+  - Kotak "Database Bank Soal" (di bawah Bank Soal Tes, dan di bawah Bank Soal
+    Kuis untuk kuis) menyimpan banyak bank soal bernama. Setiap bank soal
+    dicatat bersama topik pembelajaran aktif, jumlah soal, serta jumlah soal
+    yang diujikan dan cara memilih soal.
+    1. Isi Bank Soal Tes, tulis "Nama bank soal", pilih "Soal digunakan untuk"
+       (Pretes atau Postes), lalu tekan "Simpan ke database". Nama yang sama
+       pada topik yang sama akan menimpa isi lama (ada konfirmasi).
+    2. Daftar menampilkan Nama Bank Soal, Topik Pembelajaran, Soal digunakan
+       untuk (dapat diubah langsung di tabel), Jumlah Soal, dan waktu disimpan.
+       Saring dengan "Tampilkan topik". Database tes dan kuis terpisah.
+    3. "Gunakan" langsung memakai bank soal itu pada 8. Tes (beserta jumlah soal
+       yang diujikan). Bank soal yang sedang dipakai ditandai "Sedang digunakan".
+    4. "Ganti nama" mengubah nama (Enter untuk menyimpan, Esc untuk batal);
+       "Hapus" menghapusnya dari database tanpa mengubah bank soal yang dipakai.
+    Penyimpanan: Google Sheet tab "Database Bank Soal" (perlu Code.gs terbaru,
+    lalu Kelola deployment > Edit > Versi baru > Terapkan), jaringan lokal
+    data-lokal/database-bank-soal.json, atau perangkat ini (IndexedDB).
+
 Portal Guru > tab "Kelola Tes" > kotak "📚 Bank soal".
 
   A. Menambah soal secara langsung
      1. Tekan "＋ Tambah soal".
      2. Isi teks soal, pilihan A–E, pilih kunci (tombol bulat di kiri pilihan),
         pembahasan, dan subtopik.
-     3. Pilih model 3D (ada 50 model) dan sudut pandang awal.
+     3. Model 3D kosong secara bawaan. Pilih "Diperlukan", lalu pilih model
+        dari stimulus soal ini (gambar/tabel → 3D, atau GLB/HTML yang
+        diunggah) atau dari model/gambar soal lain di bank sebagai referensi.
      4. Centang keterangan arah yang diperlukan (tegak, mendatar, tegak lurus,
         sumbu X/Y/Z) dan isi keterangan istilah (satu per baris, format
         "Istilah: penjelasan").
@@ -199,32 +273,62 @@ Portal Guru > tab "Kelola Tes" > kotak "📚 Bank soal".
         tunanetra. Gambar otomatis diperkecil (umumnya 40–120 KB) dan tampil di
         bawah teks soal pada pretes/postes. "Hapus gambar" untuk membuangnya.
      6. Tekan "Simpan ke daftar".
-  B. Mengedit, menghapus, mengubah urutan: tombol ✏, 🗑, ↑, ↓ pada setiap soal.
-  C. Mengunggah soal dari Word (.docx) atau PDF
-     1. Tekan "⬇ Unduh templat Word" untuk melihat format penulisan.
-     2. Tulis soal mengikuti format berikut:
-          1. Teks soal ...
-          A. pilihan ...
-          B. pilihan ...
-          C. pilihan ...
-          D. pilihan ...
-          E. pilihan ...
-          Kunci: B
-          Pembahasan: ...            (opsional)
-          Subtopik: ...              (opsional)
-          Model 3D: s17              (opsional; kode model, atau "tanpa")
-          Istilah: Kinetokor = ...   (opsional, boleh beberapa baris)
-          Arah: tegak, mendatar      (opsional: tegak, mendatar, tegak lurus, sumbu XYZ)
-        Penomoran otomatis Word (daftar bernomor) juga dapat dibaca.
-     3. Tekan "⬆ Unggah soal (PDF/Word)" dan pilih berkas.
+  B. Mengedit soal secara manual: tekan "✎ Edit soal", pilih nomor soal pada daftar
+     yang muncul, lalu tekan "Buka editor soal". Ubah isinya, tekan "Simpan ke
+     daftar", lalu "💾 Simpan bank soal". Tombol ✏ pada setiap baris juga membuka
+     editor yang sama. Menghapus dan mengubah urutan: tombol 🗑, ↑, ↓.
+  C. Mengunggah dan mengunduh bank soal (Word .docx · Excel .xlsx · PDF)
+     Semua berkas bank soal memakai format TABEL dengan kolom:
+       Nomor Soal · Tujuan Pembelajaran (Aspek Kemampuan Visual Spasial,
+       Indikator Kemampuan Visual Spasial, Model 3D) · Indikator Soal ·
+       Butir Soal · Level Kognitif · Kunci Jawaban · Pembahasan.
+     Tabel Bank Soal di Portal Guru: Nomor Soal · Tujuan Pembelajaran ·
+     Indikator Soal · Butir Soal · Level Kognitif · Kunci Jawaban · Pembahasan ·
+     Diujikan · Aksi · Pratinjau (Aspek, Indikator Kemampuan Visual Spasial, dan
+     Model 3D tampil di bawah Tujuan Pembelajaran).
+     1. "⬇ Unduh template ▾" lalu pilih Word, Excel, atau PDF untuk contoh isian.
+     2. Isi satu soal per baris tabel:
+        - Tujuan Pembelajaran: tujuan pembelajaran di baris pertama, lalu baris
+          "Aspek Kemampuan Visual-Spasial: …", "Indikator Kemampuan
+          Visual-Spasial: …", "Model 3D: …" (nama berkas GLB/HTML yang sudah
+          ada di bank, "gambar stimulus (3D)", atau "tanpa"). Model 3D (GLB)
+          juga dapat disisipkan langsung di sel Tujuan Pembelajaran atau Butir
+          Soal lewat Word/Excel: Sisipkan › Model 3D; aplikasi memasukkannya ke
+          soal secara otomatis. Gambar di Butir Soal otomatis dijadikan model
+          3D bila tidak ada model lain. Opsional: "Subtopik: …",
+          "Istilah: Nama = arti | Nama = arti", "Arah: tegak, mendatar,
+          tegak lurus, sumbu XYZ".
+        - Butir Soal: teks soal di baris pertama, lalu A. sampai E. masing-masing
+          di baris baru. (Excel: Alt+Enter untuk baris baru dalam sel.)
+        - Level Kognitif: C1–C6. Kunci Jawaban: A–E.
+        - Pembahasan: penjelasan jawaban. Boleh dikosongkan: saat diunggah,
+          pembahasan diambil otomatis dari database untuk soal yang sama
+          (Database Bank Soal di server/perangkat ini, bank soal yang digunakan,
+          bank yang sedang diedit, dan soal bawaan E-Module). Pratinjau memberi
+          tanda "otomatis · sumbernya"; soal yang tidak ditemukan tetap kosong.
+        Format sebelumnya (kolom Keterangan terpisah, tabel kisi-kisi, atau
+        1. soal / A.–E. / Kunci: …) tetap dapat dibaca.
+     3. Tekan "⬆ Unggah soal (Word/Excel/PDF)" dan pilih berkas.
      4. Periksa pratinjau, lalu pilih "Tambahkan ke bank soal" atau
         "Ganti seluruh bank soal".
      5. Lengkapi soal bertanda "Belum lengkap" lewat ✏.
+     Gambar di dalam berkas Word (di teks soal atau setelah huruf pilihan A.–E.)
+     dan gambar yang ditempel pada sel Excel ikut terbaca: gambar soal menjadi
+     stimulus, gambar setelah huruf pilihan menjadi pilihan bergambar. Gambar
+     tampil di pratinjau dan tabel Bank Soal; tekan "Stimulus 3D" di bawah
+     gambar agar aplikasi membuat model 3D-nya (tekan lagi untuk kembali ke 2D),
+     lalu "Simpan bank soal". Gambar di dalam PDF belum dapat dibaca.
+     Pembahasan yang kosong diambil dari database bila soal yang sama sudah ada;
+     bila tidak ada, dibuat otomatis oleh aplikasi.
+     "⬇ Unduh bank soal ▾" menampilkan daftar Topik Pembelajaran beserta jumlah
+     soalnya; klik salah satu topik, lalu pilih Word (.docx), Excel (.xlsx),
+     atau PDF (.pdf). Topik aktif memakai bank yang sedang tampil; topik lain
+     diambil dari database topik (atau Database Bank Soal terbaru topik itu).
+     Berkas Word dan Excel dapat diunggah kembali tanpa perubahan isi. PDF
+     memakai huruf standar, sehingga beberapa simbol khusus diganti (★ → *,
+     ↻ → (putar), ✂ → (gunting), − → -). Gambar soal ikut tampil di Word dan
+     PDF, tetapi perlu ditambahkan ulang lewat ✏ bila berkas diunggah kembali.
   D. Menekan "↺ Kembalikan soal bawaan" mengembalikan bank ke 30 soal bawaan.
-  D2. Menekan "⬇ Unduh bank soal (Word)" mengunduh seluruh bank soal yang ada di
-     daftar (termasuk gambar, kunci, pembahasan, dan rekap kunci) sebagai .docx.
-     Formatnya sama dengan templat, sehingga bisa diedit di Word lalu diunggah
-     kembali (gambar perlu ditambahkan ulang lewat ✏ setelah diunggah).
   E. WAJIB tekan "💾 Simpan bank soal" agar perubahan berlaku bagi siswa.
 
   Catatan:
@@ -241,20 +345,190 @@ Portal Guru > tab "Kelola Tes" > kotak "📚 Bank soal".
   - Siswa yang sedang mengerjakan tes tetap memakai soal saat ia mulai.
 
 
-BAGIAN 8. TOKEN TES (5 HURUF, BERGANTI SETIAP 2 MENIT)
+BAGIAN 7B. MODUL AJAR GURU
+------------------------------
+Portal Guru > Kelola > "Modul Ajar" (panel kiri / garis tiga kiri).
+  1. Unggah Modul Ajar: isi Judul, pilih Jenis (Modul Ajar/RPP, Kegiatan
+     Pembelajaran, LKPD, Bahan Ajar, Media Pembelajaran, Asesmen, Lainnya),
+     Keterangan kegiatan (opsional), pilih atau seret berkas (boleh beberapa
+     sekaligus), lalu tekan "Unggah Modul Ajar".
+  2. Tampilan Modul Ajar: daftar semua berkas. "Tampilkan" membuka isinya
+     langsung di Portal Guru (PDF per halaman, gambar, video, teks dan tabel
+     Word .docx, teks slide PowerPoint .pptx, tabel Excel .xlsx); "Unduh" untuk
+     menyimpan berkas asli; "Hapus" untuk menghapus.
+  Tempat penyimpanan:
+     - Google Sheet: berkas di Google Drive guru (folder "VIVABIOLOGY Perangkat
+       Ajar"), daftarnya di tab "Modul Ajar". Perlu Code.gs terbaru; saat
+       membuat Versi baru, izinkan akses Google Drive. Maks. 25 MB per berkas.
+     - Jaringan lokal: data-lokal/perangkat-ajar di laptop guru (maks. 25 MB).
+     - Tanpa server: di browser perangkat itu saja (maks. 60 MB per berkas).
+
+
+BAGIAN 7C. KELOLA: PENDAHULUAN, TOPIK PEMBELAJARAN, MODUL AJAR
+------------------------------------------------------------------
+Menu Portal Guru > KELOLA (tepat di bawah nama guru), urutannya:
+Pendahuluan, Topik Pembelajaran, Modul Ajar, Daftar Siswa, Kelola Kuis,
+Kelola Tes.
+
+Draf otomatis: isian di semua fitur Kelola (Pendahuluan, Topik Pembelajaran,
+Modul Ajar, Daftar Siswa, Kelola Kuis, Kelola Tes) tetap tersimpan sebagai draf
+di perangkat ini walaupun guru berpindah halaman, membuka E-Module, atau
+memuat ulang Portal Guru sebelum menekan Simpan. Draf dihapus otomatis setelah
+isian berhasil disimpan atau saat guru berganti topik pembelajaran.
+
+A. Pendahuluan (tombol "Simpan" di kanan bawah; Indikator Ketercapaian Tujuan
+   Pembelajaran dan Alur Tujuan Pembelajaran boleh dikosongkan, kolom lain wajib)
+   Nama Penyusun, Nama Kurikulum (pilihan Kurikulum Merdeka), Mata Pelajaran
+   (pilihan Biologi), Fase (A–F), Kelas (I–XII), Materi Pokok (terisi otomatis
+   dari Topik Pembelajaran), Alokasi Waktu, Capaian Pembelajaran, Tujuan
+   Pembelajaran (satu per baris), Indikator Ketercapaian Tujuan Pembelajaran
+   (format "IKTP 1 | Indikator", satu indikator per baris), Alur Tujuan
+   Pembelajaran (format "1 | Fokus topik | Output").
+   Bila Alur Tujuan Pembelajaran dikosongkan, bagian I tidak ditampilkan di
+   E-Module; bila Indikator Ketercapaian dikosongkan, bagian H hanya memuat
+   tabel kemampuan visual-spasial (topik Pembelahan Sel) atau disembunyikan.
+   Setelah disimpan, halaman 2. Pendahuluan E-Module menyesuaikan: Identitas
+   E-Module, CP, TP, H. Indikator Ketercapaian Tujuan Pembelajaran (beserta
+   tabel "Aspek, Indikator, dan Implementasi Kemampuan Visual Spasial" untuk
+   topik Pembelahan Sel), dan I. Alur Tujuan Pembelajaran.
+
+B. Topik Pembelajaran (topik bawaan: Pembelahan Sel)
+   - Tombol "Pilih Topik Pembelajaran ▾" (paling atas): klik untuk melihat
+     daftar Judul Topik Pembelajaran/Materi Pokok yang tersimpan; pilih satu
+     untuk mengganti seluruh isi E-Module (isi topik yang sedang dipakai
+     disimpan dulu secara otomatis).
+   - Unggah Materi: isi "Judul Topik Pembelajaran/Materi Pokok" (otomatis menjadi
+     Materi Pokok di Pendahuluan), pilih Jenis (slide, PDF ringkasan/handout,
+     video, gambar, Aktivitas 3D interaktif .html, Rangkuman .docx, audio, atau
+     tautan YouTube/PhET) dan halaman tujuan (Materi, Simulasi 3D, Tantangan
+     Eksplorasi 3D, atau Rangkuman), lalu "Unggah Materi". Judul tiap materi
+     mengikuti nama berkasnya.
+   - Tombol "Simpan" (kanan bawah): menyimpan SEMUA isi Kelola (Pendahuluan,
+     materi, bank soal kuis + pengaturan, bank soal tes + pengaturan) sebagai
+     satu data di database dengan judul topik tersebut, lalu langsung dipakai di
+     E-Module. Topik Pembelahan Sel menampilkan juga isi bawaan E-Module; topik
+     lain hanya menampilkan materi yang diunggah guru.
+
+C. Modul Ajar
+   - Unggah dan tampilkan berkas modul ajar (RPP, LKPD, dll.).
+   - Tombol "Pilih Modul Ajar ▾" (paling atas): klik untuk melihat modul ajar
+     yang sudah diunggah untuk topik yang sedang digunakan, lalu pilih untuk
+     menampilkannya.
+
+Penyimpanan: Google Sheet (tab "Topik Pembelajaran", "Bahan Ajar Info",
+"Bahan Ajar"; berkas di Google Drive; perlu Code.gs terbaru dan izin Google
+Drive), jaringan lokal (data-lokal/topik-pembelajaran.json dan folder
+bahan-ajar), atau tanpa server (hanya di perangkat guru).
+
+
+BAGIAN 6B. MEDIA SOAL DAN MODEL 3D DARI GAMBAR (TES & KUIS)
+-----------------------------------------------------------
+Di editor soal (✏ pada Bank Soal Tes atau Bank Soal Kuis):
+  - Stimulus soal: "Pilih gambar…" (foto, diagram, grafik) dan/atau "Tabel
+    stimulus" (satu baris per baris tabel, kolom dipisah tanda |, baris pertama
+    = judul kolom). Tekan "Buat model 3D" agar gambar/tabel itu tampil sebagai
+    model 3D yang dapat diputar siswa (Depan, Miring, Samping, ↻ 90°, ＋/－,
+    seret, atau tombol panah). Tekan lagi untuk kembali ke tampilan 2D.
+    Gambar yang dijadikan 3D selalu dimasukkan sendiri oleh guru; aplikasi
+    membuat relief 3D dari gambar itu (bagian yang berbeda dari latar dibuat
+    timbul).
+  - "+ Tambah Berkas (PNG/JPG/GLB/HTML)" pada stimulus dapat dipakai berkali-
+    kali atau memilih beberapa berkas sekaligus; setiap GLB/HTML berikutnya
+    menjadi model 3D tambahan pada soal yang sama.
+    Model pertama menjadi Model 3D 1, berikutnya Model 3D 2, 3, dst.; setiap
+    model dapat dihapus sendiri-sendiri. Siswa melihat semua model itu
+    berurutan dan dapat memutar masing-masing.
+  - Rotasi 90°: setiap model 3D di tes dan kuis memiliki tombol ↻ 90°
+    (searah jarum jam). Yang berputar hanya model 3D-nya; tombol, label
+    halaman, dan tata letak tetap. Untuk halaman HTML 3D, bilah di bawahnya
+    berisi "↻ 90°" dan "Atur ulang" (pada halaman three.js model diputar
+    pada arah pandang kamera; pada halaman lain bidang gambar 3D beserta
+    labelnya yang diputar). Model 3D kecil pada pilihan jawaban memiliki
+    tombol "↻ 90°" di pojok kiri atas; menekannya tidak memilih jawaban.
+  - Pilihan jawaban A–E: selain teks, setiap pilihan dapat diberi berkas
+    lewat ikon gambar di kanan kotak teks pilihan ("+ Tambah Berkas
+    (PNG/JPG/GLB/HTML)").
+      PNG/JPG/WebP  gambar; tekan "Buat 3D" agar tampil sebagai model 3D
+                    kecil yang dapat diputar (seret).
+      GLB           model 3D siap pakai (maks. 2 MB per pilihan), langsung
+                    tampil sebagai model 3D yang dapat diputar.
+      HTML          halaman 3D interaktif (maks. 1,5 MB), dijalankan dalam
+                    bingkai terisolasi.
+    Teks pilihan boleh dikosongkan bila ada media; sistem memberi keterangan
+    otomatis untuk pembaca layar. Media pilihan tampil di kuis, pretes, dan
+    postes, juga saat urutan pilihan diacak.
+  - Unggah soal (Word/Excel/PDF): gambar atau model 3D (Word/Excel:
+    Sisipkan › Model 3D) yang ditempatkan setelah "A." atau di bawah teks
+    pilihan otomatis menjadi media pilihan itu. Pada PDF, gambar dalam tabel
+    ikut terbaca (model 3D tidak dapat disimpan di PDF; tulis nama berkasnya,
+    mis. "A. model.glb", bila model itu sudah ada di bank).
+  - Model 3D: kosong secara bawaan. Pilih "Diperlukan", lalu pilih sumber
+    model: gambar/tabel stimulus soal ini, GLB/HTML yang diunggah, atau
+    model/gambar soal lain di bank (referensi). Daftar model bawaan tidak
+    lagi ditawarkan; soal lama yang memakai model bawaan menampilkan
+    pilihan "Model bawaan sebelumnya" dan tidak dipakai bila diganti.
+    Pilih "Tidak diperlukan" bila soal tanpa model 3D.
+  - "Pilih berkas (PNG/JPG · GLB · HTML)…" pada stimulus menerima:
+      PNG/JPG/WebP  gambar biasa (dapat dijadikan 3D dengan "Buat model 3D");
+      GLB           model 3D siap pakai (glTF biner, maks. 3 MB, tanpa kompresi
+                    Draco/Meshopt) — langsung tampil sebagai model 3D yang dapat
+                    diputar, lengkap dengan warna dan tekstur;
+      HTML          halaman 3D interaktif (maks. 1,5 MB), dijalankan dalam
+                    bingkai terisolasi sehingga tidak dapat membaca data E-Module.
+                    Pustaka yang dimuat dari internet hanya berjalan saat online.
+    Model GLB/HTML berlaku untuk soal tes (pretes/postes) maupun kuis.
+  - Pembahasan boleh dikosongkan: saat disimpan, aplikasi menyusun pembahasan
+    otomatis dari kunci, isi pilihan, aspek dan indikator kemampuan
+    visual-spasial, indikator soal, model 3D/stimulus, dan istilah. Tombol
+    "Buat pembahasan otomatis" menampilkannya lebih dulu di editor. Pembahasan
+    otomatis diberi tanda "otomatis" di tabel; periksa dan sempurnakan lewat ✏.
+  Semua media tampil di 8. Tes, 7. Kuis, dan pratinjau 👁. Media pada pilihan
+  dan stimulus tabel tidak ikut ke berkas unduhan Word/Excel/PDF (hanya teks
+  keterangannya); tambahkan ulang lewat ✏ bila berkas diunggah kembali.
+  Bila perangkat siswa tidak mendukung WebGL, gambar/tabel tampil 2D biasa.
+
+BAGIAN 7A. KELOLA KUIS (SISTEMNYA SAMA DENGAN KELOLA TES)
+--------------------------------------------------------
+Portal Guru > garis tiga kiri / panel kiri > KELOLA > "Kelola Kuis".
+  1. Pengaturan kuis: jumlah soal yang dikerjakan siswa dan cara memilih soal
+     (soal nomor 1 s.d. jumlah, atau acak dari bank untuk setiap siswa), lalu
+     tekan "Simpan pengaturan kuis". KKM kuis tetap diatur di ⚙ Pengaturan.
+  2. Bank Soal Kuis kini sama dengan Bank Soal Tes: tabel Nomor Soal ·
+     Tujuan Pembelajaran · Indikator Soal · Butir Soal · Level Kognitif ·
+     Kunci Jawaban · Pembahasan · Dikerjakan · Aksi · Pratinjau (👁 membuka
+     7. Kuis dalam mode guru), tombol "＋ Tambah soal", "✎ Edit soal",
+     "⬆ Unggah soal (Word/Excel/PDF)", "⬇ Unduh bank kuis ▾", "⬇ Unduh
+     template ▾", "↺ Isi dengan soal bawaan", "Kosongkan daftar soal", serta
+     kotak Database Bank Soal Kuis.
+  3. Editor soal kuis memakai kolom yang sama dengan tes: Tujuan Pembelajaran,
+     Indikator Soal, Aspek dan Indikator Kemampuan Visual-Spasial, Level
+     Kognitif, model 3D, keterangan arah/istilah, stimulus, dan pembahasan.
+     Aspek pada soal kuis lama (mis. "1. Orientasi Spasial") otomatis
+     disesuaikan saat soal dibuka di editor.
+  4. Tekan "💾 Simpan bank kuis" agar berlaku bagi siswa. Nilai kuis =
+     jumlah benar ÷ jumlah soal × 100.
+  5. Tab "Kuis" menampilkan jawaban dan analisis butir per soal; kunci mengikuti
+     soal yang benar-benar diterima setiap siswa (aman walau soal diubah/diacak).
+  Dengan server, bank kuis tersimpan di server (Google Sheet: tab "Bank Kuis";
+  jaringan lokal: data-lokal/bank-kuis.json). Untuk Google Sheet, tempel ulang
+  Code.gs terbaru lalu buat Versi baru.
+
+
+BAGIAN 8. TOKEN TES (5 HURUF, BERGANTI SETIAP 5 MENIT)
 ------------------------------------------------------
   1. Portal Guru > tab "Kelola Tes" > kotak "🔑 Token tes". Token aktif dan sisa
      waktunya tampil di sana.
-  2. Centang "Wajibkan token ..." agar token diperlukan untuk memulai tes dan untuk
-     masuk kembali setelah keluar atau melanggar.
+  2. "Wajibkan token ..." tercentang sejak awal: token diperlukan untuk memulai tes
+     dan untuk masuk kembali setelah keluar atau melanggar. Bila centang dihapus,
+     siswa dapat langsung memulai tes tanpa token.
   3. Tampilkan layar token (misalnya lewat proyektor) atau bacakan tokennya.
-     Token berganti otomatis setiap 2 menit; token sebelumnya masih diterima hingga
-     2 menit berikutnya.
+     Token berganti otomatis setiap 5 menit; token sebelumnya masih diterima hingga
+     5 menit berikutnya.
   4. Tekan "🔀 Acak token" untuk langsung membuat token baru dan membatalkan token
      lama (misalnya bila token telanjur tersebar). Tombol "📋 Salin" menyalin token.
 
-  Siswa yang sudah memasukkan token yang benar TIDAK perlu memasukkan password
-  pretes/postes (token berlaku 5 menit untuk memulai tes).
+  Pretes dan postes tidak memakai password. Setelah token diterima, siswa langsung
+  menekan Mulai Pretes atau Mulai Postes.
   Catatan: fitur ini memerlukan Code.gs terbaru (tempel ulang dan buat Versi baru).
   Tanpa server, token hanya berlaku di perangkat tempat guru membuka Portal Guru.
   Dengan server, siswa harus online saat memasukkan token.
@@ -262,9 +536,21 @@ BAGIAN 8. TOKEN TES (5 HURUF, BERGANTI SETIAP 2 MENIT)
 
 BAGIAN 9. ALUR SISWA
 --------------------
+  Tampilan garis tiga (selalu di HP dan tablet; di laptop/PC hanya bila jendela
+  browser tidak di-maximize, yaitu setelah menekan tombol Restore Down):
+     - Garis tiga di KIRI atas membuka menu halaman 1. Beranda sampai 8. Tes.
+     - Garis tiga di KANAN atas membuka Portal Siswa, Portal Guru, dan
+       Aksesibilitas (beserta nama siswa yang sedang masuk).
+     Tutup menu dengan ✕, dengan menyentuh area gelap, atau tombol Esc.
+     Di laptop/PC dengan jendela browser di-maximize (atau layar penuh/F11),
+     tab 1–8 dan tombol portal tampil seperti biasa di bagian atas.
+     Portal Guru mengikuti aturan yang sama: garis tiga KIRI berisi semua fitur
+     Portal Guru (Ringkasan s.d. Keluar); garis tiga KANAN berisi
+     "Kembali ke E-Module" dan Aksesibilitas.
+
   A. Masuk E-Module
      1. Buka alamat E-Module. Yang tampil pertama hanya sampul (Beranda).
-        Tekan "👤 Portal Siswa" di kanan atas; jendela "Identitas Siswa"
+        Tekan "Portal Siswa" di kanan atas; jendela "Identitas Siswa"
         muncul. Bila siswa langsung menekan tombol di sampul (misalnya
         "Mulai Belajar") sebelum mengisi identitas, jendela yang sama muncul dan
         siswa langsung dibawa ke halaman tujuan setelah masuk. Tombol "Batal"
@@ -285,8 +571,8 @@ BAGIAN 9. ALUR SISWA
         Jendela Identitas Siswa tidak lagi memuat tombol Portal Guru; guru
         membuka Portal Guru dari tombol di kanan atas E-Module.
      4. Di kanan atas Beranda (di HP: bersusun di kanan atas, sejajar logo)
-        ada tiga tombol berurutan: "👤 Portal Siswa"
-        (membuka identitas siswa untuk dilihat atau diganti), "🔒 Portal Guru",
+        ada tiga tombol berurutan: "Portal Siswa"
+        (membuka identitas siswa untuk dilihat atau diganti), "Portal Guru",
         dan "♿ Aksesibilitas". Di halaman lain, tempat tombol Portal Siswa
         menampilkan nama siswa; klik untuk mengganti identitas. Tombol
         "⎋ Keluar" ada di Beranda.
@@ -413,7 +699,7 @@ BAGIAN 13. MODE JARINGAN LOKAL (NODE.JS): TES DI DAERAH TANPA INTERNET
      4. Di Portal Guru muncul kotak kuning "Alamat untuk siswa", misalnya
         http://192.168.1.7:3000/ . Tulis alamat itu di papan tulis atau tekan "Salin".
      5. Siswa menyambungkan HP/laptop ke Wi-Fi/hotspot yang SAMA, membuka Chrome, lalu
-        mengetik alamat tersebut. Siswa masuk lewat "👤 Portal Siswa" seperti biasa.
+        mengetik alamat tersebut. Siswa masuk lewat "Portal Siswa" seperti biasa.
      6. Daftar siswa, token, pengaturan tes, dan bank soal diatur di Portal Guru seperti
         biasa (Bagian 5-8). Semuanya tersimpan di laptop guru.
      7. Hasil siswa langsung masuk ke Portal Guru. Tekan "🔄 Muat ulang" untuk melihat
@@ -441,7 +727,7 @@ BAGIAN 13. MODE JARINGAN LOKAL (NODE.JS): TES DI DAERAH TANPA INTERNET
        berubah, jadi periksa lagi kotak "Alamat untuk siswa".
 
   C. Penting diketahui
-     - Password guru di mode ini diganti lewat Portal Guru > ⚙ Pengaturan > Password guru
+     - Password guru di mode ini diganti lewat Portal Guru > ⚙ Pengaturan > Simpan password
        (berlaku untuk server di laptop itu). Tersimpan di data-lokal/pengaturan.json.
      - Data aktivitas tersimpan di data-lokal/aktivitas.jsonl dan tetap ada walaupun
        server ditutup atau laptop dimatikan. "Reset" di Portal Guru memindahkan data ke
@@ -505,3 +791,20 @@ penilaian dan Portal Guru selalu memakai kunci ini.
 
 Ringkas: 1C 2B 3B 4A 5E 6D 7E 8A 9A 10C 11A 12B 13E 14C 15A 16E 17D 18B 19E 20D
          21B 22E 23A 24D 25C 26D 27D 28B 29C 30C
+
+
+PEMBARUAN PENYEDERHANAAN (Desember 2026)
+  - Pendahuluan kini 4 bagian: A. Identitas, Deskripsi, dan Karakteristik;
+    B. Petunjuk Penggunaan E-Module dan Simulasi 3D; C. Capaian, Tujuan, dan
+    Indikator Pembelajaran; D. Alur Tujuan Pembelajaran. Isi tidak berubah.
+  - Petunjuk Tes diringkas menjadi 6 butir (tata tertib digabung).
+  - Penjelasan simulasi dibacakan lewat menu Aksesibilitas (tombol di halaman
+    Simulasi 3D dihapus).
+  - Portal Guru: tab Ringkasan, Siswa, Aksesibilitas, dan Log Aktivitas
+    dikelompokkan menjadi "Hasil Belajar"; tab Kuis, Tebak Fase, Tantangan
+    Eksplorasi 3D, dan Pretes & Postes menjadi "Nilai & Jawaban". Sub-menu
+    muncul di atas isi tab.
+  - Perbaikan: bila guru belum menyiapkan bank soal di perangkat/server, Kuis
+    dan Tes memakai soal bawaan (sebelumnya Kuis tidak dapat dimulai dan Tes
+    menampilkan 0 soal). Pilihan jawaban berupa gambar/model 3D tanpa teks
+    tidak lagi dianggap belum lengkap.

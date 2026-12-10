@@ -1,11 +1,11 @@
 // VIVABIOLOGY · Pembelahan Sel — service worker (PWA)
 // Menyimpan modul di perangkat agar tetap bisa dibuka tanpa internet setelah kunjungan pertama.
 // PENTING: naikkan nomor versi setiap kali file modul diperbarui (v2-1 → v2-2 → dst.).
-const CACHE = 'vivabiology-pembelahan-sel-v2-33';
+const CACHE = 'vivabiology-pembelahan-sel-v2-82';
 const FILES = [
   './', './index.html', './guru.html', './tes-soal.js',
   './sim-kromosom.html', './sim-mitosis.html', './sim-meiosis.html',
-  './manifest.webmanifest', './viva-config.js', './logo.png', './logo-192.png', './logo-512.png', './logo-maskable-512.png'
+  './manifest.webmanifest', './viva-config.js', './siswa-contoh.js', './kuis-soal.js', './viva-viewer.js', './viva-media.js?v=75', './logo.png', './logo-192.png', './logo-512.png', './logo-maskable-512.png'
 ];
 // Pustaka Three.js yang dipakai simulasi mitosis & meiosis (disimpan agar bisa offline)
 const CDN = [

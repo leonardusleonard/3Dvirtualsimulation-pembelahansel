@@ -3,10 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Mode garis tiga: HP/tablet selalu; laptop/PC bawaannya TANPA garis tiga, dan garis tiga hanya muncul bila jendela browser tidak di-maximize (Restore Down). */
+(function(){var d=document.documentElement,n=navigator,ua=n.userAgent||'';
+  var touch=/Android|iPhone|iPad|iPod|Mobi|Tablet|Silk|Kindle|PlayBook|BlackBerry/i.test(ua)||(/Macintosh/.test(ua)&&n.maxTouchPoints>1)||(window.matchMedia&&matchMedia('(hover:none) and (pointer:coarse)').matches);
+  function restored(){var sw=screen.availWidth||0,sh=screen.availHeight||0,ow=window.outerWidth||0,oh=window.outerHeight||0;
+    if(!sw||!sh||!ow||!oh)return false;                         /* ukuran belum diketahui: anggap maximize (tampilan bawaan) */
+    if(document.fullscreenElement||window.innerHeight>=screen.height-2)return false; /* layar penuh (F11) */
+    return ow<sw-40||oh<sh-80;}                                   /* jendela jelas lebih kecil dari layar = Restore Down */
+  function upd(){var on=touch||restored();if(d.classList.contains('hb-mode')!==on){d.classList.toggle('hb-mode',on);try{window.dispatchEvent(new Event('vivahb'));}catch(e){}}}
+  window.vivaHbUpd=upd;upd();var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(upd,120);});
+  ['load','pageshow','focus'].forEach(function(e){window.addEventListener(e,upd);});document.addEventListener('fullscreenchange',upd);document.addEventListener('visibilitychange',function(){if(!document.hidden)upd();});
+  if(!touch)setInterval(upd,1500);})();
+</script>
 <meta name="theme-color" content="#d4f4ea">
 <meta name="color-scheme" content="light">
 <link rel="apple-touch-icon" href="logo-192.png">
-<meta name="description" content="E-Module Interaktif Biologi: Pembelahan Sel Berbasis 3D Virtual Simulation (VIVABIOLOGY, © Leonardus)">
+<meta name="description" content="E-Module Interaktif Biologi: Pembelahan Sel Berbasis 3D Virtual Simulation (VIVABIOLOGY, ©Leonardus)">
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <title>VIVABIOLOGY · Pembelahan Sel – Berbasis 3D Virtual Simulation</title>
 <style>
@@ -195,7 +208,7 @@ select{font:inherit;font-size:14px;padding:6px 8px;border-radius:9px;border:1px 
 .tts-now{background:#fff4d1!important;box-shadow:0 0 0 4px #fff4d1;border-radius:4px;color:#111!important}
 body.tts-on main{padding-bottom:150px}
 body.tts-on .resbox{bottom:150px}
-.simlisten{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:13.5px;color:var(--muted)}
+.simlisten[hidden]{display:none!important}.simlisten{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:13.5px;color:var(--muted)}
 main.ts1{zoom:1.12}main.ts2{zoom:1.25}main.ts3{zoom:1.4}
 body.a-space main{letter-spacing:.03em;word-spacing:.12em}
 body.a-space main p,body.a-space main li,body.a-space main td{line-height:1.95}
@@ -216,6 +229,7 @@ details.acc>summary:hover{background:#f8fbfa}
 details.acc[open]>summary{background:var(--soft);border-bottom:1px solid var(--line);color:var(--brand)}
 details.acc>summary .k{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 6px;border-radius:9px;background:var(--brand);color:#fff;font-size:15px;flex:0 0 auto}
 details.acc>summary .acc-t{flex:1;min-width:0}
+.pend-sub+.pend-sub{border-top:1px solid var(--line)}.pend-h{font-size:16px;margin:14px 18px 0;color:var(--brand)}
 details.acc>summary .acc-n{font-size:13px;font-weight:600;color:var(--muted);flex:0 0 auto}
 .acc-body{padding:18px 20px;animation:fade .25s ease}
 .acc-body>.card:only-child{border:0;padding:0}
@@ -247,16 +261,16 @@ ol.sum li::before{content:counter(s);position:absolute;left:14px;top:12px;width:
 .q .exp{display:none;font-size:14px;color:#334;background:#f8fafc;border-radius:9px;padding:9px 12px;margin-top:8px}
 .q.done .exp{display:block}
 .q .meta span.ind{color:#0b6e66;background:#ecfdf5;font-weight:600}
-.q3d{margin:10px 0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#ffffff 0%,#eef6f6 70%,#e2eef0 100%)}
-.q3d-stage{position:relative;height:300px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.q3d{display:flex;flex-direction:column;margin:10px 0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#ffffff 0%,#eef6f6 70%,#e2eef0 100%)}
+.q3d-stage{position:relative;height:clamp(340px,60vh,620px);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .q3d-stage:active{cursor:grabbing}
 .q3d-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .q3d-lbls{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .q3d-l{position:absolute;left:0;top:0;font:700 12.5px/1.2 system-ui,sans-serif;color:#0f3b3a;background:rgba(255,255,255,.88);border:1px solid #9cc9c6;padding:2px 7px;border-radius:999px;white-space:nowrap;transition:opacity .15s}
 .q3d-l.sm{font-weight:600;font-size:11px;color:#475569;border-color:#cbd5e1}
 .q3d-l.ax{background:none;border:none;font-size:13px;padding:0}.q3d-l.ax.x{color:#e0605e}.q3d-l.ax.y{color:#16803a}.q3d-l.ax.z{color:#4f7fd6}
-.q3d-hint{position:absolute;left:10px;bottom:8px;font-size:11px;color:#64748b;background:rgba(255,255,255,.75);padding:2px 8px;border-radius:999px;pointer-events:none}
-.q3d-bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:#f8fafc;border-top:1px solid var(--line)}
+.q3d-hint{position:absolute;right:10px;bottom:8px;font-size:11px;color:#64748b;background:rgba(255,255,255,.75);padding:2px 8px;border-radius:999px;pointer-events:none}
+.q3d-bar{order:-1;display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:#f8fafc;border-bottom:1px solid var(--line)}
 .q3d-bar button{font:600 12.5px system-ui,sans-serif;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:#1e293b;cursor:pointer}
 .q3d-bar button:hover{border-color:var(--brand2)}
 .q3d-bar button.on{background:var(--soft);border-color:var(--brand);color:var(--brand)}
@@ -372,7 +386,7 @@ body.tx-active{-webkit-user-select:none;user-select:none}
 .tx-timer.low{background:#fdeee2;color:#9c4108}
 .tx-pel{font-size:13.5px;font-weight:700;padding:6px 11px;border-radius:99px;background:#fff7ed;color:#6e2e06;white-space:nowrap}
 .tx-prog{height:6px;background:var(--line)}.tx-prog i{display:block;height:100%;width:0;background:var(--brand2);transition:width .3s}
-.tx-inner{max-width:1180px;margin:0 auto;padding:18px max(3vw,12px) 40px}
+.tx-inner{max-width:1400px;margin:0 auto;padding:18px max(3vw,12px) 40px}
 .tx-ready{max-width:560px;margin:8vh auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
 .tx-xgrid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}
 .tx-xgrid[hidden],.tx-ready[hidden]{display:none}
@@ -557,6 +571,69 @@ body.a-hc a.xref{color:#00443f}
 .lg-lapor-t{margin:0;font-size:13.5px;font-weight:600;color:var(--muted)}
 .lg-lapor{margin:2px 0 0;padding:10px 12px;border-radius:10px;background:#fff4d1;border:1px solid #d9b35c;color:#5c3b00;font-size:14px;line-height:1.5}
 .lg-lapor b{color:#5c3b00}.lg-lapor .login-guru{display:inline;padding:0;font-size:inherit}
+
+/* ===== HP & tablet: garis tiga kiri (halaman 1–8) dan kanan (portal & aksesibilitas) ===== */
+.hb,.drw,.drw-bg{display:none}
+.drw[hidden],.drw-bg[hidden]{display:none!important}
+/* aktif bila <html> berkelas hb-mode: selalu di HP/tablet; di laptop/PC hanya saat jendela tidak di-maximize */
+html.hb-mode body header.top{position:sticky;top:0;z-index:60}
+html.hb-mode body header.top .wrap{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:10px!important;padding-top:8px;padding-bottom:8px}
+html.hb-mode body header.top .logo{width:40px;height:40px}
+html.hb-mode body header.top .logo+div{flex:1 1 auto;min-width:0;margin:0!important}
+html.hb-mode body header.top .t1{font-size:16px}
+html.hb-mode body header.top .who-btn,html.hb-mode body header.top .ps-btn,html.hb-mode body header.top #guruBtn,html.hb-mode body header.top #a11yBtn,html.hb-mode body.on-cover header.top .ps-btn,html.hb-mode body.on-cover header.top #guruBtn,html.hb-mode body.on-cover header.top #a11yBtn{display:none!important}
+html.hb-mode nav.tabs{display:none!important}
+html.hb-mode .hb{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:44px;height:44px;padding:0;border:1.5px solid #6f9d95;border-radius:10px;background:#fff;color:var(--brand);cursor:pointer}
+html.hb-mode .hb-i{display:flex;flex-direction:column;gap:4px;width:20px}html.hb-mode .hb-i i{display:block;height:2.5px;border-radius:2px;background:currentColor}
+html.hb-mode .hb:hover,html.hb-mode .hb:focus-visible,html.hb-mode .hb[aria-expanded="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+html.hb-mode .drw-bg{display:block;position:fixed;inset:0;background:rgba(15,40,40,.38);z-index:90}
+html.hb-mode .drw{display:flex;flex-direction:column;gap:10px;position:fixed;top:0;bottom:0;width:min(300px,84vw);background:#fff;z-index:91;padding:14px 14px 20px;overflow-y:auto;box-shadow:0 10px 40px rgba(0,0,0,.22);animation:drwIn .22s ease}
+html.hb-mode .drw-l{left:0;border-radius:0 16px 16px 0;--dx:-100%}html.hb-mode .drw-r{right:0;border-radius:16px 0 0 16px;--dx:100%}
+@keyframes drwIn{from{transform:translateX(var(--dx))}to{transform:none}}
+html.hb-mode .drw-h{display:flex;align-items:center;gap:8px;padding:2px 2px 10px;border-bottom:1px solid var(--line)}
+html.hb-mode .drw-h b{flex:1;font-size:17px;color:var(--ink)}
+html.hb-mode .drw-x{border:1.5px solid #6f9d95;background:#fff;color:var(--brand);border-radius:9px;width:36px;height:36px;font-size:17px;line-height:1;cursor:pointer}
+html.hb-mode .drw-x:hover,html.hb-mode .drw-x:focus-visible{background:var(--brand);border-color:var(--brand);color:#fff}
+html.hb-mode .drw-list{display:flex;flex-direction:column;gap:8px}
+html.hb-mode .drw-list a,html.hb-mode .drw-btn{display:flex;align-items:center;width:100%;min-height:44px;box-sizing:border-box;text-align:left;text-decoration:none;font:inherit;font-size:15px;font-weight:600;padding:9px 14px;border:1.5px solid #6f9d95;border-radius:10px;background:#fff;color:var(--brand);cursor:pointer}
+html.hb-mode .drw-list a.on{border:2.5px solid var(--brand);font-weight:800;padding:8px 13px}
+html.hb-mode .drw-list a:hover,html.hb-mode .drw-list a:focus-visible,html.hb-mode .drw-btn:hover,html.hb-mode .drw-btn:focus-visible,html.hb-mode .drw-list a.on:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+html.hb-mode .drw-who{margin:0;font-size:13.5px;color:var(--muted)}html.hb-mode .drw-who:empty{display:none}
+html.hb-mode .kz-top{top:70px}
+@media (prefers-reduced-motion:reduce){.drw{animation:none}}
+body.a-hc .hb,body.a-hc .drw,body.a-hc .drw-list a,body.a-hc .drw-btn,body.a-hc .drw-x{background:#000;color:#fff;border-color:#fff}
+@media print{.hb,.drw,.drw-bg{display:none!important}}
+
+/* ===== Materi dari guru (Portal Guru › Bahan Ajar) ===== */
+.vs-ab{margin:0;padding-left:20px}.vs-ab li{margin:2px 0}.vs-tbl td.vs-no{text-align:center;font-weight:700}
+.gm-box{margin:6px 0 14px}.gm-box[hidden]{display:none}
+.gm-h{display:flex;align-items:center;gap:8px;margin:4px 0 2px;font-size:15px;font-weight:800;color:var(--brand)}
+.gm-badge{display:inline-block;font-size:12px;font-weight:700;color:var(--brand);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-left:4px;flex:0 0 auto}
+.gm-ket{margin:0 0 8px;color:var(--muted);font-size:14.5px}
+.gm-body canvas{display:block;max-width:100%;height:auto;margin:0 auto 12px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.gm-body img,.gm-body video{display:block;max-width:100%;margin:0 auto;border-radius:8px}
+.gm-body pre{white-space:pre-wrap;font:inherit}
+.vv-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}.vv-frame.tall{aspect-ratio:auto;height:75vh;background:#fff;border:1px solid var(--line)}
+.vv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pa-doc{font-size:15.5px;line-height:1.7}.pa-doc table{border-collapse:collapse;width:100%;margin:8px 0}.pa-doc td,.pa-doc th{border:1px solid #b9cfca;padding:5px 8px;vertical-align:top}
+.pa-slide{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 10px;background:#fbfdfc}.pa-slide b{color:var(--brand)}
+.gm-dl{text-align:right;margin:8px 0 0;font-size:14px}.gm-dl a{color:var(--brand);font-weight:700}
+.gm-empty{padding:14px 16px;border:1px dashed #8fb3ab;border-radius:12px;color:var(--muted);background:#fff}
+body.no-bawaan .bawaan{display:none!important}
+
+/* pratinjau soal (Portal Guru) */
+html.pv-mode .tx-side,html.pv-mode .tx-qnav,html.pv-mode .tx-xrow,html.pv-mode .tx-prog,html.pv-mode .tx-wm,html.pv-mode header.top,html.pv-mode nav.tabs,html.pv-mode .hb,html.pv-mode footer{display:none!important}
+html.pv-mode .tx-xgrid{grid-template-columns:1fr!important}
+html.pv-mode .tx-opt.pv-key{border-color:#0a6650!important;background:#e2f4ee!important;box-shadow:inset 0 0 0 2px #0a6650}
+html.pv-mode .tx-opt.pv-key .k{background:#0a6650!important;color:#fff!important}
+.pv-pemb{margin-top:10px;padding:10px 14px;border-radius:10px;background:#e2f4ee;border:1px solid #0a6650;color:#0a4a3b;font-size:15px}.pv-pemb p{margin:6px 0 0;color:#1b2b29}
+
+.vs-title{margin:18px 0 8px;font-size:16px;color:var(--brand)}
+
+html.pv-guru .tx-xbar{display:none!important}
+html.pv-kuis .resbox,html.pv-kuis .kz-top,html.pv-kuis .kz-intro,html.pv-kuis .pager{display:none!important}html.pv-kuis .q.pv-cur{outline:3px solid #d9b35c;outline-offset:4px;border-radius:12px}html.pv-kuis #p-kuis .pv-gbar{top:0;margin:-8px -8px 14px;border-radius:10px}
+.pv-gbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:#fff4d1;border-bottom:2px solid #d9b35c;color:#5c3b00;font-size:14px}
+.pv-gbar .btn{padding:6px 12px;font-size:14px}.pv-gbar label{display:inline-flex;align-items:center;gap:6px}
 </style>
 <script>
 /* ===== PENGATURAN SERVER PORTAL GURU =====
@@ -565,18 +642,38 @@ body.a-hc a.xref{color:#00443f}
 window.VIVA_API_URL = '';
 </script>
 <script src="viva-config.js"></script>
+<script src="siswa-contoh.js"></script>
+<script src="kuis-soal.js"></script>
+<script src="viva-viewer.js"></script>
+<script src="viva-media.js?v=75"></script>
 </head>
 <body>
 
 <a class="skip" href="#main">Lompat ke konten</a>
 <header class="top"><div class="wrap">
+  <button class="hb hb-l" id="hbNav" type="button" aria-label="Buka menu halaman (1. Beranda sampai 8. Tes)" aria-expanded="false" aria-controls="drwNav" title="Menu halaman"><span class="hb-i" aria-hidden="true"><i></i><i></i><i></i></span></button>
   <img class="logo" alt="Logo VIVABIOLOGY" src="data:image/png;base64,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">
-  <div><div class="t1">VIVABIOLOGY</div><div class="t2">© Leonardus</div></div>
-  <button class="a11y-btn who-btn" id="whoBtn" type="button" title="Identitas siswa (klik untuk mengganti)">👤 <span id="whoName">Masuk</span></button>
-  <button class="a11y-btn ps-btn" id="btnPortalSiswa" type="button" title="Portal Siswa: identitas siswa">👤 Portal Siswa</button>
-  <a class="a11y-btn guru-btn" id="guruBtn" href="guru.html" title="Portal Guru (khusus guru)">🔒 Portal Guru</a>
+  <div><div class="t1">VIVABIOLOGY</div><div class="t2">©Leonardus</div></div>
+  <button class="a11y-btn who-btn" id="whoBtn" type="button" title="Identitas siswa (klik untuk mengganti)"><span id="whoName">Masuk</span></button>
+  <button class="a11y-btn ps-btn" id="btnPortalSiswa" type="button" title="Portal Siswa: identitas siswa">Portal Siswa</button>
+  <a class="a11y-btn guru-btn" id="guruBtn" href="guru.html" title="Portal Guru (khusus guru)">Portal Guru</a>
   <button class="a11y-btn" id="a11yBtn" aria-haspopup="dialog" aria-expanded="false">♿ Aksesibilitas</button>
+  <button class="hb hb-r" id="hbAcc" type="button" aria-label="Buka menu Portal Siswa, Portal Guru, dan Aksesibilitas" aria-expanded="false" aria-controls="drwAcc" title="Portal dan Aksesibilitas"><span class="hb-i" aria-hidden="true"><i></i><i></i><i></i></span></button>
 </div></header>
+<div class="drw-bg" id="drwBg" hidden></div>
+<aside class="drw drw-l" id="drwNav" role="dialog" aria-modal="true" aria-labelledby="drwNavT" hidden>
+  <div class="drw-h"><b id="drwNavT">Menu E-Module</b><button class="drw-x" type="button" data-drwx aria-label="Tutup menu">✕</button></div>
+  <nav class="drw-list" id="drwNavList" aria-label="Halaman E-Module"></nav>
+</aside>
+<aside class="drw drw-r" id="drwAcc" role="dialog" aria-modal="true" aria-labelledby="drwAccT" hidden>
+  <div class="drw-h"><b id="drwAccT">Portal &amp; Aksesibilitas</b><button class="drw-x" type="button" data-drwx aria-label="Tutup menu">✕</button></div>
+  <p class="drw-who" id="drwWho"></p>
+  <div class="drw-list">
+    <button class="drw-btn" type="button" id="drwSiswa">Portal Siswa</button>
+    <button class="drw-btn" type="button" id="drwGuru">Portal Guru</button>
+    <button class="drw-btn" type="button" id="drwA11y">♿ Aksesibilitas</button>
+  </div>
+</aside>
 
 <nav class="tabs"><div class="wrap" id="nav">
   <a href="#beranda" data-p="beranda">1. Beranda</a>
@@ -616,10 +713,11 @@ window.VIVA_API_URL = '';
 <section class="page" id="p-pendahuluan">
   <h2 class="ptitle">Pendahuluan</h2>
   <p class="psub">Klik salah satu judul untuk membuka penjelasannya.</p>
+  <div class="gm-box" id="gm-pendahuluan" hidden></div>
 
   <details class="acc" data-g="pend">
-    <summary><span class="k">A</span><span class="acc-t">Identitas E-Module</span></summary>
-    <div class="acc-body">
+    <summary><span class="k">A</span><span class="acc-t">Identitas, Deskripsi, dan Karakteristik E-Module</span></summary>
+    <div class="acc-wrap"><div class="pend-sub" data-title="Identitas E-Module"><h3 class="pend-h">Identitas E-Module</h3><div class="acc-body">
   <div class="tablewrap"><table class="t ident">
     <tr><td>1) Nama Penyusun</td><td><b>Leonardus</b></td></tr>
     <tr><td>2) Fase</td><td>F</td></tr>
@@ -628,11 +726,7 @@ window.VIVA_API_URL = '';
     <tr><td>5) Materi Pokok</td><td>Pembelahan Sel</td></tr>
     <tr><td>6) Alokasi Waktu</td><td>8 JP</td></tr>
   </table></div>
-    </div>
-  </details>
-  <details class="acc" data-g="pend">
-    <summary><span class="k">B</span><span class="acc-t">Deskripsi E-Module</span></summary>
-    <div class="acc-body">
+    </div></div><div class="pend-sub" data-title="Deskripsi E-Module"><h3 class="pend-h">Deskripsi E-Module</h3><div class="acc-body">
   <div class="card">
     <p>E-Module ini dirancang dengan pendekatan Pembelajaran Mendalam (<i>Deep Learning</i>) untuk membangun pemahaman konseptual yang kokoh mengenai pembelahan sel. Melalui integrasi 3D Virtual Simulation, murid diajak melakukan investigasi mandiri terhadap dinamika, pergerakan, dan pemisahan kromosom pada mitosis dan meiosis secara nyata. Simulasi interaktif ini memungkinkan siswa mengontrol proses pembelajaran (memutar, memperbesar, menghentikan, dan mengulang fase pembelahan) untuk menganalisis hubungan antara struktur sel, mekanisme pembelahan, dan implikasi genetiknya secara kritis.</p>
     <p style="margin-bottom:0"><b>Tiga Elemen Utama Deep Learning dalam Modul Ini:</b></p>
@@ -642,18 +736,30 @@ window.VIVA_API_URL = '';
     <div class="card el"><b>2) Meaningful Learning</b>Mengaitkan konsep abstrak pembelahan sel dengan fenomena nyata seperti regenerasi jaringan hingga kelainan kromosom.</div>
     <div class="card el"><b>3) Joyful Learning</b>Menyediakan ruang eksperimentasi virtual yang bebas, interaktif, serta berbasis tantangan eksplorasi simulasi 3D.</div>
   </div>
-    </div>
+    </div></div><div class="pend-sub" data-title="Karakteristik E-Module"><h3 class="pend-h">Karakteristik E-Module</h3><div class="acc-body">
+  <p>E-Module ini memiliki karakteristik:</p>
+  <div class="grid4">
+    <div class="card char"><div class="ic">🖐️</div><div><b>1) Interaktif</b><span>Murid melakukan eksplorasi langsung terhadap objek.</span></div></div>
+    <div class="card char"><div class="ic">🎨</div><div><b>2) Visual</b><span>Menggunakan gambar, animasi, diagram, dan model 3D.</span></div></div>
+    <div class="card char"><div class="ic">🧭</div><div><b>3) Spasial</b><span>Memberikan kesempatan kepada murid untuk memahami objek dari berbagai orientasi.</span></div></div>
+    <div class="card char"><div class="ic">👤</div><div><b>4) Mandiri</b><span>Dapat digunakan secara individual.</span></div></div>
+    <div class="card char"><div class="ic">🪜</div><div><b>5) Bertahap</b><span>Materi disusun dari konsep dasar menuju proses pembelahan sel.</span></div></div>
+    <div class="card char"><div class="ic">🧪</div><div><b>6) Berbasis simulasi</b><span>Proses pembelahan dapat diamati secara dinamis.</span></div></div>
+    <div class="card char"><div class="ic">💬</div><div><b>7) Memiliki umpan balik</b><span>Terutama pada aktivitas dan asesmen.</span></div></div>
+    <div class="card char"><div class="ic">💻</div><div><b>8) Adaptif terhadap pembelajaran digital</b><span>Dapat digunakan melalui komputer/laptop atau perangkat yang mendukung.</span></div></div>
+  </div>
+    </div></div></div>
   </details>
   <details class="acc" data-g="pend">
-    <summary><span class="k">C</span><span class="acc-t">Petunjuk Penggunaan E-Module</span></summary>
-    <div class="acc-body">
+    <summary><span class="k">B</span><span class="acc-t">Petunjuk Penggunaan E-Module dan Simulasi 3D</span></summary>
+    <div class="acc-wrap"><div class="pend-sub" data-title="Petunjuk Penggunaan E-Module"><h3 class="pend-h">Petunjuk Penggunaan E-Module</h3><div class="acc-body">
     <div class="guide">
       <p>Ikuti langkah berikut agar kegiatan belajar dengan E-Module ini berjalan runtut.</p>
       <h4>1. Memulai</h4>
       <ol>
         <li>Buka E-Module melalui tautan online atau file <b>index.html</b> menggunakan browser terbaru (Chrome, Edge, Firefox, atau Safari). E-Module memerlukan internet saat pertama kali dibuka.</li>
         <li>Saat E-Module pertama kali dibuka, isi <b>Identitas Siswa</b> (Nama, Kelas, dan Tanggal), lalu tekan <b>Masuk ke E-Module</b>. Identitas tampil di kanan atas dan dapat diganti dengan mengekliknya. Aktivitas belajar dan jawabanmu tercatat di <b>Portal Guru</b>.</li>
-        <li>Pada <b>Sampul</b>, tekan <b>Mulai Belajar</b>
+        <li>Pada <b>Beranda</b>, tekan <b>Mulai Belajar</b>
  untuk masuk ke Pendahuluan, atau <b>Buka Simulasi 3D</b> untuk langsung ke simulasi.</li>
       </ol>
       <h4>2. Berpindah halaman</h4>
@@ -666,10 +772,10 @@ window.VIVA_API_URL = '';
       <ol>
         <li>Baca <b>Pendahuluan</b>, terutama Tujuan Pembelajaran dan Alur Tujuan Pembelajaran, agar Anda mengetahui target setiap pertemuan.</li>
         <li>Pelajari <b>Materi</b> sesuai pertemuan: Pertemuan 1 <i>Kromosom</i>, Pertemuan 2 <i>Pembelahan Mitosis</i>, dan Pertemuan 3 <i>Pembelahan Meiosis</i>. Klik gambar untuk memperbesarnya. Tombol <b>Amati di Simulasi 3D</b> membuka bagian atau fase yang sesuai pada simulasi.</li>
-        <li>Lakukan eksplorasi pada menu <b>Simulasi 3D</b> (lihat bagian D. Petunjuk Penggunaan Simulasi 3D).</li>
+        <li>Lakukan eksplorasi pada menu <b>Simulasi 3D</b> (lihat bagian B. Petunjuk Penggunaan E-Module dan Simulasi 3D).</li>
         <li>Kerjakan <b>Tantangan Eksplorasi 3D</b>. Buat prediksi terlebih dahulu, tekan <b>Amati Simulasi 3D</b> untuk membuktikannya, lalu buka <i>Lihat petunjuk</i> untuk mencocokkan jawaban. Centang tantangan yang sudah selesai.</li>
         <li>Baca <b>Rangkuman</b> untuk mengulang konsep-konsep penting.</li>
-        <li>Kerjakan <b>Kuis</b> berisi 10 soal pilihan ganda. Setiap soal memuat model 3D yang dapat diputar; amati model dari berbagai sudut pandang sebelum menjawab. Pilih satu jawaban pada setiap soal, lalu tekan <b>Periksa Jawaban</b>. Jawaban benar, jawaban salah, dan pembahasan akan ditampilkan. Nilai minimal <b>75</b> berarti tuntas. Tekan <b>Ulangi</b> untuk mencoba kembali.</li>
+        <li>Kerjakan <b>Kuis</b> berisi <span class="kzN">10</span> soal pilihan ganda. Setiap soal memuat model 3D yang dapat diputar; amati model dari berbagai sudut pandang sebelum menjawab. Pilih satu jawaban pada setiap soal, lalu tekan <b>Periksa Jawaban</b>. Jawaban benar, jawaban salah, dan pembahasan akan ditampilkan. Nilai minimal <b>75</b> berarti tuntas. Tekan <b>Ulangi</b> untuk mencoba kembali.</li>
       </ol>
       <h4>4. Fitur pendukung</h4>
       <ul>
@@ -678,11 +784,7 @@ window.VIVA_API_URL = '';
         <li>Setelah dibuka sekali saat online, E-Module dapat digunakan kembali tanpa internet pada perangkat dan browser yang sama.</li>
       </ul>
     </div>
-    </div>
-  </details>
-  <details class="acc" data-g="pend">
-    <summary><span class="k">D</span><span class="acc-t">Petunjuk Penggunaan Simulasi 3D</span></summary>
-    <div class="acc-body">
+    </div></div><div class="pend-sub" data-title="Petunjuk Penggunaan Simulasi 3D"><h3 class="pend-h">Petunjuk Penggunaan Simulasi 3D</h3><div class="acc-body">
     <div class="guide">
       <p>Menu <b>4. Simulasi 3D</b> berisi tiga simulasi, yaitu <b>Struktur Kromosom</b>, <b>Mitosis</b>, dan <b>Meiosis</b>. Pilih simulasi dengan tombol di atas layar simulasi. Setiap simulasi terdiri atas layar utama (model 3D), panel <b>Struktur</b> di sebelah kanan, dan bilah kontrol di bawah layar.</p>
       <h4>1. Kontrol umum (semua simulasi)</h4>
@@ -690,7 +792,7 @@ window.VIVA_API_URL = '';
         <li><b>Seret</b> model untuk memutarnya ke segala arah. <b>Gulir</b> (mouse) atau <b>cubit</b> (layar sentuh), atau gunakan slider dan tombol − / + untuk memperbesar dan memperkecil.</li>
         <li><b>Klik label</b> pada model atau nama bagian pada panel <b>Struktur</b>. Penjelasan bagian tersebut muncul di <b>kanan atas layar utama</b>, dan model bergeser agar tidak tertutup. Tekan ✕ untuk menutupnya; model kembali ke tengah.</li>
         <li>Tombol ↻ menyalakan atau mematikan putar otomatis, tombol label menampilkan atau menyembunyikan label, dan tombol ⛶ membuka layar penuh.</li>
-        <li>Tombol <b>🔊 Dengarkan penjelasan simulasi</b> di bawah layar membacakan penjelasan yang sedang tampil, disertai teks berjalan.</li>
+        <li>Penjelasan simulasi dapat dibacakan lewat menu <b>♿ Aksesibilitas › ▶ Dengarkan penjelasan simulasi</b>, disertai teks berjalan.</li>
       </ul>
       <h4>2. Simulasi Struktur Kromosom</h4>
       <ul>
@@ -716,33 +818,13 @@ window.VIVA_API_URL = '';
       <p>Model 3D dibuat secara prosedural sebagai ilustrasi pembelajaran dengan 2n = 46 pada interfase dan 2n = 8 (empat pasang kromosom homolog) pada meiosis. Warna merah dan biru pada meiosis menunjukkan kromosom homolog yang berasal dari induk maternal dan paternal. Sel hanya menampilkan struktur yang berperan langsung dalam pembelahan: membran sel, nukleus (membran inti, nukleolus, kromatin), kromosom (kromatid, sentromer, kinetokor), sentrosom dan sentriol, serta benang spindel. Label menunjuk perkiraan posisi struktur. Ukuran dan warna tidak berskala sebenarnya.</p>
       <p class="muted" style="font-size:13px">Author @leonardus2026vivabiology · Simulasi Struktur Kromosom: WebGL tanpa pustaka eksternal · Simulasi Mitosis dan Meiosis: Three.js r169 (MIT) · font Inter Tight (SIL OFL 1.1)</p>
     </div>
-    </div>
+    </div></div></div>
   </details>
   <details class="acc" data-g="pend">
-    <summary><span class="k">E</span><span class="acc-t">Karakteristik E-Module</span></summary>
-    <div class="acc-body">
-  <p>E-Module ini memiliki karakteristik:</p>
-  <div class="grid4">
-    <div class="card char"><div class="ic">🖐️</div><div><b>1) Interaktif</b><span>Murid melakukan eksplorasi langsung terhadap objek.</span></div></div>
-    <div class="card char"><div class="ic">🎨</div><div><b>2) Visual</b><span>Menggunakan gambar, animasi, diagram, dan model 3D.</span></div></div>
-    <div class="card char"><div class="ic">🧭</div><div><b>3) Spasial</b><span>Memberikan kesempatan kepada murid untuk memahami objek dari berbagai orientasi.</span></div></div>
-    <div class="card char"><div class="ic">👤</div><div><b>4) Mandiri</b><span>Dapat digunakan secara individual.</span></div></div>
-    <div class="card char"><div class="ic">🪜</div><div><b>5) Bertahap</b><span>Materi disusun dari konsep dasar menuju proses pembelahan sel.</span></div></div>
-    <div class="card char"><div class="ic">🧪</div><div><b>6) Berbasis simulasi</b><span>Proses pembelahan dapat diamati secara dinamis.</span></div></div>
-    <div class="card char"><div class="ic">💬</div><div><b>7) Memiliki umpan balik</b><span>Terutama pada aktivitas dan asesmen.</span></div></div>
-    <div class="card char"><div class="ic">💻</div><div><b>8) Adaptif terhadap pembelajaran digital</b><span>Dapat digunakan melalui komputer/laptop atau perangkat yang mendukung.</span></div></div>
-  </div>
-    </div>
-  </details>
-  <details class="acc" data-g="pend">
-    <summary><span class="k">F</span><span class="acc-t">Capaian Pembelajaran</span></summary>
-    <div class="acc-body">
+    <summary><span class="k">C</span><span class="acc-t">Capaian, Tujuan, dan Indikator Pembelajaran</span></summary>
+    <div class="acc-wrap"><div class="pend-sub" data-title="Capaian Pembelajaran"><h3 class="pend-h">Capaian Pembelajaran</h3><div class="acc-body">
   <div class="card"><p style="margin:0">Pada akhir Fase F, murid mampu mengaitkan hubungan antara struktur dan fungsi organel di dalam sel; menerapkan prinsip-prinsip bioproses yang terjadi di dalam sel; menganalisis keterkaitan antar sistem organ dalam tubuh untuk merespons stimulus internal dan eksternal; menerapkan prinsip pewarisan sifat; mengaitkan mekanisme evolusi dengan proses terjadi keanekaragaman dan kelangsungan hidup organisme; menerapkan prinsip pertumbuhan dan perkembangan; serta menganalisis proses bioteknologi modern.</p></div>
-    </div>
-  </details>
-  <details class="acc" data-g="pend">
-    <summary><span class="k">G</span><span class="acc-t">Tujuan Pembelajaran</span></summary>
-    <div class="acc-body">
+    </div></div><div class="pend-sub" data-title="Tujuan Pembelajaran"><h3 class="pend-h">Tujuan Pembelajaran</h3><div class="acc-body">
   <div class="card">
     <p>Setelah mempelajari E-Module dan melakukan eksplorasi melalui 3D Virtual Simulation, murid diharapkan mampu:</p>
     <ol style="margin-bottom:0">
@@ -751,10 +833,31 @@ window.VIVA_API_URL = '';
       <li>Menganalisis tahapan pembelahan meiosis melalui eksplorasi 3D Virtual Simulation.</li>
     </ol>
   </div>
-    </div>
+    </div></div><div class="pend-sub" data-title="Indikator Ketercapaian Tujuan Pembelajaran" id="pendH"><h3 class="pend-h">Indikator Ketercapaian Tujuan Pembelajaran</h3><div class="acc-body">
+  <div class="iktp-box">
+  <div class="tablewrap"><table class="t">
+    <tr><th style="width:38%">Tujuan Pembelajaran</th><th>Indikator Ketercapaian Tujuan Pembelajaran</th></tr>
+    <tr><td>1. Menganalisis struktur dan bagian-bagian kromosom menggunakan 3D Virtual Simulation.</td><td><ol class="vs-ab"><li>Mengidentifikasi bagian-bagian kromosom (kromatid, sentromer, lengan p, lengan q, dan telomer) pada model 3D.</li><li>Membedakan tipe kromosom berdasarkan letak sentromer.</li></ol></td></tr>
+    <tr><td>2. Menganalisis tahapan pembelahan mitosis melalui eksplorasi 3D Virtual Simulation.</td><td><ol class="vs-ab"><li>Mengurutkan tahapan mitosis berdasarkan pengamatan model 3D.</li><li>Menjelaskan peristiwa penting pada setiap fase mitosis dan sitokinesis.</li></ol></td></tr>
+    <tr><td>3. Menganalisis tahapan pembelahan meiosis melalui eksplorasi 3D Virtual Simulation.</td><td><ol class="vs-ab"><li>Membedakan peristiwa pada meiosis I dan meiosis II.</li><li>Menjelaskan peristiwa pindah silang dan perannya terhadap keragaman genetik.</li><li>Membandingkan hasil pembelahan mitosis dan meiosis.</li></ol></td></tr>
+  </table></div>
+  </div>
+  <div class="vs-box bawaan">
+  <h4 class="vs-title">Aspek, Indikator, dan Implementasi Kemampuan Visual Spasial</h4>
+  <div class="tablewrap"><table class="t vs-tbl">
+    <tr><th style="width:42px">No</th><th style="width:19%">Aspek Kemampuan Visual-Spasial</th><th style="width:33%">Indikator Kemampuan Visual-Spasial</th><th>Implementasi Kemampuan Visual-Spasial</th></tr>
+    <tr><td class="vs-no">1</td><td><b>Orientasi Spasial</b></td><td><ol class="vs-ab" type="a"><li>Mampu menentukan arah dan posisi objek terhadap lingkungan</li><li>Mampu membaca dan memahami orientasi peta atau diagram</li></ol></td><td>Rotasi bebas 360°, putar otomatis, dan tombol tampilan 3D/2D (tampak depan) untuk mengamati sel dan kromosom dari berbagai arah; Tantangan Eksplorasi 3D no. 4; Kuis no. 1 dan 2.</td></tr>
+    <tr><td class="vs-no">2</td><td><b>Rotasi Mental</b></td><td><ol class="vs-ab" type="a"><li>Mampu memutar objek secara mental dalam berbagai arah</li><li>Mampu menentukan posisi objek setelah diputar</li></ol></td><td>Murid memprediksi tampilan sel sebelum memutarnya, lalu memeriksa hasilnya dengan rotasi 3D, baik pada model kromosom maupun model sel; Tantangan Eksplorasi 3D no. 2 dan 5; Kuis no. 3 dan 4.</td></tr>
+    <tr><td class="vs-no">3</td><td><b>Persepsi Spasial</b></td><td><ol class="vs-ab" type="a"><li>Mampu memahami hubungan posisi antar objek dalam ruang</li><li>Mampu mengidentifikasi jarak, arah, dan posisi relatif objek</li></ol></td><td>Simulasi 3D struktur kromosom yang membandingkan letak bagian yang sama pada Model A (mikrograf elektron) dan Model B (ilustrasi skematik); gambar bagian-bagian kromosom pada Materi; pengamatan letak sentromer terhadap lengan p, lengan q, dan telomer pada model kromosom, serta letak bivalen, kiasmata, dan bidang ekuator terhadap kutub sel dengan zoom dan tombol <i>Perbesar pada model</i>; Tantangan Eksplorasi 3D no. 1 dan 9; Kuis no. 5 dan 6.</td></tr>
+    <tr><td class="vs-no">4</td><td><b>Visualisasi Spasial</b></td><td><ol class="vs-ab" type="a"><li>Mampu memvisualisasikan bentuk objek secara mental tanpa melihat langsung</li><li>Mampu memahami representasi gambar 2D menjadi bentuk 3D atau sebaliknya</li></ol></td><td>Animasi replikasi DNA (fase S), kondensasi kromatin menjadi kromosom, dan penyempitan membran saat sitokinesis; fitur jeda dan bilah kemajuan yang dapat digeser; Kuis no. 7.</td></tr>
+    <tr><td class="vs-no">5</td><td><b>Hubungan Spasial</b></td><td><ol class="vs-ab" type="a"><li>Mampu menentukan letak, arah, jarak, dan keterkaitan posisi suatu benda terhadap benda lain dalam ruang 2D maupun 3D</li><li>Mampu mengenali bagian-bagian suatu bangun atau susunan objek yang saling berhubungan dalam satu sistem ruang</li></ol></td><td>Label struktur pada model 3D yang dapat diklik untuk membuka penjelasan (kromatin, kromosom, kromatid, sentromer, kinetokor, sentrosom, sentriol, benang spindel, bivalen, kiasmata, membran inti, alur pembelahan) serta daftar Struktur; tombol mikrotubulus pada model kromosom yang menampilkan benang spindel pada kinetokor; mikrotubulus spindel yang tumbuh dari sentriol di kutub dan melekat pada kinetokor tiap kromatid/kromosom homolog; Tantangan Eksplorasi 3D no. 3 dan 6; Kuis no. 8 dan 9.</td></tr>
+    <tr><td class="vs-no">6</td><td><b>Transformasi Spasial</b></td><td><ol class="vs-ab" type="a"><li>Mampu mengubah bentuk objek (misalnya dilipat, diputar, diperbesar) secara mental</li><li>Mampu memprediksi perubahan bentuk setelah transformasi</li></ol></td><td>Pergerakan kromosom dari inti → bidang ekuator → kutub, serta perubahan arah spindel dari meiosis I ke meiosis II; fitur <i>Tebak Fase</i> untuk mengenali fase dari susunan dan orientasi kromosom; Tantangan Eksplorasi 3D no. 7–8; Kuis no. 10.</td></tr>
+  </table></div>
+  </div>
+    </div></div></div>
   </details>
   <details class="acc" data-g="pend">
-    <summary><span class="k">H</span><span class="acc-t">Alur Tujuan Pembelajaran</span></summary>
+    <summary><span class="k">D</span><span class="acc-t">Alur Tujuan Pembelajaran</span></summary>
     <div class="acc-body">
   <div class="tablewrap"><table class="t">
     <tr><th style="width:110px">Pertemuan</th><th>Fokus Topik Utama</th><th>Output Pembelajaran</th></tr>
@@ -764,27 +867,14 @@ window.VIVA_API_URL = '';
   </table></div>
     </div>
   </details>
-  <details class="acc" data-g="pend">
-    <summary><span class="k">I</span><span class="acc-t">Indikator Kemampuan Visual-Spasial</span></summary>
-    <div class="acc-body">
-  <div class="tablewrap"><table class="t">
-    <tr><th style="width:36%">Indikator</th><th>Implementasi dalam E-Module</th></tr>
-    <tr><td><b>1) Orientasi spasial</b><br><span class="muted">Menentukan posisi objek dari arah berbeda</span></td><td>Rotasi bebas 360°, putar otomatis, dan tombol tampilan 3D/2D (tampak depan) untuk mengamati sel dan kromosom dari berbagai arah; Tantangan Eksplorasi 3D no. 4; Kuis no. 1 dan 2.</td></tr>
-    <tr><td><b>2) Rotasi mental</b><br><span class="muted">Membayangkan perubahan objek setelah diputar</span></td><td>Murid memprediksi tampilan sel sebelum memutarnya, lalu memeriksa hasilnya dengan rotasi 3D, baik pada model kromosom maupun model sel; Tantangan Eksplorasi 3D no. 2 dan 5; Kuis no. 3 dan 4.</td></tr>
-    <tr><td><b>3) Persepsi spasial</b><br><span class="muted">Menginterpretasikan hubungan posisi antarstruktur</span></td><td>Simulasi 3D struktur kromosom yang membandingkan letak bagian yang sama pada Model A (mikrograf elektron) dan Model B (ilustrasi skematik); gambar bagian-bagian kromosom pada Materi; pengamatan letak sentromer terhadap lengan p, lengan q, dan telomer pada model kromosom, serta letak bivalen, kiasmata, dan bidang ekuator terhadap kutub sel dengan zoom dan tombol <i>Perbesar pada model</i>; Tantangan Eksplorasi 3D no. 1 dan 9; Kuis no. 5 dan 6.</td></tr>
-    <tr><td><b>4) Visualisasi spasial</b><br><span class="muted">Membayangkan perubahan bentuk/posisi objek</span></td><td>Animasi replikasi DNA (fase S), kondensasi kromatin menjadi kromosom, dan penyempitan membran saat sitokinesis; fitur jeda dan bilah kemajuan yang dapat digeser; Kuis no. 7.</td></tr>
-    <tr><td><b>5) Hubungan spasial</b><br><span class="muted">Menentukan hubungan kromosom, spindel, sentriol, dan kutub sel</span></td><td>Label struktur pada model 3D yang dapat diklik untuk membuka penjelasan (kromatin, kromosom, kromatid, sentromer, kinetokor, sentrosom, sentriol, benang spindel, bivalen, kiasmata, membran inti, alur pembelahan) serta daftar Struktur; tombol mikrotubulus pada model kromosom yang menampilkan benang spindel pada kinetokor; mikrotubulus spindel yang tumbuh dari sentriol di kutub dan melekat pada kinetokor tiap kromatid/kromosom homolog; Tantangan Eksplorasi 3D no. 3 dan 6; Kuis no. 8 dan 9.</td></tr>
-    <tr><td><b>6) Transformasi spasial</b><br><span class="muted">Mengikuti perubahan orientasi kromosom selama pembelahan</span></td><td>Pergerakan kromosom dari inti → bidang ekuator → kutub, serta perubahan arah spindel dari meiosis I ke meiosis II; fitur <i>Tebak Fase</i> untuk mengenali fase dari susunan dan orientasi kromosom; Tantangan Eksplorasi 3D no. 7–8; Kuis no. 10.</td></tr>
-  </table></div>
-    </div>
-  </details>
-  <div class="pager"><a class="btn" href="#beranda">← Sampul</a><a class="btn primary" href="#materi">Materi →</a></div>
+  <div class="pager"><a class="btn" href="#beranda">← Beranda</a><a class="btn primary" href="#materi">Materi →</a></div>
 </section>
 
 <!-- ======================= 3. MATERI ======================= -->
 <section class="page" id="p-materi">
   <h2 class="ptitle">Materi</h2>
   <p class="psub">Klik salah satu judul untuk membuka materinya.</p>
+  <div class="gm-box" id="gm-materi" hidden></div>
 
   <details class="acc" data-g="materi">
     <summary><span class="k">A</span><span class="acc-t">Kromosom</span><span class="acc-n">Pertemuan 1</span></summary>
@@ -904,7 +994,8 @@ window.VIVA_API_URL = '';
 <!-- ======================= 4. SIMULASI ======================= -->
 <section class="page" id="p-simulasi">
   <h2 class="ptitle">Simulasi 3D</h2>
-  <p class="psub">Pilih simulasi, lalu putar, perbesar, hentikan, dan ulangi. Petunjuk lengkap ada di Pendahuluan, bagian D.</p>
+  <p class="psub">Pilih simulasi, lalu putar, perbesar, hentikan, dan ulangi. Petunjuk lengkap ada di Pendahuluan, bagian B.</p>
+  <div class="gm-box" id="gm-simulasi" hidden></div>
   <div class="modebar">
     <div class="seg" id="modeSeg"><button data-m="kromosom" class="on">Struktur Kromosom</button><button data-m="mitosis">Mitosis</button><button data-m="meiosis">Meiosis</button></div>
   </div>
@@ -914,7 +1005,7 @@ window.VIVA_API_URL = '';
     <iframe id="frame-meiosis" title="Simulasi 3D pembelahan meiosis" allow="fullscreen" allowfullscreen hidden></iframe>
     <div class="simmsg" id="simMsg"><div class="spin"></div><span>Memuat simulasi 3D…</span></div>
   </div>
-  <div class="simlisten"><button class="btn small" id="simListen">🔊 Dengarkan penjelasan simulasi</button><span>Membacakan penjelasan bagian atau fase yang sedang tampil, disertai teks berjalan.</span><span id="simListenNote"></span></div>
+  <div class="simlisten" hidden><button class="btn small" id="simListen">🔊 Dengarkan penjelasan simulasi</button><span>Membacakan penjelasan bagian atau fase yang sedang tampil, disertai teks berjalan.</span><span id="simListenNote"></span></div>
   <div class="pager"><a class="btn" href="#materi">← Materi</a><a class="btn primary" href="#tantangan">Tantangan Eksplorasi 3D →</a></div>
 </section>
 
@@ -922,6 +1013,7 @@ window.VIVA_API_URL = '';
 <section class="page" id="p-tantangan">
   <h2 class="ptitle">Tantangan Eksplorasi 3D</h2>
   <p class="psub">Klik salah satu judul untuk membuka tantangannya. Buat prediksi terlebih dahulu, tekan <b>Amati Simulasi 3D</b> untuk membuktikannya, lalu centang tantangan yang sudah selesai.</p>
+  <div class="gm-box" id="gm-tantangan" hidden></div>
   <details class="acc" data-g="chal">
     <summary><span class="k">A</span><span class="acc-t">Tantangan Eksplorasi 3D Kromosom</span></summary>
     <div class="acc-body">
@@ -947,6 +1039,7 @@ window.VIVA_API_URL = '';
 <section class="page" id="p-rangkuman">
   <h2 class="ptitle">Rangkuman</h2>
   <p class="psub">Poin-poin penting pembelahan sel.</p>
+  <div class="gm-box" id="gm-rangkuman" hidden></div>
   <ol class="sum">
     <li>Pembelahan sel merupakan proses pembentukan sel baru. Terdapat dua jenis pembelahan sel, yaitu mitosis dan meiosis. Mitosis adalah proses pembentukan sel tubuh baru, sedangkan meiosis merupakan proses pembentukan gamet atau sel kelamin.</li>
     <li>Mitosis sangat penting bagi kelangsungan hidup karena melibatkan penggandaan seluruh komponen sel dan menghasilkan dua sel anak yang identik. Sebaliknya, meiosis mengurangi jumlah kromosom pada sel telur dan sel sperma menjadi setengah sehingga memungkinkan terjadinya variasi genetik.</li>
@@ -967,11 +1060,12 @@ window.VIVA_API_URL = '';
   <p class="psub kz-intro">Kuis ini dilakukan untuk mengukur pemahamanmu mengenai materi Pembelahan Sel Melalui Model 3D</p>
   <div class="kz-start" id="kzStart">
     <ul>
-      <li>10 soal pilihan ganda berbasis 6 aspek kemampuan visual-spasial.</li>
-      <li>Setiap soal dilengkapi model 3D yang dapat diputar dan dilihat dari berbagai sudut pandang (seret untuk memutar, gunakan tombol Depan/Samping/Atas/↻ 90°).</li>
+      <li><span class="kzN">10</span> soal pilihan ganda berbasis aspek kemampuan visual-spasial.</li>
+      <li>Setiap soal dilengkapi model 3D yang dapat diputar dan dilihat dari berbagai sudut pandang (seret untuk memutar, gunakan tombol Depan/Samping/Atas, putar 90° searah atau berlawanan jarum jam, putar 180° pada sumbu Y atau X, dan Atur ulang). Penunjuk sumbu X (merah), Y (hijau), dan Z (biru) di pojok kiri bawah ikut berputar bersama model.</li>
       <li>Pilih satu jawaban paling tepat, lalu tekan <b>Periksa Jawaban</b>.</li>
       <li>Waktu pengerjaan dihitung sejak tombol <b>Mulai Kuis</b> ditekan dan ditampilkan selama kamu mengerjakan.</li>
     </ul>
+    <p class="tx-msg" id="kzEmpty" role="status" hidden>Soal kuis belum disiapkan guru. Mintalah guru mengisi soal di Portal Guru › Kelola Kuis.</p>
     <button class="btn primary" id="kzMulai" type="button">▶ Mulai Kuis</button>
   </div>
   <div id="kzBody" hidden>
@@ -1000,34 +1094,19 @@ window.VIVA_API_URL = '';
       <div class="tx-card">
         <h3>Petunjuk Pengerjaan</h3>
         <ol class="tx-ins">
-          <li>Tes terdiri atas <b>Pretes</b> (dikerjakan sebelum mempelajari E-Module) dan <b>Postes</b> (dikerjakan setelah mempelajari E-Module). Kerjakan sesuai arahan guru.</li>
-          <li>Identitasmu (nama, kelas, dan tanggal) diambil dari data saat masuk E-Module dan tercatat bersama nilaimu.</li>
-          <li>Tes terdiri atas <b><span class="txN">30</span> soal pilihan ganda</b> dengan lima pilihan jawaban (A–E). Pilih <b>satu</b> jawaban yang paling tepat.</li>
-          <li>Setiap soal dilengkapi <b>model 3D</b> yang dapat diputar dan dilihat dari berbagai sudut pandang: seret untuk memutar, cubit atau gulir untuk memperbesar, atau gunakan tombol Depan/Samping/Atas/↻ 90°. Keterangan istilah dan keterangan arah diberikan pada soal yang memerlukannya.</li>
-          <li>Waktu pengerjaan <b><span class="txDur">75</span> menit</b>, dihitung sejak tombol Mulai ditekan. Sisa waktu tampil di pojok kanan atas dan peringatan muncul saat tersisa 5 menit. Jawaban <b>otomatis dikumpulkan</b> jika waktu habis.</li>
-          <li>Gunakan tombol <b>Sebelumnya</b>/<b>Berikutnya</b> atau peta nomor soal untuk berpindah. Tandai <b>Ragu-ragu</b> pada soal yang ingin kamu periksa lagi.</li>
-          <li>Soal yang dijawab benar mendapatkan <b>poin 1</b>, sedangkan soal yang salah atau tidak dijawab mendapatkan <b>poin 0</b>.</li>
-          <li>Periksa kembali semua jawaban sebelum menekan <b>Kumpulkan</b>.</li>
-          <li>Setelah dikumpulkan, kamu langsung melihat nilai dan pembahasan setiap soal.</li>
-          <li>Kerjakan tes ini dengan <b>jujur dan teliti</b>.</li>
+          <li><b>Pretes</b> dikerjakan sebelum dan <b>Postes</b> sesudah mempelajari E-Module. Identitasmu tercatat otomatis bersama nilai.</li>
+          <li><b><span class="txN">30</span> soal pilihan ganda</b> (A–E), waktu <b><span class="txDur">75</span> menit</b> sejak tombol Mulai ditekan. Jawaban otomatis dikumpulkan saat waktu habis. Jawaban benar bernilai 1.</li>
+          <li>Setiap soal memuat <b>model 3D</b>: seret untuk memutar, Ctrl + scroll atau cubit untuk memperbesar, atau gunakan tombol putar 90°, putar 180° sumbu Y/X, dan Atur ulang.</li>
+          <li>Pindah soal dengan <b>Sebelumnya</b>/<b>Berikutnya</b> atau peta nomor, tandai <b>Ragu-ragu</b> bila perlu, lalu periksa sebelum <b>Kumpulkan</b>. Nilai dan pembahasan langsung tampil.</li>
+          <li>Tes berjalan dalam <b>layar penuh</b>. Keluar layar penuh, pindah tab, salin/tempel, atau klik kanan dihitung pelanggaran; pada pelanggaran ke-<span class="txMax">3</span> jawaban <b>otomatis dikumpulkan</b>.</li>
+          <li>Mulai dengan <b>token</b> 5 huruf dari guru (berganti setiap 5 menit) atau password dari guru. Kerjakan sendiri dengan <b>jujur dan teliti</b>.</li>
         </ol>
       </div>
       <div class="tx-card">
-        <div class="tx-alert" role="note">
-          <b>Tata Tertib dan Pengawasan</b>
-          <ul>
-            <li>Tes berjalan dalam <b>mode layar penuh</b>. Jangan menekan Esc, berpindah tab, membuka aplikasi lain, atau meminimalkan jendela.</li>
-            <li>Setiap pelanggaran tercatat dan dilaporkan ke guru. Pada pelanggaran ke-<span class="txMax">3</span>, jawabanmu <b>otomatis dikumpulkan</b>.</li>
-            <li>Salin, tempel, klik kanan, cetak, dan tangkapan layar dinonaktifkan. Urutan soal dan pilihan jawaban diacak untuk setiap peserta.</li>
-            <li>Kerjakan sendiri tanpa bantuan buku, catatan, teman, atau perangkat lain.</li>
-            <li>Tes dimulai dengan <b>token dari guru</b>. Token terdiri atas 5 huruf kapital dan berganti setiap 2 menit. Setelah token diterima, kamu tidak perlu memasukkan password. Jika guru tidak memakai token, tes dimulai dengan <b>password</b> pretes atau postes dari guru.</li>
-            <li>Jika kamu keluar dari tes atau terjadi pelanggaran, tes terkunci. Kamu dapat masuk kembali dengan memasukkan <b>token terbaru dari guru</b>.</li>
-          </ul>
-        </div>
         <div class="tx-token">
           <label for="txToken"><b>🔑 Token tes</b></label>
           <div class="tx-trow"><input class="tx-tin" id="txToken" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="5 huruf" aria-describedby="txTokenMsg"><button class="btn" type="button" id="txTokenBtn">Masukkan token</button></div>
-          <p class="tx-note" id="txTokenMsg">Mintalah token kepada guru. Token berganti setiap 2 menit.</p>
+          <p class="tx-note" id="txTokenMsg">Mintalah token kepada guru. Token berganti setiap 5 menit.</p>
         </div>
         <label class="tx-check"><input type="checkbox" id="txSetuju"> Saya sudah membaca petunjuk dan akan mengerjakan asesmen dengan jujur.</label>
         <div class="tx-start">
@@ -1121,17 +1200,6 @@ window.VIVA_API_URL = '';
   </form>
 </div>
 
-<!-- password tes -->
-<div class="txpw" id="txPwDlg" role="dialog" aria-modal="true" aria-labelledby="txPwT" hidden>
-  <form class="txpw-card" id="txPwForm">
-    <h3 id="txPwT">Password Tes</h3>
-    <p>Masukkan password yang diberikan guru untuk memulai tes.</p>
-    <input class="txpw-in" id="txPwIn" type="password" autocomplete="off" aria-label="Password tes" placeholder="Password dari guru">
-    <p class="tx-msg" id="txPwErr" role="alert"></p>
-    <div class="tx-drow"><button class="btn" type="button" id="txPwCancel">Batal</button><button class="btn primary" type="submit">Lanjut</button></div>
-  </form>
-</div>
-
 <!-- ujian layar penuh -->
 <div class="tx-exam" id="tesExam" hidden>
   <div class="tx-xbar">
@@ -1152,6 +1220,7 @@ window.VIVA_API_URL = '';
         <div class="tx-qhead"><b id="txQNo"></b><span id="txQTag"></span></div>
         <p class="tx-qtext" id="txQText"></p>
         <figure class="tx-qfig" id="txQFig" hidden><img id="txQImg" alt=""><figcaption id="txQCap"></figcaption></figure>
+        <p class="tx-qtext" id="txQText2" hidden></p>
         <div id="txQExtra"></div><div id="txQ3d"></div>
         <div class="tx-opts" id="txOpts" role="radiogroup" aria-labelledby="txQText"></div>
         <div class="tx-qnav"><button class="btn" type="button" id="txPrev">‹ Sebelumnya</button><button class="btn tx-ragu" type="button" id="txRagu" aria-pressed="false">Ragu-ragu</button><button class="btn primary" type="button" id="txNext">Berikutnya ›</button></div>
@@ -1178,9 +1247,21 @@ window.VIVA_API_URL = '';
 'use strict';
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('emodul-pembelahan:'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('emodul-pembelahan:'+k,JSON.stringify(v));}catch(e){}}};
+const BIGDB=()=>new Promise((ok,no)=>{try{const r=indexedDB.open('vivabiology-simpan',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);}catch(e){no(e);}});
+async function getBig(k,d){const v=store.get(k,undefined);if(v&&v.__idb){try{const db=await BIGDB();const x=await new Promise(ok=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(undefined);});return x===undefined?d:x;}catch(e){return d;}}return v===undefined?d:v;}
 try{$('loginLogo').src=document.querySelector('header .logo').src;}catch(e){}
 /* ---------- identitas siswa & perekaman aktivitas (dikirim ke Portal Guru) ---------- */
-window.vivaGuru=()=>{try{return sessionStorage.getItem('viva-guru-pw')&&sessionStorage.getItem('viva-guru-nama')?sessionStorage.getItem('viva-guru-nama'):'';}catch(_){return '';}};
+/* Data pratinjau guru dibawa lewat alamat (?pratinjau-guru=1&d=…): tetap berfungsi saat file dibuka langsung dari folder,
+   karena sebagian browser (Firefox, Safari) memisahkan penyimpanan guru.html dan index.html. Berlaku 2 jam. */
+window.vivaPV=(function(){const QS=new URLSearchParams(location.search);if(!QS.has('pratinjau-guru'))return null;let P=null;const hm=/[#&]pvd=([^&]+)/.exec(location.hash),d=hm?hm[1]:QS.get('d');
+  if(d==='ls'){try{P=JSON.parse(localStorage.getItem('emodul-pembelahan:pvGuru')||'null');localStorage.removeItem('emodul-pembelahan:pvGuru');}catch(e){P=null;}
+    try{history.replaceState(null,'',location.pathname+'?pratinjau-guru=1#'+(P&&P.jenis==='kuis'?'kuis':'tes'));}catch(e){}if(P){try{sessionStorage.setItem('viva-pv',JSON.stringify(P));}catch(e){}}}
+  else if(d){try{P=JSON.parse(decodeURIComponent(escape(atob(d.replace(/-/g,'+').replace(/_/g,'/')))));}catch(e){P=null;}
+    try{history.replaceState(null,'',location.pathname+'?pratinjau-guru=1#'+(P&&P.jenis==='kuis'?'kuis':'tes'));}catch(e){}
+    if(P){try{sessionStorage.setItem('viva-pv',JSON.stringify(P));}catch(e){}}}
+  if(!P){try{P=JSON.parse(sessionStorage.getItem('viva-pv')||'null');}catch(e){}}
+  return P&&P.list&&P.list.length&&+P.exp>Date.now()?P:null;})();
+window.vivaGuru=()=>{try{if(sessionStorage.getItem('viva-guru-pw')&&sessionStorage.getItem('viva-guru-nama'))return sessionStorage.getItem('viva-guru-nama');}catch(_){}return window.vivaPV?(window.vivaPV.nama||'Guru'):'';};
 const LOG=(function(){
   const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
   const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return today()+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());};
@@ -1218,7 +1299,7 @@ const LOG=(function(){
   addEventListener('online',flush);setInterval(flush,20000);
   /* ---------- formulir identitas ---------- */
   const box=document.getElementById('login'),form=document.getElementById('loginForm'),inN=document.getElementById('inNama'),inK=document.getElementById('inKelas'),inT=document.getElementById('inTgl'),who=document.getElementById('whoName');
-  function showWho(){const g=!ident&&window.vivaGuru?vivaGuru():'';who.textContent=ident?ident.nama+' · '+ident.kelas:g?'Guru · '+g:'Masuk';document.body.classList.toggle('guru-mode',!!g);const gb=document.getElementById('guruBtn');if(gb)gb.textContent=window.vivaGuru&&vivaGuru()?'← Kembali ke Portal Guru':'🔒 Portal Guru';const w=document.getElementById('welName');if(w)w.textContent=ident?ident.nama:g?g+' (Guru)':'Siswa';const wb=document.getElementById('welcome');if(wb)wb.hidden=!ident&&!g;}
+  function showWho(){const g=!ident&&window.vivaGuru?vivaGuru():'';who.textContent=ident?ident.nama+' · '+ident.kelas:g?'Guru · '+g:'Masuk';document.body.classList.toggle('guru-mode',!!g);const gb=document.getElementById('guruBtn');if(gb)gb.textContent=window.vivaGuru&&vivaGuru()?'← Kembali ke Portal Guru':'Portal Guru';const w=document.getElementById('welName');if(w)w.textContent=ident?ident.nama:g?g+' (Guru)':'Siswa';const wb=document.getElementById('welcome');if(wb)wb.hidden=!ident&&!g;}
   function logout(){if(!ident)return;closePage();add('Keluar',{detail:'Siswa menekan tombol Keluar'});flush();beacon();
     ident=null;sid='';try{sessionStorage.removeItem('viva-sid');sessionStorage.removeItem('viva-ident');}catch(e){}page='';showWho();
     if(location.hash&&location.hash!=='#beranda')location.hash='#beranda';}
@@ -1231,7 +1312,7 @@ const LOG=(function(){
   function fillNames(sel){const k=pkK.value,L=RO.filter(r=>r.kelas===k).sort((a,b)=>a.nama.localeCompare(b.nama));pkN.disabled=!k;
     pkN.innerHTML='<option value="">'+(k?'— Pilih namamu —':'— Pilih kelas terlebih dahulu —')+'</option>'+L.map(r=>'<option value="'+escH(r.id)+'">'+escH(r.nama)+'</option>').join('');if(sel)pkN.value=sel;showNisn();}
   function showNisn(){}
-  function applyRoster(list,last){const curK=pkK.value,curN=pkN.value;RO=(list||[]).filter(x=>x&&x.id&&x.nama&&x.kelas);const ks=[...new Set(RO.map(r=>r.kelas))].sort();
+  function applyRoster(list,last){const curK=pkK.value,curN=pkN.value;if(!(list&&list.length))list=window.VIVA_SISWA_CONTOH||[];RO=(list||[]).filter(x=>x&&x.id&&x.nama&&x.kelas);const ks=[...new Set(RO.map(r=>r.kelas))].sort();
     pkK.innerHTML='<option value="">— Pilih kelas —</option>'+ks.map(k=>'<option>'+escH(k)+'</option>').join('');
     const lr=last&&last.rid?RO.find(r=>r.id===last.rid):null;if(curK&&ks.includes(curK)){pkK.value=curK;fillNames(curN);}else if(lr){pkK.value=lr.kelas;fillNames(lr.id);}else fillNames();
     setMode(RO.length?'pick':'manual');}
@@ -1682,9 +1763,10 @@ function single(o){const S=scene();S.dist=o.dist||3.2;const c=[0,0.25,0],r=0.1;c
 /* ---------- penampil ---------- */
 const viewers=[];let loop=false,io=null;
 function Viewer(box,key){this.box=box;this.S=SCENES[key]();this.R0=VIEWS[box.dataset.v0]||I3;this.R=this.R0;this.zoom=1;this.auto=false;this.showLbl=true;this.dirty=true;this.visible=false;
-  box.innerHTML='<div class="q3d-stage"><canvas></canvas><div class="q3d-lbls"></div><div class="q3d-hint">Seret untuk memutar · gulir/cubit untuk zoom</div></div>'
-   +'<div class="q3d-bar"><button type="button" data-v="depan">Depan</button><button type="button" data-v="samping">Samping</button><button type="button" data-v="atas">Atas</button><button type="button" data-a="rz" title="Putar 90° searah jarum jam pada bidang layar">↻ 90°</button><button type="button" data-a="auto" aria-pressed="false">Putar otomatis</button><button type="button" data-a="lbl" aria-pressed="true">Label</button><button type="button" data-a="reset">Atur ulang</button></div>';
-  this.cv=box.querySelector('canvas');this.ctx=this.cv.getContext('2d');this.lbl=box.querySelector('.q3d-lbls');
+  const VMg=window.VivaMedia,gzOn=!!(VMg&&VMg.gzHtml)&&!this.S.labels.some(L=>/\bax\b/.test(L.cls||''));
+  box.innerHTML='<div class="q3d-stage"><canvas></canvas><div class="q3d-lbls"></div><div class="q3d-hint">Seret untuk memutar · Ctrl + scroll, cubit, atau ＋/－ untuk zoom</div>'+(gzOn?VMg.gzHtml():'')+'</div>'
+   +'<div class="q3d-bar"><button type="button" data-v="depan">Depan</button><button type="button" data-v="samping">Samping</button><button type="button" data-v="atas">Atas</button><button type="button" data-a="rz" title="Putar model 90° searah jarum jam">↻ 90° searah jarum jam</button><button type="button" data-a="rzl" title="Putar model 90° berlawanan arah jarum jam">↺ 90° berlawanan jarum jam</button><button type="button" data-a="fy" title="Putar model 180° pada sumbu Y (hijau)">⇆ 180° sumbu Y</button><button type="button" data-a="fx" title="Putar model 180° pada sumbu X (merah)">⇅ 180° sumbu X</button><button type="button" data-a="auto" aria-pressed="false">Putar otomatis</button><button type="button" data-a="zin" aria-label="Perbesar">＋</button><button type="button" data-a="zout" aria-label="Perkecil">－</button><button type="button" data-a="lbl" aria-pressed="true">Label</button><button type="button" data-a="reset">Atur ulang</button></div>';
+  this.cv=box.querySelector('canvas');this.ctx=this.cv.getContext('2d');this.lbl=box.querySelector('.q3d-lbls');this.gz=box.querySelector('.vm-gz');
   this.lblEls=this.S.labels.map(L=>{const e=document.createElement('span');e.className='q3d-l '+(L.cls||'');e.textContent=L.t;this.lbl.appendChild(e);return e;});
   const st=box.querySelector('.q3d-stage'),ptr=new Map();let pinch0=0,z0=1;
   st.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;st.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);this.auto=false;this.syncBtns();if(ptr.size===2){const[a,b]=[...ptr.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]);z0=this.zoom;}});
@@ -1692,9 +1774,13 @@ function Viewer(box,key){this.box=box;this.S=SCENES[key]();this.R0=VIEWS[box.dat
     if(ptr.size===1){this.R=ortho(R3(rotX(dy*0.01),R3(rotY(dx*0.01),this.R)));this.dirty=true;}
     else if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch0>0){this.zoom=Math.max(0.55,Math.min(2.2,z0*pinch0/d));this.dirty=true;}}});
   const up=e=>{ptr.delete(e.pointerId);pinch0=0;};st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
-  st.addEventListener('wheel',e=>{e.preventDefault();this.zoom=Math.max(0.55,Math.min(2.2,this.zoom*Math.exp(e.deltaY*0.0012)));this.dirty=true;},{passive:false});
+  st.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();const dy=Math.max(-60,Math.min(60,e.deltaY));this.zoom=Math.max(0.55,Math.min(2.2,this.zoom*Math.exp(dy*0.004)));this.dirty=true;},{passive:false});
   box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{this.R=VIEWS[b.dataset.v];this.auto=false;this.syncBtns();this.dirty=true;});
   box.querySelector('[data-a="rz"]').onclick=()=>{this.R=ortho(R3(rotZ(-Math.PI/2),this.R));this.auto=false;this.syncBtns();this.dirty=true;};
+  box.querySelector('[data-a="zin"]').onclick=()=>{this.zoom=Math.max(0.55,this.zoom*0.85);this.dirty=true;};box.querySelector('[data-a="zout"]').onclick=()=>{this.zoom=Math.min(2.2,this.zoom/0.85);this.dirty=true;};
+  box.querySelector('[data-a="rzl"]').onclick=()=>{this.R=ortho(R3(rotZ(Math.PI/2),this.R));this.auto=false;this.syncBtns();this.dirty=true;};
+  box.querySelector('[data-a="fy"]').onclick=()=>{this.R=ortho(R3(this.R,rotY(Math.PI)));this.auto=false;this.syncBtns();this.dirty=true;};
+  box.querySelector('[data-a="fx"]').onclick=()=>{this.R=ortho(R3(this.R,rotX(Math.PI)));this.auto=false;this.syncBtns();this.dirty=true;};
   box.querySelector('[data-a="auto"]').onclick=()=>{this.auto=!this.auto;this.syncBtns();this.dirty=true;};
   box.querySelector('[data-a="lbl"]').onclick=()=>{this.showLbl=!this.showLbl;this.syncBtns();this.dirty=true;};
   box.querySelector('[data-a="reset"]').onclick=()=>{this.R=this.R0;this.zoom=1;this.auto=false;this.syncBtns();this.dirty=true;};
@@ -1704,6 +1790,7 @@ Viewer.prototype.draw=function(){const r=this.cv.getBoundingClientRect(),W=Math.
   const dpr=Math.min(window.devicePixelRatio||1,2),w=Math.round(W*dpr),h=Math.round(H*dpr);
   if(this.cv.width!==w||this.cv.height!==h){this.cv.width=w;this.cv.height=h;}
   if(glc.width<w||glc.height<h){glc.width=Math.max(glc.width,w);glc.height=Math.max(glc.height,h);}
+  if(this.gz)window.VivaMedia.gzSet(this.gz,[0,1,2].map(i=>[this.R[0][i],this.R[1][i],this.R[2][i]]));
   const aspect=W/H,dist=this.S.dist*this.zoom*(aspect<1.25?Math.min(1.9,1.25/aspect):1),eye=[0,0,dist];
   const Rc4=new Float32Array([this.R[0][0],this.R[1][0],this.R[2][0],0,this.R[0][1],this.R[1][1],this.R[2][1],0,this.R[0][2],this.R[1][2],this.R[2][2],0,0,0,0,1]);
   const Rc3=new Float32Array([this.R[0][0],this.R[1][0],this.R[2][0],this.R[0][1],this.R[1][1],this.R[2][1],this.R[0][2],this.R[1][2],this.R[2][2]]);
@@ -1737,78 +1824,47 @@ return{mountAll,has:k=>!!(k&&SCENES[k]),refresh:()=>viewers.forEach(v=>v.dirty=t
 const ORI={tegak:['↕','o-v','<b>Tegak</b>: searah atas–bawah layar, seperti tiang bendera.'],mendatar:['↔','o-h','<b>Mendatar</b>: searah kiri–kanan layar, seperti garis cakrawala.'],
   lurus:['⊥','o-p','<b>Tegak lurus</b>: dua garis atau bidang yang bertemu membentuk sudut 90° (siku-siku).'],
   xyz:['✣','o-x','<b>Sumbu X, Y, Z</b>: X = kiri–kanan (merah), Y = atas–bawah (hijau), Z = depan–belakang (biru). Penunjuk sumbu ikut berputar saat model diputar.']};
+/* teks soal dibelah di posisi gambar stimulus (sesuai berkas Word guru) */
+window.qSplit=function(q){const t=String((q&&q.q)||''),ip=q&&q.img&&!q.s3d&&q.ip>=0&&q.ip<t.length?q.ip:-1;return ip<0?[t,'']:[t.slice(0,ip).trim(),t.slice(ip).trim()];};
+const ORI_ALL=['tegak','mendatar','lurus','xyz'];
+window.vivaOriOf=function(q){q=q||{};const has3d=(typeof Q3D!=='undefined'&&Q3D.has?Q3D.has(q.scene):!!q.scene)||!!(q.m3d&&(q.m3d.data||q.m3d.html))||!!(q.s3d&&(q.img||q.stbl))||(q.om||[]).some(m=>m&&(m.m3d||m.d3));return has3d?ORI_ALL:[];};
 function oriBox(l){return l&&l.length?'<div class="ori-mini"><b>🧭 Keterangan arah</b><ul>'+l.map(k=>'<li><i class="'+ORI[k][1]+'">'+ORI[k][0]+'</i> '+ORI[k][2]+'</li>').join('')+'</ul>'+(l.some(k=>k!=='xyz')?'<small>Arah tegak dan mendatar dilihat dari layar pengamat. Jika model diputar, arah suatu struktur dapat berubah.</small>':'')+'</div>':'';}
 function ketBox(k){return k&&k.length?'<div class="ket"><b>📘 Keterangan istilah</b><ul>'+k.map(x=>'<li><b>'+x[0]+'</b>: '+x[1]+'</li>').join('')+'</ul></div>':'';}
-const QUIZ=[
-{asp:'1. Orientasi Spasial',ind:'1a · Menentukan arah dan posisi objek terhadap lingkungan',tp:'TP 2',scene:'q1',ori:['tegak','mendatar'],
- ket:[["Metafase","tahap mitosis ketika kromosom berjajar di tengah sel."],["Lempeng metafase (bidang ekuator)","bidang khayal di tengah sel, tempat kromosom berjajar; letaknya tegak lurus terhadap garis kutub–kutub."],["Sentriol","struktur berbentuk tabung pendek di kutub sel, pusat pembentukan benang spindel."]],
- q:'Model 3D menunjukkan sel pada <b>metafase mitosis</b>. Sentriol berlabel <b>P</b> berada di salah satu kutub sel. Putar model (atau tekan <b>Samping</b>) hingga kutub <b>P</b> tepat menghadap Anda. Dari arah pandang tersebut, bagaimana kromosom terlihat?',
- o:["Kromosom berjajar membentuk satu garis tegak di tengah sel", "Kromosom menyebar pada muka lempeng, mengelilingi pusat sel", "Kromosom berkumpul rapat di dekat sentriol pada kutub P", "Kromosom tertutup seluruhnya oleh sentriol pada kutub P", "Kromosom berjajar membentuk satu garis mendatar di tengah"],a:1,
- e:'Lempeng metafase tegak lurus terhadap sumbu kutub–kutub. Jika kutub P menghadap Anda, Anda melihat lempeng itu “dari depan wajahnya”, sehingga kromosom tampak menyebar pada bidang lingkaran ekuator. Garis lurus tegak hanya terlihat dari tampak depan (sumbu kutub mendatar di layar).'},
-{asp:'1. Orientasi Spasial',ind:'1b · Membaca dan memahami orientasi peta atau diagram',tp:'TP 2',scene:'q2',ori:['xyz'],
- ket:[["Anafase","tahap ketika kromatid saudara berpisah dan ditarik menuju kutub sel."],["Kromatid","salah satu dari dua salinan identik penyusun kromosom yang telah bereplikasi."],["Sumbu X, Y, Z","tiga arah dalam ruang 3D: X kiri–kanan, Y atas–bawah, Z depan–belakang."]],
- q:'Model 3D menunjukkan sel pada <b>anafase mitosis</b> lengkap dengan penunjuk sumbu <b>X</b> (merah), <b>Y</b> (hijau), dan <b>Z</b> (biru). Putar model dan baca penunjuk sumbunya. Sepanjang sumbu manakah kromatid bergerak menuju kutub?',
- o:["Sumbu Y, yaitu bergerak ke arah atas dan bawah sel", "Sumbu Z, yaitu bergerak ke arah depan dan belakang sel", "Ke pusat sel, yaitu bergerak dari segala arah ke tengah", "Sumbu X, yaitu bergerak ke arah kutub kiri dan kanan sel", "Bidang ekuator, yaitu bergerak melingkari tengah sel"],a:3,
- e:'Kedua sentriol (kutub sel) terletak pada ujung sumbu X, dan benang spindel menarik kromatid ke arah kutub tersebut. Karena itu, kromatid bergerak sejajar sumbu X. Saat model diputar, sumbu ikut berputar sehingga arah gerak tetap sejajar penunjuk X.'},
-{asp:'2. Rotasi Mental',ind:'2a · Memutar objek secara mental dalam berbagai arah',tp:'TP 1',scene:'q3',ori:['mendatar','xyz'],
- ket:[["Kromosom submetasentrik","kromosom yang sentromernya agak bergeser dari tengah, sehingga satu lengan lebih pendek."],["Lengan p dan lengan q","lengan p adalah lengan yang pendek, lengan q adalah lengan yang panjang."],["Sentromer","daerah penyempitan tempat kedua kromatid saudara menyatu."]],
- q:'Model menunjukkan satu <b>kromosom submetasentrik</b> dari tampak depan: lengan p (pendek) di atas sentromer. Bayangkan kromosom diputar <b>180° terhadap sumbu mendatar (sumbu X)</b>. Di manakah lengan p setelah diputar? Periksa jawabanmu dengan menyeret model ke atas atau ke bawah.',
- o:["Di bawah sentromer, sedangkan lengan q pindah ke atas", "Tetap di atas sentromer, lengan q tetap berada di bawah", "Di sebelah kiri sentromer, lengan q di sebelah kanan", "Di sebelah kanan sentromer, lengan q di sebelah kiri", "Tepat di depan sentromer, lengan q berada di belakang"],a:0,
- e:'Rotasi 180° terhadap sumbu mendatar membalik posisi atas–bawah. Lengan p yang semula di atas berpindah ke bawah sentromer, dan lengan q yang panjang berpindah ke atas.'},
-{asp:'2. Rotasi Mental',ind:'2b · Menentukan posisi objek setelah diputar',tp:'TP 2',scene:'q4',ori:['tegak','mendatar','lurus'],
- ket:[["Sentriol K1 dan K2","sentriol pada kutub kiri (K1) dan kutub kanan (K2) sel."],["Lempeng metafase","bidang tempat kromosom berjajar, selalu tegak lurus terhadap garis K1–K2."],["Tegak dan mendatar","tegak berarti searah atas–bawah layar; mendatar berarti searah kiri–kanan layar."]],
- q:'Pada model metafase, sentriol <b>K1</b> berada di kiri dan <b>K2</b> di kanan. Jika model diputar <b>90° searah jarum jam pada bidang layar</b> (tombol <b>↻ 90°</b>), di manakah K2 dan bagaimana posisi lempeng metafase?',
- o:["K2 berpindah ke atas, dan lempeng metafase tetap tegak", "K2 berpindah ke kiri, dan lempeng metafase tetap tegak", "K2 berpindah ke bawah, dan lempeng metafase jadi mendatar", "K2 tetap di kanan, dan lempeng metafase jadi mendatar", "K2 menghadap pengamat, dan lempeng metafase tidak tampak"],a:2,
- e:'Putaran 90° searah jarum jam memindahkan titik di kanan ke bawah. K2 berpindah ke bawah (K1 ke atas), dan lempeng metafase yang semula tegak menjadi mendatar karena selalu tegak lurus terhadap sumbu K1–K2.'},
-{asp:'3. Persepsi Spasial',ind:'3a · Memahami hubungan posisi antarobjek dalam ruang',tp:'TP 1',scene:'q5',
- ket:[["Lengan kromosom","bagian kromosom di atas dan di bawah sentromer."]],
- q:'Model kromosom memiliki empat label: <b>P, Q, R,</b> dan <b>S</b>. Putar model untuk mengamati letak setiap label. Pasangan label manakah yang benar untuk <b>struktur yang berada di setiap ujung lengan kromosom</b>?',
- o:["Label Q, yaitu sentromer", "Label R, yaitu kinetokor", "Label S, yaitu lengan q", "Label Q, yaitu kinetokor", "Label P, yaitu telomer"],a:4,
- e:'Telomer adalah ujung setiap lengan kromosom, ditunjukkan oleh label P (bagian ujung yang lebih terang). Q menandai sentromer (penyempitan tempat kromatid bersatu), R menandai kinetokor di sisi sentromer, dan S menandai lengan q yang panjang.'},
-{asp:'3. Persepsi Spasial',ind:'3b · Mengidentifikasi jarak, arah, dan posisi relatif objek',tp:'TP 3',scene:'q6',
- ket:[["Kromosom homolog","sepasang kromosom yang ukuran dan susunan gennya sama; satu dari induk betina (maternal), satu dari induk jantan (paternal)."],["Bivalen","pasangan kromosom homolog yang saling berdekatan selama meiosis I, terdiri atas empat kromatid (disebut juga tetrad)."],["Metafase I","tahap meiosis I ketika bivalen berjajar di bidang ekuator."],["Bidang ekuator","bidang khayal di tengah sel yang membagi sel menjadi dua sisi kutub."]],
- q:'Model menunjukkan <b>metafase I meiosis</b> dengan dua bivalen (warna merah dan biru menandai kromosom homolog dari induk yang berbeda). Putar model dan amati posisi kedua homolog dalam setiap bivalen relatif terhadap bidang ekuator. Pernyataan yang tepat adalah …',
- o:["Homolog di sisi ekuator yang berlawanan, menghadap kutub berbeda", "Homolog di sisi ekuator yang sama, menghadap ke kutub yang sama", "Homolog bertumpuk depan–belakang, tepat di tengah bidang ekuator", "Homolog sudah terpisah jauh dan masing-masing tiba di kutub sel", "Homolog merah selalu berada di sisi kiri pada setiap bivalen"],a:0,
- e:'Pada metafase I, setiap bivalen berjajar di bidang ekuator dengan satu homolog di tiap sisi, sehingga kinetokornya menghadap kutub yang berlawanan. Arah merah dan biru dapat berbeda antarbivalen (bivalen atas: merah di kiri; bivalen bawah: merah di kanan). Inilah dasar pemilahan bebas.'},
-{asp:'4. Visualisasi Spasial',ind:'4a · Memvisualisasikan bentuk objek tanpa melihat langsung · 4b · Representasi 3D ↔ 2D',tp:'TP 2',scene:'q7',ori:['tegak','mendatar'],v0:'samping',
- ket:[["Sitokinesis","pembelahan sitoplasma yang memisahkan satu sel menjadi dua sel anak."],["Lekuk pembelahan","lekukan membran sel di bagian tengah yang makin dalam hingga sel terpisah."],["Gambar 2D","gambar datar hasil melihat benda 3D dari satu arah saja."]],
- q:'Model menunjukkan sel hewan pada <b>sitokinesis</b>, ditampilkan <b>dari samping</b> sehingga kedua bagian sel saling menutupi dan tampak seperti satu lingkaran. <b>Tanpa memutar model terlebih dahulu</b>, bayangkan bentuknya: gambar 2D manakah yang terlihat jika sel diamati dari <b>depan</b>? Setelah memilih, tekan <b>Depan</b> untuk memeriksa.',
- o:["Satu lingkaran utuh yang di dalamnya terdapat dua inti sel", "Dua lingkaran yang terpisah jauh dan sama sekali tanpa inti", "Angka 8 mendatar yang bersambung, satu inti di setiap bagian", "Satu lingkaran kecil yang berada di dalam lingkaran besar", "Angka 8 tegak yang bersambung, satu inti di setiap bagian"],a:2,
- e:'Lekuk pembelahan memisahkan sel sepanjang sumbu kiri–kanan. Dari depan, kedua bagian sel tampak berdampingan dan masih bersambung di tengah (bentuk angka 8 mendatar) dengan satu inti di setiap bagian. Dari samping keduanya bertumpuk, sehingga hanya terlihat satu lingkaran.'},
-{asp:'5. Hubungan Spasial',ind:'5a · Menentukan letak, arah, jarak, dan keterkaitan posisi benda terhadap benda lain',tp:'TP 1',scene:'q8',
- ket:[["Kinetokor","kompleks protein di sentromer, tempat melekatnya mikrotubulus spindel."],["Mikrotubulus kinetokor","benang spindel yang menghubungkan kinetokor dengan kutub sel."],["Kromatid saudara","dua kromatid identik hasil replikasi DNA yang menyatu di sentromer."]],
- q:'Model menunjukkan satu kromosom di bidang ekuator yang terhubung dengan mikrotubulus kinetokor dari kutub kiri dan kutub kanan. Putar model untuk mengamati sambungannya. Pernyataan yang tepat adalah …',
- o:["Kedua kinetokor ke kutub kiri; kedua kromatid bergerak ke kiri", "Kinetokor kiri ke kutub kanan; kedua kromatid saling menyilang", "Kinetokor tidak terhubung; kromatid diam di bidang ekuator", "Kinetokor kiri ke kutub kiri; tiap kromatid ke kutub terdekat", "Kedua kinetokor ke kutub atas; kedua kromatid bergerak ke atas"],a:3,
- e:'Setiap kromatid saudara memiliki kinetokor sendiri yang menghadap kutub terdekat. Kinetokor kiri terhubung ke kutub kiri dan kinetokor kanan ke kutub kanan, sehingga pada anafase kedua kromatid ditarik ke arah berlawanan dan setiap sel anak menerima satu salinan.'},
-{asp:'5. Hubungan Spasial',ind:'5b · Mengenali bagian-bagian susunan objek yang saling berhubungan dalam satu sistem ruang',tp:'TP 3',scene:'q9',
- ket:[["Kromatid","salah satu dari dua salinan identik penyusun kromosom yang telah bereplikasi."],["Kromosom homolog","sepasang kromosom sejenis, satu dari induk maternal dan satu dari induk paternal."],["Pindah silang","pertukaran segmen antara kromatid bukan saudara pada kromosom homolog saat profase I."]],
- q:'Amati susunan kromosom, spindel, dan kutub pada model ini. Kromosom yang bergerak ke setiap kutub <b>masih terdiri atas dua kromatid</b> dan memiliki ujung berwarna campuran akibat pindah silang. Tahap pembelahan yang ditunjukkan model adalah …',
- o:["Anafase mitosis, kromatid saudara berpisah ke kutub", "Anafase II meiosis, kromatid saudara berpisah ke kutub", "Metafase I meiosis, bivalen berjajar di bidang ekuator", "Telofase II meiosis, terbentuk empat inti sel haploid", "Anafase I meiosis, kromosom homolog berpisah ke kutub"],a:4,
- e:'Pada anafase I, kromosom homolog berpisah menuju kutub yang berlawanan, sementara kromatid saudaranya masih menyatu di sentromer. Ujung berwarna campuran menunjukkan pindah silang pada profase I. Pada anafase mitosis dan anafase II, yang berpisah adalah kromatid saudara (kromosom satu kromatid).'},
-{asp:'6. Transformasi Spasial',ind:'6a · Mengubah bentuk objek secara mental · 6b · Memprediksi perubahan bentuk setelah transformasi',tp:'TP 3',scene:'q10',ori:['tegak','mendatar','lurus'],
- ket:[["Telofase I","akhir meiosis I ketika terbentuk dua sel anak haploid."],["Meiosis II","pembelahan kedua yang memisahkan kromatid saudara, mirip mitosis."],["Spindel","susunan benang mikrotubulus yang menarik kromosom ke kutub sel."],["Tegak lurus","dua arah yang bertemu membentuk sudut 90°."],["Haploid (n)","sel yang hanya memiliki satu set kromosom."]],
- q:'Model menunjukkan <b>dua sel hasil telofase I</b> yang berdampingan kiri–kanan. Pada meiosis II, spindel setiap sel terbentuk <b>tegak lurus</b> terhadap spindel meiosis I. Putar model dan bayangkan setiap sel membelah. Susunan sel yang terbentuk di akhir meiosis II adalah …',
- o:["Empat sel berjajar dalam satu baris mendatar dari kiri ke kanan", "Empat sel tersusun 2 × 2, yaitu dua sel di atas dan dua di bawah", "Dua sel diploid berukuran lebih besar yang tetap berdampingan", "Empat sel berjajar dalam satu kolom tegak dari atas ke bawah", "Delapan sel kecil yang tersusun melingkari bidang ekuator"],a:1,
- e:'Meiosis I memisahkan sel ke kiri dan kanan. Karena spindel meiosis II tegak lurus terhadap spindel pertama, setiap sel membelah ke atas dan ke bawah, sehingga terbentuk empat sel haploid yang tersusun 2 × 2.'}
-];
+/* Soal kuis: bawaan kuis-soal.js, atau bank dari guru (Portal Guru > Kelola Kuis) di server / perangkat ini */
+const VM=window.VivaMedia||{stim:()=>'',optMedia:()=>'',showText:()=>true,mountAll:()=>{}};window.VM=VM;
+const QUIZ_BAWAAN=(window.KUIS_Q||[]).slice();let QUIZ=[];
+const kzApi=()=>String((window.VIVA_MODE==='node'&&window.VIVA_API_URL)||store.get('apiUrl','')||window.VIVA_API_URL||'').trim();
+const kzOk=q=>q&&q.q&&Array.isArray(q.o)&&q.o.length===5&&q.o.every((o,k)=>o||(VM.hasMedia&&VM.hasMedia(q,k)))&&+q.a>=0&&+q.a<5;
+async function kzLoad(){if(window.__pvK)return QUIZ;const u=kzApi();let src=null;
+  if(u&&navigator.onLine){try{const j=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'getkuis'})}).then(r=>r.json());if(j&&j.ok){src={bank:j.bank,jumlah:+j.jumlah||0,mode:j.mode||'urut'};store.set('kuisBankCache',src);}}catch(e){}}
+  if(!src&&u)src=store.get('kuisBankCache',null);
+  if(!src){const lb=await getBig('kuisBank',null),c=store.get('kuisCfg',{})||{};src={bank:lb&&lb.length?lb:null,jumlah:+c.jumlah||0,mode:c.mode||'urut'};}
+  let bank=(src.bank&&src.bank.length?src.bank:(!src.bank?(window.KUIS_Q||QUIZ_BAWAAN):[])).filter(kzOk);
+  const n=src.jumlah>0?Math.min(src.jumlah,bank.length):bank.length;
+  if(src.mode==='acak'){bank=bank.slice();for(let i=bank.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bank[i],bank[j]]=[bank[j],bank[i]];}}
+  QUIZ=bank.slice(0,n).map((q,i)=>Object.assign({asp:'',ind:'',tp:'',ket:[],ori:[]},q,{id:q.id||('kq'+i),a:+q.a}));kzInfo();return QUIZ;}
+function kzInfo(){document.querySelectorAll('.kzN').forEach(e=>e.textContent=QUIZ.length);const em=!QUIZ.length,x=$('kzEmpty');if(x)x.hidden=!em;if($('kzMulai'))$('kzMulai').disabled=em;}
+
 const L5='ABCDE';const quizEl=$('quiz');let qAns={};
-function renderQuiz(){qAns={};quizEl.innerHTML=QUIZ.map((x,i)=>'<div class="q" id="q'+i+'"><div class="meta"><span>'+x.asp+'</span><span class="ind">'+x.ind+'</span><span class="tp">'+x.tp+'</span></div><div class="qt">'+(i+1)+'. '+x.q+'</div>'+ketBox(x.ket)+oriBox(x.ori)+'<div class="q3d" data-scene="'+x.scene+'"'+(x.v0?' data-v0="'+x.v0+'"':'')+'></div>'+
-  x.o.map((o,j)=>'<label data-q="'+i+'" data-o="'+j+'"><b>'+L5[j]+'.</b><span>'+o+'</span></label>').join('')+'<div class="exp">💡 <b>Pembahasan:</b> '+x.e+'</div></div>').join('');
-  quizEl.querySelectorAll('label').forEach(l=>l.onclick=()=>{const qi=+l.dataset.q;if($('q'+qi).classList.contains('done'))return;qAns[qi]=+l.dataset.o;$('q'+qi).querySelectorAll('label').forEach(k=>k.classList.toggle('sel',k===l));updCount();LOG.add('Kuis - pilih',{bagian:'Soal '+(qi+1),detail:QUIZ[qi].asp+' · '+QUIZ[qi].ind.split(' · ')[0],jawaban:L5[qAns[qi]]});});
-  $('qResult').textContent='';updCount();Q3D.mountAll(quizEl);}
+function renderQuiz(){qAns={};quizEl.innerHTML=QUIZ.map((x,i)=>'<div class="q" id="q'+i+'">'+(x.asp||x.ind||x.tp?'<div class="meta">'+(x.asp?'<span>'+x.asp+'</span>':'')+(x.ind?'<span class="ind">'+x.ind+'</span>':'')+(x.tp?'<span class="tp">'+x.tp+'</span>':'')+'</div>':'')+'<div class="qt">'+(i+1)+'. '+qSplit(x)[0]+'</div>'+(x.img&&/^data:image\//.test(x.img)&&!x.s3d?'<figure class="tx-qfig"><img src="'+x.img+'" alt="'+String(x.ia||'Gambar referensi soal').replace(/"/g,'&quot;')+'">'+(x.ia?'<figcaption>'+String(x.ia).replace(/</g,'&lt;')+'</figcaption>':'')+'</figure>':'')+(qSplit(x)[1]?'<div class="qt">'+qSplit(x)[1]+'</div>':'')+VM.stim(x)+ketBox(x.ket)+oriBox(vivaOriOf(x))+(Q3D.has(x.scene)?'<div class="q3d" data-scene="'+x.scene+'"'+(x.v0?' data-v0="'+x.v0+'"':'')+'></div>':'')+
+  x.o.map((o,j)=>'<label data-q="'+i+'" data-o="'+j+'"'+(VM.showText(x,j)?'':' aria-label="'+L5[j]+'. '+String(o).replace(/"/g,'&quot;')+'"')+'><b>'+L5[j]+'.</b><span>'+(VM.showText(x,j)?o:'')+VM.optMedia(x,j)+'</span></label>').join('')+'<div class="exp">💡 <b>Pembahasan:</b> '+x.e+'</div></div>').join('');
+  quizEl.querySelectorAll('label').forEach(l=>l.onclick=()=>{const qi=+l.dataset.q;if($('q'+qi).classList.contains('done'))return;qAns[qi]=+l.dataset.o;$('q'+qi).querySelectorAll('label').forEach(k=>k.classList.toggle('sel',k===l));updCount();LOG.add('Kuis - pilih',{bagian:'Soal '+(qi+1),detail:[QUIZ[qi].asp,String(QUIZ[qi].ind||'').split(' · ')[0]].filter(Boolean).join(' · ')||('Soal '+(qi+1)),jawaban:L5[qAns[qi]]});});
+  $('qResult').textContent='';updCount();Q3D.mountAll(quizEl);VM.mountAll(quizEl);}
+window.vivaKuisKit={set:l=>{QUIZ=l;},get:()=>QUIZ,render:()=>renderQuiz(),el:quizEl};
 function updCount(){$('qCount').textContent=Object.keys(qAns).length+'/'+QUIZ.length+' terjawab';}
 $('qCheck').onclick=()=>{if(KZ.done)return;const n=Object.keys(qAns).length;if(n<QUIZ.length&&!$('qCheck').dataset.warned){$('qCount').textContent=(QUIZ.length-n)+' soal belum dijawab · tekan lagi untuk tetap memeriksa';$('qCheck').dataset.warned=1;return;}
   delete $('qCheck').dataset.warned;let sc=0;QUIZ.forEach((x,i)=>{const box=$('q'+i);box.classList.add('done');box.querySelectorAll('label').forEach((l,j)=>{l.classList.remove('sel');if(j===x.a)l.classList.add('right');else if(qAns[i]===j)l.classList.add('wrong');});if(qAns[i]===x.a)sc++;});
-  const v=sc*10;const kzDur=KZ.stop();LOG.add('Kuis - nilai',{durasi:kzDur,bagian:'Kuis 10 soal',detail:'Kuis dikumpulkan ('+Object.keys(qAns).length+'/10 dijawab) · waktu pengerjaan '+KZ.fmt(kzDur),jawaban:QUIZ.map((x,i)=>(i+1)+':'+(i in qAns?L5[qAns[i]]:'-')).join(' '),hasil:sc+'/10 benar · '+(v>=75?'Tuntas':'Belum tuntas'),nilai:v,info:{jawaban:QUIZ.map((x,i)=>i in qAns?L5[qAns[i]]:''),benar:QUIZ.map((x,i)=>qAns[i]===x.a)}});LOG.flush();$('qResult').innerHTML='Nilai: '+v+' ('+sc+'/10 benar)'+(v>=75?' 🎉 Tuntas':' · pelajari lagi')+'<br><small class="kz-dur">Waktu pengerjaan: '+KZ.fmt(kzDur)+'</small>';KZ.done=true;$('qCheck').disabled=true;$('kzKeluar').hidden=false;const best=store.get('quizBest',null);if(best==null||v>best)store.set('quizBest',v);};
+  const NQ=QUIZ.length,v=NQ?Math.round(sc/NQ*100):0;const kzDur=KZ.stop();LOG.add('Kuis - nilai',{durasi:kzDur,bagian:'Kuis '+NQ+' soal',detail:'Kuis dikumpulkan ('+Object.keys(qAns).length+'/'+NQ+' dijawab) · waktu pengerjaan '+KZ.fmt(kzDur),jawaban:QUIZ.map((x,i)=>(i+1)+':'+(i in qAns?L5[qAns[i]]:'-')).join(' '),hasil:sc+'/'+NQ+' benar · '+(v>=75?'Tuntas':'Belum tuntas'),nilai:v,info:{jawaban:QUIZ.map((x,i)=>i in qAns?L5[qAns[i]]:''),benar:QUIZ.map((x,i)=>qAns[i]===x.a),kunci:QUIZ.map(x=>L5[x.a]),ids:QUIZ.map(x=>x.id),asp:QUIZ.map(x=>[x.asp,String(x.ind||'').split(' · ')[0]].filter(Boolean).join(' · ').slice(0,120))}});LOG.flush();$('qResult').innerHTML='Nilai: '+v+' ('+sc+'/'+NQ+' benar)'+(v>=75?' 🎉 Tuntas':' · pelajari lagi')+'<br><small class="kz-dur">Waktu pengerjaan: '+KZ.fmt(kzDur)+'</small>';KZ.done=true;$('qCheck').disabled=true;$('kzKeluar').hidden=false;const best=store.get('quizBest',null);if(best==null||v>best)store.set('quizBest',v);};
 const kzT=t=>['kzTime','kzTimeTop'].forEach(id=>{$(id).textContent=t;}),kzC=m=>['kzTime','kzTimeTop'].forEach(id=>$(id).classList[m]('end'));
 const KZ={t0:0,int:0,done:false,fmt:s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0'),
   start(){clearInterval(this.int);this.done=false;this.t0=Date.now();kzT('⏱ 0:00');kzC('remove');this.int=setInterval(()=>{kzT('⏱ '+this.fmt(Math.round((Date.now()-this.t0)/1000)));},1000);},
   stop(){clearInterval(this.int);const s=this.t0?Math.round((Date.now()-this.t0)/1000):0;kzT('⏱ '+this.fmt(s));kzC('add');return s;},
   reset(){clearInterval(this.int);this.t0=0;this.done=false;kzT('⏱ 0:00');kzC('remove');}};
 function kzFresh(){renderQuiz();$('qCheck').disabled=false;$('kzKeluar').hidden=true;delete $('qCheck').dataset.warned;}
-$('kzMulai').onclick=()=>{kzFresh();$('kzStart').hidden=true;$('kzBody').hidden=false;KZ.start();LOG.add('Kuis - mulai',{bagian:'Kuis 10 soal',detail:'Menekan Mulai Kuis'});Q3D.refresh();window.scrollTo(0,$('p-kuis').offsetTop);};
-$('qReset').onclick=()=>{kzFresh();KZ.start();LOG.add('Kuis - mulai',{bagian:'Kuis 10 soal',detail:'Menekan Ulangi Kuis'});window.scrollTo(0,$('p-kuis').offsetTop);};
+$('kzMulai').onclick=async()=>{$('kzMulai').disabled=true;try{await kzLoad();}catch(e){}kzInfo();if(!QUIZ.length)return;kzFresh();$('kzStart').hidden=true;$('kzBody').hidden=false;KZ.start();LOG.add('Kuis - mulai',{bagian:'Kuis '+QUIZ.length+' soal',detail:'Menekan Mulai Kuis'});Q3D.refresh();window.scrollTo(0,$('p-kuis').offsetTop);};
+$('qReset').onclick=async()=>{try{await kzLoad();}catch(e){}kzFresh();KZ.start();LOG.add('Kuis - mulai',{bagian:'Kuis '+QUIZ.length+' soal',detail:'Menekan Ulangi Kuis'});window.scrollTo(0,$('p-kuis').offsetTop);};
 $('kzKeluar').onclick=()=>{kzFresh();KZ.reset();$('kzBody').hidden=true;$('kzStart').hidden=false;window.scrollTo(0,$('p-kuis').offsetTop);};
+kzLoad().catch(()=>{});
 /* ---------- 8. Tes: pretes & postes layar penuh (diadaptasi dari Asesmen Sumatif Pembelahan Sel) ---------- */
 const TES=(function(){
   const L='ABCDE',DEF={durasi:75,maxPel:3,pretes:'pretes123',postes:'postes123'};
@@ -1837,20 +1893,20 @@ const TES=(function(){
     if(u&&navigator.onLine){try{const j=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'getbank'})}).then(r=>r.json());
       if(j&&j.ok){src={bank:j.bank,jumlah:+j.jumlah||0,mode:j.mode||'urut',tokenOn:!!j.tokenOn};store.set('tesBankCache',src);}}catch(e){}}
     if(!src&&u)src=store.get('tesBankCache',null);
-    if(!src){const lb=store.get('tesBank',null),c=store.get('tesCfg',{});src={bank:lb&&lb.length?lb:null,jumlah:+c.jumlah||0,mode:c.mode||'urut',tokenOn:!!(c.tokenOn&&store.get('tokenCfg',null))};}
-    const bank=src.bank&&src.bank.length?src.bank:await builtin();BANK=prep(bank);BCFG={jumlah:src.jumlah,mode:src.mode,tokenOn:src.tokenOn};
+    if(!src){const lb=await getBig('tesBank',null),c=store.get('tesCfg',{});src={bank:lb&&lb.length?lb:null,jumlah:+c.jumlah||0,mode:c.mode||'urut',tokenOn:!!(c.tokenOn!==false&&store.get('tokenCfg',null))};}
+    let bank=src.bank&&src.bank.length?src.bank:[];if(!bank.length&&!src.bank){try{bank=await builtin();}catch(e){bank=[];}}BANK=prep(bank);BCFG={jumlah:src.jumlah,mode:src.mode,tokenOn:src.tokenOn};
     const n=nSoal();document.querySelectorAll('.txN').forEach(e=>e.textContent=n);tokUI();}
   const nSoal=()=>Math.min(BANK.length,BCFG.jumlah>0?BCFG.jumlah:BANK.length);
-  /* token: 5 huruf kapital, berganti setiap 2 menit (rumus sama dengan server) */
+  /* token: 5 huruf kapital, berganti setiap 5 menit (rumus sama dengan server) */
   function tokenFor(sec,w){let h=2166136261;const s=sec+':'+w;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}let t='';for(let k=0;k<5;k++){h^=h<<13;h>>>=0;h^=h>>>17;h^=h<<5;h>>>=0;t+=String.fromCharCode(65+h%26);}return t;}
   function verifyToken(raw){const t=String(raw||'').trim().toUpperCase();if(!/^[A-Z]{5}$/.test(t))return Promise.reject(new Error('Token terdiri atas 5 huruf kapital.'));
-    const local=()=>{const c=store.get('tokenCfg',null);if(!c||!c.secret)throw new Error('Perangkat harus terhubung ke internet untuk memeriksa token.');const w=Math.floor(Date.now()/120000);
+    const local=()=>{const c=store.get('tokenCfg',null);if(!c||!c.secret)throw new Error('Perangkat harus terhubung ke internet untuk memeriksa token.');const w=Math.floor(Date.now()/300000);
       if(t!==tokenFor(c.secret,w)&&t!==tokenFor(c.secret,w-1))throw new Error('Token salah atau sudah kedaluwarsa. Mintalah token terbaru kepada guru.');return true;};
     const u=api();if(!u||!navigator.onLine)return Promise.resolve().then(local);
     return fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'cektoken',token:t})}).then(r=>r.json())
       .then(j=>{if(!j.ok)throw Object.assign(new Error(j.error||'Token salah'),{srv:1});return true;}).catch(e=>{if(e.srv)throw e;return local();});}
-  function tokUI(){const m=$('txTokenMsg');if(TOK.ok&&Date.now()-TOK.at<300000){m.textContent='✓ Token diterima. Tekan Mulai Pretes atau Mulai Postes (tanpa password).';m.classList.add('ok');}
-    else{m.classList.remove('ok');m.textContent=BCFG.tokenOn?'Wajib: mintalah token kepada guru. Token berganti setiap 2 menit.':'Token belum diwajibkan guru untuk tes ini. Jika guru memberikan token, masukkan di sini.';}}
+  function tokUI(){const m=$('txTokenMsg');if(TOK.ok&&Date.now()-TOK.at<300000){m.textContent='✓ Token diterima. Tekan Mulai Pretes atau Mulai Postes.';m.classList.add('ok');}
+    else{m.classList.remove('ok');m.textContent=BCFG.tokenOn?'Wajib: mintalah token kepada guru. Token berganti setiap 5 menit.':'Token belum diwajibkan guru untuk tes ini. Kamu dapat langsung memulai tes.';}}
   const upTok=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,5);};
   ['txToken','txLockIn'].forEach(id=>$(id).addEventListener('input',upTok));
   $('txTokenBtn').onclick=()=>{const m=$('txTokenMsg');m.classList.remove('ok');m.textContent='Memeriksa token…';
@@ -1876,26 +1932,25 @@ const TES=(function(){
         S.pel++;S.log.push(new Date().toLocaleTimeString('id-ID')+' Memuat ulang halaman');saveS();box.hidden=true;begin();
         if(S.pel>=S.maxPel)finish('Otomatis: '+S.pel+' pelanggaran');};}
     else box.hidden=true;}
-  /* ---------- password ---------- */
+  /* ---------- memulai tes (token) ---------- */
   function verify(jenis,pw,tok){const local=()=>{const c=Object.assign({},DEF,store.get('tesCfg',{}));const want=c[jenis+'Hash']||hashPw(DEF[jenis]);
-      if(!tok&&hashPw(pw)!==want)throw new Error('Password '+JN[jenis].toLowerCase()+' salah. Tanyakan password kepada guru.');return{durasi:+c.durasi||75,maxPel:+c.maxPel||3,kkm:+store.get('kkm',75)};};
+      return{durasi:+c.durasi||75,maxPel:+c.maxPel||3,kkm:+store.get('kkm',75)};};
     const u=api();if(!u||!navigator.onLine)return Promise.resolve().then(local);
-    return fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(tok?{action:'cektes',jenis,token:tok}:{action:'cektes',jenis,pw})}).then(r=>r.json())
+    return fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(tok?{action:'cektes',jenis,token:tok}:{action:'cektes',jenis})}).then(r=>r.json())
       .then(j=>{if(!j.ok)throw Object.assign(new Error(j.error||'Password salah'),{srv:1});if(j.jumlah!=null){BCFG.jumlah=+j.jumlah||0;BCFG.mode=j.mode||'urut';BCFG.tokenOn=!!j.tokenOn;}return{durasi:+j.durasi||75,maxPel:+j.maxPel||3,kkm:+j.kkm||75};})
       .catch(e=>{if(e.srv)throw e;return local();});}
   async function askPw(jenis){const m=$('txMsg');m.textContent='';
     if(!LOG.ident){m.textContent=window.vivaGuru&&vivaGuru()?'Mode guru: pretes dan postes hanya dapat dikerjakan oleh siswa. Masuk lewat Portal Siswa untuk mencobanya.':'Isi identitas siswa terlebih dahulu.';return;}
     try{await loadQ();}catch(e){m.textContent=e.message;return;}
+    if(!BANK||!BANK.length){m.textContent='Soal pretes/postes belum disiapkan guru. Mintalah guru mengisi soal di Portal Guru › Kelola Tes.';return;}
     if(BCFG.tokenOn&&!(TOK.ok&&Date.now()-TOK.at<300000)){m.textContent='Masukkan token dari guru terlebih dahulu, lalu tekan Masukkan token.';$('txToken').focus();return;}
     if(!$('txSetuju').checked){m.textContent='Centang pernyataan kejujuran terlebih dahulu untuk memulai.';$('txSetuju').focus();return;}
     if(store.get('tesSesi',null)){m.textContent='Masih ada tes yang belum selesai. Tekan tombol Lanjutkan di atas.';return;}
     if(TOK.ok&&Date.now()-TOK.at<300000&&TOK.t){m.textContent='Menyiapkan '+JN[jenis].toLowerCase()+'…';
       try{const cfg=await verify(jenis,null,TOK.t);m.textContent='';ready(jenis,cfg);return;}
-      catch(e){m.textContent='';}}
-    pending=jenis;$('txPwT').textContent='Password '+JN[jenis];$('txPwIn').value='';$('txPwErr').textContent='';$('txPwDlg').hidden=false;setTimeout(()=>$('txPwIn').focus(),50);}
-  $('txPwForm').addEventListener('submit',e=>{e.preventDefault();const pw=$('txPwIn').value;if(!pw)return;$('txPwErr').textContent='Memeriksa password…';
-    Promise.all([verify(pending,pw),loadQ()]).then(([cfg])=>{$('txPwDlg').hidden=true;ready(pending,cfg);}).catch(err=>{$('txPwErr').textContent=err.message;});});
-  $('txPwCancel').onclick=()=>{$('txPwDlg').hidden=true;};
+      catch(e){m.textContent=e.message;return;}}
+    m.textContent='Menyiapkan '+JN[jenis].toLowerCase()+'…';
+    try{const cfg=await verify(jenis,null,null);m.textContent='';ready(jenis,cfg);}catch(e){m.textContent=/token/i.test(e.message)?e.message:'Masukkan token dari guru terlebih dahulu, lalu tekan Masukkan token.';if(/token/i.test(e.message)){BCFG.tokenOn=true;tokUI();}}}
   document.querySelectorAll('[data-tes]').forEach(b=>b.addEventListener('click',()=>askPw(b.dataset.tes)));
   /* ---------- siap mulai ---------- */
   function ready(jenis,cfg){const id=LOG.ident;const n=nSoal();let ix=range(BANK.length);ix=BCFG.mode==='acak'?shuffle(ix).slice(0,n).sort((a,b)=>a-b):ix.slice(0,n);
@@ -1918,10 +1973,11 @@ const TES=(function(){
     $('txTimer').classList.toggle('low',r<=300);if(r===300)toast('Waktu tersisa 5 menit.');if(r<=0)finish('Waktu habis');}
   function updPel(){$('txPel').textContent='Pelanggaran '+S.pel+'/'+S.maxPel;}
   const qsrc=q=>q.imgM&&matchMedia('(max-width:700px)').matches?q.imgM:q.img;
+  window.vivaTesKit={ketBox:ketBox,oriBox:oriBox,Q3D:Q3D};
   function renderQ(){const qi=S.order[S.cur],q=Q[qi];
-    $('txQNo').textContent='Soal '+(S.cur+1)+' dari '+N;$('txQTag').textContent=q.t;$('txQText').textContent=q.q;
-    if(lastQi!==qi){lastQi=qi;$('txQExtra').innerHTML=ketBox(q.ket)+oriBox(q.ori);const fg=$('txQFig');if(q.img&&/^data:image\//.test(q.img)){$('txQImg').src=q.img;$('txQImg').alt=q.ia||'Gambar referensi soal';$('txQCap').textContent=q.ia||'';fg.hidden=false;}else{fg.hidden=true;$('txQImg').removeAttribute('src');}$('txQ3d').innerHTML=Q3D.has(q.scene)?'<div class="q3d" data-scene="'+q.scene+'"'+(q.v0?' data-v0="'+q.v0+'"':'')+'></div>':'';Q3D.mountAll($('txQ3d'));}
-    $('txOpts').innerHTML=S.opt[qi].map((oi,pos)=>'<button type="button" class="tx-opt" role="radio" aria-checked="'+(S.ans[qi]===oi)+'" data-o="'+oi+'"><span class="k">'+L[pos]+'</span><span>'+esc(q.o[oi])+'</span></button>').join('');
+    $('txQNo').textContent='Soal '+(S.cur+1)+' dari '+N;$('txQTag').textContent=q.t;{const sp=qSplit(q);$('txQText').textContent=sp[0];$('txQText').hidden=!sp[0];$('txQText2').textContent=sp[1];$('txQText2').hidden=!sp[1];}
+    if(lastQi!==qi){lastQi=qi;$('txQExtra').innerHTML=ketBox(q.ket)+oriBox(vivaOriOf(q));const fg=$('txQFig');if(q.img&&/^data:image\//.test(q.img)&&!q.s3d){$('txQImg').src=q.img;$('txQImg').alt=q.ia||'Gambar referensi soal';$('txQCap').textContent=q.ia||'';fg.hidden=false;}else{fg.hidden=true;$('txQImg').removeAttribute('src');}$('txQ3d').innerHTML=VM.stim(q)+(Q3D.has(q.scene)?'<div class="q3d" data-scene="'+q.scene+'"'+(q.v0?' data-v0="'+q.v0+'"':'')+'></div>':'');Q3D.mountAll($('txQ3d'));VM.mountAll($('txQ3d'));}
+    $('txOpts').innerHTML=S.opt[qi].map((oi,pos)=>'<button type="button" class="tx-opt" role="radio" aria-checked="'+(S.ans[qi]===oi)+'" data-o="'+oi+'"'+(VM.showText(q,oi)?'':' aria-label="'+L[pos]+'. '+esc(q.o[oi])+'"')+'><span class="k">'+L[pos]+'</span><span>'+(VM.showText(q,oi)?esc(q.o[oi]):'')+VM.optMedia(q,oi)+'</span></button>').join('');VM.mountAll($('txOpts'));
     $('txRagu').setAttribute('aria-pressed',String(S.ragu[qi]));$('txPrev').disabled=S.cur===0;$('txNext').textContent=S.cur===N-1?'Kumpulkan ›':'Berikutnya ›';
     $('txMap').innerHTML=S.order.map((qj,p)=>'<button type="button" data-p="'+p+'" class="'+(S.ragu[qj]?'rg':S.ans[qj]!==null?'done':'')+(p===S.cur?' cur':'')+'" aria-label="Soal '+(p+1)+'">'+(p+1)+'</button>').join('');
     const n=S.ans.filter(v=>v!==null).length;$('txCount').textContent=n+' dari '+N+' terjawab';$('txProg').style.width=n/N*100+'%';}
@@ -2015,7 +2071,7 @@ function apply(){mainEl.classList.remove('ts1','ts2','ts3');if(A.ts>0)mainEl.cla
   document.querySelectorAll('#tsRow button').forEach(b=>b.classList.toggle('on',+b.dataset.ts===A.ts));
   $('optHc').checked=A.hc;$('optSpace').checked=A.space;$('optMotion').checked=A.motion;$('optMute').checked=A.mute;$('ttsRate').value=String(A.rate);
   store.set('a11y',A);}
-$('a11yBtn').onclick=()=>{panel.hidden=!panel.hidden;$('a11yBtn').setAttribute('aria-expanded',String(!panel.hidden));};
+$('a11yBtn').onclick=()=>{$('ttsStart').textContent=(location.hash||'').slice(1)==='simulasi'?'▶ Dengarkan penjelasan simulasi':'▶ Dengarkan halaman ini';panel.hidden=!panel.hidden;$('a11yBtn').setAttribute('aria-expanded',String(!panel.hidden));};
 $('a11yClose').onclick=()=>{panel.hidden=true;$('a11yBtn').setAttribute('aria-expanded','false');$('a11yBtn').focus();};
 document.querySelectorAll('#tsRow button').forEach(b=>b.onclick=()=>{A.ts=+b.dataset.ts;apply();LOG.add('Aksesibilitas',{bagian:'Ukuran teks',detail:'Mengubah ukuran teks',jawaban:b.textContent});});
 [['optHc','Kontras tinggi'],['optSpace','Spasi lega'],['optMotion','Kurangi animasi'],['optMute','Teks berjalan saja']].forEach(([id,n])=>$(id).addEventListener('change',e=>LOG.add('Aksesibilitas',{bagian:n,detail:'Mengubah pengaturan tampilan',jawaban:e.target.checked?'Aktif':'Nonaktif'})));
@@ -2031,7 +2087,7 @@ function sentences(t){const out=[];(t.match(/[^.!?;:]+[.!?;:]*\s*/g)||[t]).forEa
   while(s.length>220){let k=s.lastIndexOf(' ',220);if(k<80)k=220;out.push(s.slice(0,k));s=s.slice(k).trim();}
   if(out.length&&(out[out.length-1].length+s.length)<60)out[out.length-1]+=' '+s;else out.push(s);});return out;}
 function pushBlock(el,text){sentences(text).forEach(s=>Q.push({el,s}));}
-function buildPage(){Q=[];const pg=(!$('tesExam').hidden&&document.querySelector('#tesExam .tx-inner'))||(!$('txPwDlg').hidden&&document.querySelector('#txPwDlg .txpw-card'))||(!$('login').hidden&&document.querySelector('#login .login-card'))||document.querySelector('.page.on');if(!pg)return;
+function buildPage(){Q=[];const pg=(!$('tesExam').hidden&&document.querySelector('#tesExam .tx-inner'))||(!$('login').hidden&&document.querySelector('#login .login-card'))||document.querySelector('.page.on');if(!pg)return;
   pg.querySelectorAll('h1,h2,h3,h4,h5,summary .acc-t,p,li,figcaption,tr,.kick,.h1s,.qt,.q label,.chal>div,.card.el,.char>div:not(.ic),caption,.tx-qhead b,.tx-opt,.tx-check,.login-card label,.tx-stat3 div').forEach(el=>{
     if(el.offsetParent===null)return;if(el.parentElement.closest('tr,label,p,figcaption,.chal>div,.card.el,.char>div,.pager,.simrow,.simmsg,.resbox'))return;
     if(el.closest('.pager,.simrow,.simmsg,.resbox,.modebar'))return;
@@ -2053,7 +2109,7 @@ function stop(){active=false;paused=false;token++;clearTimeout(timer);if(synth)t
   bar.hidden=true;document.body.classList.remove('tts-on');mark(null);}
 window.vivaStopTTS=stop;
 $('ttsStart').addEventListener('click',()=>LOG.add('Aksesibilitas',{bagian:'Narasi audio',detail:'Mendengarkan halaman',jawaban:location.hash.slice(1)||'beranda'}));
-$('ttsStart').onclick=()=>{stop();buildPage();qi=0;panel.hidden=true;start();};
+$('ttsStart').onclick=()=>{if((location.hash||'').slice(1)==='simulasi'){$('simListen').click();const n=$('simListenNote').textContent;$('ttsNote').textContent=n;if(!n)panel.hidden=true;return;}stop();buildPage();qi=0;panel.hidden=true;start();};
 $('ttsStop').onclick=stop;
 $('ttsPause').onclick=()=>{if(!active)return;paused=!paused;$('ttsPause').textContent=paused?'▶':'⏸';
   if(paused){token++;clearTimeout(timer);if(synth)try{synth.cancel();}catch(_){}}else speak();};
@@ -2077,13 +2133,13 @@ try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/clau
 
 /* ---------- rujukan antarbagian: kalimat yang menyebut bagian/fitur lain menjadi tautan ---------- */
 (function(){
-  const PEND={'Petunjuk Penggunaan E-Module':'C','Petunjuk Penggunaan Simulasi 3D':'D','Capaian Pembelajaran':'F','Alur Tujuan Pembelajaran':'H','Tujuan Pembelajaran':'G','Indikator Kemampuan Visual-Spasial':'I'};
+  const PEND={'Petunjuk Penggunaan E-Module':'B','Petunjuk Penggunaan Simulasi 3D':'B','Capaian Pembelajaran':'C','Alur Tujuan Pembelajaran':'D','Tujuan Pembelajaran':'C','Indikator Ketercapaian Tujuan Pembelajaran':'C','Aspek, Indikator dan Implementasi Kemampuan Visual-Spasial':'C','Aspek, Indikator, dan Implementasi Kemampuan Visual Spasial':'C'};
   const SIM={'struktur kromosom':'kromosom','mitosis':'mitosis','meiosis':'meiosis'};
   const NAMA={pendahuluan:'Pendahuluan',materi:'Materi',simulasi:'Simulasi 3D',tantangan:'Tantangan Eksplorasi 3D',rangkuman:'Rangkuman',kuis:'Kuis',tes:'8. Tes',beranda:'Beranda'};
   const R=[
     [/Pendahuluan,?\s+bagian\s+([A-I])\b(?:\.\s*(?:Petunjuk Penggunaan (?:E-Module|Simulasi 3D)))?/,m=>({p:'pendahuluan',acc:m[1]})],
     [/bagian\s+([A-I])\.?\s+(Petunjuk Penggunaan (?:E-Module|Simulasi 3D))/,m=>({p:'pendahuluan',acc:PEND[m[2]]||m[1]})],
-    [/Alur Tujuan Pembelajaran|Tujuan Pembelajaran|Capaian Pembelajaran|Petunjuk Penggunaan Simulasi 3D|Petunjuk Penggunaan E-Module|Indikator Kemampuan Visual-Spasial/,m=>({p:'pendahuluan',acc:PEND[m[0]]})],
+    [/Indikator Ketercapaian Tujuan Pembelajaran|Aspek, Indikator dan Implementasi Kemampuan Visual-Spasial|Alur Tujuan Pembelajaran|Tujuan Pembelajaran|Capaian Pembelajaran|Petunjuk Penggunaan Simulasi 3D|Petunjuk Penggunaan E-Module/,m=>({p:'pendahuluan',acc:PEND[m[0]]})],
     [/Pertemuan\s+([123])(?:\s+(?:Kromosom|Pembelahan Mitosis|Pembelahan Meiosis))?/,m=>({p:'materi',acc:'ABC'[+m[1]-1]})],
     [/Tantangan Eksplorasi 3D(?:\s+no\.?\s*(\d+))?/,m=>({p:'tantangan',chal:m[1]||''})],
     [/Simulasi 3D(?:\s+(struktur kromosom|mitosis|meiosis))?/i,m=>(/^Simulasi 3D/.test(m[0])?{p:'simulasi',sim:m[1]?SIM[m[1].toLowerCase()]:''}:null)],
@@ -2121,7 +2177,8 @@ try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/clau
   window.vivaLinkify=linkify;
   document.querySelectorAll('section.page').forEach(linkify);
   function flash(el){if(!el)return;el.classList.add('xr-flash');setTimeout(()=>el.classList.remove('xr-flash'),2200);}
-  function openAcc(page,letter){const d=[...document.querySelectorAll('#p-'+page+' details.acc')].find(x=>{const k=x.querySelector('summary .k');return k&&k.textContent.trim()===letter;});
+  const PMAP={A:'A',B:'A',E:'A',C:'B',D:'B',F:'C',G:'C',H:'C',I:'D'};
+  function openAcc(page,letter){if(page==='pendahuluan'&&!/^[A-D]$/.test(letter)||page==='pendahuluan'&&letter==='D'&&false)letter=PMAP[letter]||letter;const d=[...document.querySelectorAll('#p-'+page+' details.acc')].find(x=>{const k=x.querySelector('summary .k');return k&&k.textContent.trim()===letter;});
     if(!d)return;d.open=true;setTimeout(()=>{d.scrollIntoView({block:'start',behavior:document.body.classList.contains('a-nomotion')?'auto':'smooth'});flash(d.querySelector('summary'));},60);}
   document.addEventListener('click',e=>{const a=e.target.closest('a.xref');if(!a)return;e.preventDefault();e.stopPropagation();const d=a.dataset;
     if(d.xact){const id={guru:'guruBtn',siswa:'btnPortalSiswa',a11y:'a11yBtn'}[d.xact];if(d.xact==='siswa'&&window.vivaLog&&vivaLog.ident){vivaLog.open(true);return;}const b=document.getElementById(id);if(b)b.click();return;}
@@ -2130,6 +2187,137 @@ try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/clau
     setTimeout(()=>{if(d.xacc)openAcc(d.xp,d.xacc);
       if(d.xchal){const c=document.querySelectorAll('#p-tantangan .chal')[+d.xchal-1];if(c){const dd=c.closest('details');if(dd)dd.open=true;setTimeout(()=>{c.scrollIntoView({block:'center',behavior:document.body.classList.contains('a-nomotion')?'auto':'smooth'});flash(c);},80);}}},40);},true);
 })();
+
+/* ===== Pratinjau soal tes untuk Portal Guru: index.html?pratinjau=tes (tampilan sama dengan 8. Tes) ===== */
+(function(){const QS=new URLSearchParams(location.search),FRAME=QS.get('pratinjau')==='tes',GURU=QS.has('pratinjau-guru');
+  if(GURU&&!(window.vivaGuru&&window.vivaGuru())){history.replaceState(null,'',location.pathname+'#beranda');return;}
+  if(!FRAME&&!GURU)return;
+  const g=id=>document.getElementById(id),E=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),L='ABCDE';
+  document.documentElement.classList.add('pv-mode');let last='';const K=()=>window.vivaTesKit||{};
+  function show(d){const q=d.q||{};g('tesExam').hidden=false;g('txReady').hidden=true;g('txQuiz').hidden=false;
+    g('txXJenis').textContent='Pratinjau 8. Tes';g('txXNama').textContent=' · Soal '+d.no+' dari '+d.n;
+    g('txQNo').textContent='Soal '+d.no+' dari '+d.n;g('txQTag').textContent=q.t||'';{const sp=qSplit(q);g('txQText').textContent=sp[0]||(sp[1]?'':'(teks soal belum diisi)');g('txQText').hidden=!g('txQText').textContent;const t2=g('txQText2');if(t2){t2.textContent=sp[1];t2.hidden=!sp[1];}}
+    const key=JSON.stringify([q.scene,q.v0,q.ket,q.ori,q.img,q.ia]);
+    if(key!==last){last=key;g('txQExtra').innerHTML=K().ketBox(q.ket)+K().oriBox(vivaOriOf(q));const fg=g('txQFig');
+      if(q.img&&/^data:image\//.test(q.img)&&!q.s3d){g('txQImg').src=q.img;g('txQImg').alt=q.ia||'Gambar referensi soal';g('txQCap').textContent=q.ia||'';fg.hidden=false;}else{fg.hidden=true;g('txQImg').removeAttribute('src');}
+      g('txQ3d').innerHTML=VM.stim(q)+(K().Q3D.has(q.scene)?'<div class="q3d" data-scene="'+q.scene+'"'+(q.v0?' data-v0="'+q.v0+'"':'')+'></div>':'');K().Q3D.mountAll(g('txQ3d'));VM.mountAll(g('txQ3d'));}
+    const a=+q.a;g('txOpts').innerHTML=(q.o||[]).map((t,k)=>'<button type="button" class="tx-opt'+(d.kunci&&k===a?' pv-key':'')+'" role="radio" aria-checked="false" data-o="'+k+'"><span class="k">'+L[k]+'</span><span>'+(VM.showText(q,k)?E(t||(VM.hasMedia&&VM.hasMedia(q,k)?'':'(pilihan belum diisi)')):'')+VM.optMedia(q,k)+'</span></button>').join('')
+      +(d.kunci?'<div class="pv-pemb"><b>Kunci: '+(L[a]||'?')+'</b>'+(q.e?'<p>'+E(q.e)+'</p>':'')+'</div>':'');VM.mountAll(g('txOpts'));
+    window.scrollTo(0,0);}
+  g('txOpts').addEventListener('click',e=>{const b=e.target.closest('.tx-opt');if(!b)return;g('txOpts').querySelectorAll('.tx-opt').forEach(x=>x.setAttribute('aria-checked',String(x===b)));});
+  addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data;if(d&&d.type==='viva-pratinjau')show(d);});
+  if(GURU){let P=window.vivaPV;if(!P)try{P=JSON.parse(localStorage.getItem('emodul-pembelahan:pvGuru')||'null');}catch(e){}
+    if(!P||!P.list||!P.list.length){alert('Data pratinjau tidak ditemukan. Buka lagi dari Portal Guru › Kelola Tes.');location.href='guru.html';return;}
+    if(P.jenis==='kuis'){pvKuis(P);return;}
+    document.documentElement.classList.add('pv-guru');let i=Math.min(P.idx||0,P.list.length-1),kunci=true;
+    const bar=document.createElement('div');bar.className='pv-gbar';bar.innerHTML='<b>Mode guru · Pratinjau 8. Tes</b><span class="pv-gno"></span><label><input type="checkbox" checked> Tampilkan kunci &amp; pembahasan</label><span style="flex:1"></span><button type="button" class="btn" data-pv="prev">‹ Sebelumnya</button><button type="button" class="btn" data-pv="next">Berikutnya ›</button><button type="button" class="btn primary" data-pv="back">Kembali ke Portal Guru</button>';
+    g('tesExam').insertBefore(bar,g('tesExam').firstChild);
+    const go=()=>{const nomor=(P.nomor&&P.nomor[i])||i+1;show({q:P.list[i],no:nomor,n:(P.nomor?Math.max.apply(null,P.nomor):P.list.length),kunci});bar.querySelector('.pv-gno').textContent='Soal nomor '+nomor+(P.topik?' · '+P.topik:'');bar.querySelector('[data-pv=prev]').disabled=i<=0;bar.querySelector('[data-pv=next]').disabled=i>=P.list.length-1;};
+    bar.querySelector('input').onchange=e=>{kunci=e.target.checked;go();};
+    bar.querySelector('[data-pv=prev]').onclick=()=>{if(i>0){i--;go();}};bar.querySelector('[data-pv=next]').onclick=()=>{if(i<P.list.length-1){i++;go();}};
+    bar.querySelector('[data-pv=back]').onclick=()=>{try{sessionStorage.removeItem('viva-pv');}catch(e){}location.href='guru.html';};
+    const start=()=>{if(location.hash!=='#tes')location.hash='#tes';go();};if(document.readyState==='complete')start();else addEventListener('load',start);return;}
+  /* pratinjau 7. Kuis (mode guru): semua soal kuis tampil seperti bagi siswa; kunci & pembahasan dapat ditampilkan */
+  function pvKuis(P){window.__pvK=1;const KK=window.vivaKuisKit;if(!KK){alert('Halaman kuis belum siap.');return;}const QZ=()=>KK.get(),quizEl=KK.el;document.documentElement.classList.add('pv-guru','pv-kuis');let i=Math.min(P.idx||0,P.list.length-1),kunci=true;
+    const bar=document.createElement('div');bar.className='pv-gbar';bar.innerHTML='<b>Mode guru · Pratinjau 7. Kuis</b><span class="pv-gno"></span><label><input type="checkbox" checked> Tampilkan kunci &amp; pembahasan</label><span style="flex:1"></span><button type="button" class="btn" data-pv="prev">‹ Sebelumnya</button><button type="button" class="btn" data-pv="next">Berikutnya ›</button><button type="button" class="btn primary" data-pv="back">Kembali ke Portal Guru</button>';
+    const sec=g('p-kuis');sec.insertBefore(bar,sec.firstChild);
+    const mark=()=>{QZ().forEach((x,k)=>{const box=g('q'+k);if(!box)return;box.classList.toggle('done',kunci);box.classList.toggle('pv-cur',k===i);box.querySelectorAll('label').forEach((l,j)=>l.classList.toggle('right',kunci&&j===+x.a));});
+      const nomor=(P.nomor&&P.nomor[i])||i+1;bar.querySelector('.pv-gno').textContent='Soal nomor '+nomor+' dari '+P.list.length+(P.topik?' · '+P.topik:'');bar.querySelector('[data-pv=prev]').disabled=i<=0;bar.querySelector('[data-pv=next]').disabled=i>=QZ().length-1;};
+    const go=sc=>{mark();const box=g('q'+i);if(box&&sc!==false){const y=box.getBoundingClientRect().top+scrollY-bar.offsetHeight-12;window.scrollTo(0,Math.max(0,y));}};
+    bar.querySelector('input').onchange=e=>{kunci=e.target.checked;mark();};
+    bar.querySelector('[data-pv=prev]').onclick=()=>{if(i>0){i--;go();}};bar.querySelector('[data-pv=next]').onclick=()=>{if(i<QZ().length-1){i++;go();}};
+    bar.querySelector('[data-pv=back]').onclick=()=>{try{sessionStorage.removeItem('viva-pv');}catch(e){}location.href='guru.html';};
+    const start=()=>{if(location.hash!=='#kuis')location.hash='#kuis';KK.set(P.list.map((q,k)=>Object.assign({asp:'',ind:'',tp:'',ket:[],ori:[]},q,{id:q.id||('kq'+k),a:+q.a})));
+      g('kzStart').hidden=true;g('kzBody').hidden=false;KK.render();
+      quizEl.querySelectorAll('label').forEach(l=>l.onclick=()=>{const b=l.closest('.q');b.querySelectorAll('label').forEach(k=>k.classList.toggle('sel',k===l));});
+      quizEl.addEventListener('click',e=>{const b=e.target.closest('.q');if(!b)return;const k=+b.id.slice(1);if(k!==i){i=k;mark();}});
+      setTimeout(()=>go(),350);};
+    if(document.readyState==='complete')start();else addEventListener('load',start);}
+  const ready=()=>{try{parent.postMessage({type:'viva-pratinjau-siap'},location.origin);}catch(e){}};
+  if(document.readyState==='complete')ready();else addEventListener('load',ready);})();
+</script>
+<script>
+/* Menu garis tiga untuk HP dan tablet */
+(function(){const $=id=>document.getElementById(id),bg=$('drwBg'),L=$('drwNav'),R=$('drwAcc'),bL=$('hbNav'),bR=$('hbAcc');let open=null,back=null;
+  const list=$('drwNavList');document.querySelectorAll('#nav a').forEach(a=>{const c=document.createElement('a');c.href=a.getAttribute('href');c.dataset.p=a.dataset.p;c.textContent=a.textContent;list.appendChild(c);});
+  function sync(){const h=(location.hash||'#beranda').slice(1)||'beranda';list.querySelectorAll('a').forEach(a=>{const on=a.dataset.p===h;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    const g=$('guruBtn');$('drwGuru').textContent=g?g.textContent.trim():'Portal Guru';
+    const n=($('whoName')||{}).textContent||'',masuk=n&&n!=='Masuk';$('drwWho').textContent=masuk?'Masuk sebagai: '+n:'';$('drwSiswa').textContent=masuk&&!/^Guru/.test(n)?'Portal Siswa (ganti identitas)':'Portal Siswa';}
+  function close(f){if(!open)return;open.hidden=true;bg.hidden=true;bL.setAttribute('aria-expanded','false');bR.setAttribute('aria-expanded','false');open=null;document.body.style.overflow='';if(f!==false&&back)back.focus();}
+  function show(d,b){if(open===d){close();return;}close(false);sync();d.hidden=false;bg.hidden=false;b.setAttribute('aria-expanded','true');open=d;back=b;document.body.style.overflow='hidden';const f=d.querySelector('a.on')||d.querySelector('.drw-list a,.drw-list button');if(f)setTimeout(()=>f.focus(),30);}
+  bL.addEventListener('click',()=>show(L,bL));bR.addEventListener('click',()=>show(R,bR));bg.addEventListener('click',()=>close());
+  document.querySelectorAll('[data-drwx]').forEach(x=>x.addEventListener('click',()=>close()));
+  document.addEventListener('keydown',e=>{if(!open)return;if(e.key==='Escape'){e.preventDefault();close();return;}
+    if(e.key==='Tab'){const f=[...open.querySelectorAll('a,button')].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+  list.addEventListener('click',e=>{if(e.target.closest('a'))close(false);});
+  const go=el=>{close(false);setTimeout(()=>{if(el)el.click();},60);};
+  $('drwSiswa').addEventListener('click',()=>go(document.body.classList.contains('on-cover')?$('btnPortalSiswa'):$('whoBtn')));
+  $('drwGuru').addEventListener('click',()=>go($('guruBtn')));
+  $('drwA11y').addEventListener('click',()=>go($('a11yBtn')));
+  window.addEventListener('hashchange',sync);
+  window.addEventListener('vivahb',()=>{if(!document.documentElement.classList.contains('hb-mode'))close(false);});
+  sync();})();
+</script>
+<script>
+/* Bahan Ajar dari guru: informasi (identitas, CP, TP, ATP) menggantikan isi E-Module; materi unggahan tampil di halaman terpilih */
+(function(){const $=id=>document.getElementById(id),E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const st={get:(k,d)=>{try{const v=localStorage.getItem('emodul-pembelahan:'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set:(k,v)=>{try{localStorage.setItem('emodul-pembelahan:'+k,JSON.stringify(v));}catch(e){}}};
+  const api=()=>String((window.VIVA_MODE==='node'&&window.VIVA_API_URL)||st.get('apiUrl','')||window.VIVA_API_URL||'').trim();
+  const post=b=>fetch(api(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error||'Gagal');return j;});
+  const idb=()=>new Promise((ok,no)=>{if(!window.indexedDB)return no(new Error('IndexedDB tidak tersedia'));const r=indexedDB.open('vivabiology-bahan-ajar',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
+  const tx=fn=>idb().then(db=>new Promise((ok,no)=>{const t=db.transaction('f','readonly'),q=fn(t.objectStore('f'));t.oncomplete=()=>ok(q.result);t.onerror=()=>no(t.error);}));
+  const b64blob=(b,t)=>{const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:t||'application/octet-stream'});};
+  let SRC='lokal';
+  async function load(){const u=api();
+    if(u&&navigator.onLine){try{const j=await post({action:'getbahan'});const r={info:j.info||null,items:j.items||[]};st.set('bahanCache',r);SRC='server';return r;}catch(e){}}
+    if(u){const c=st.get('bahanCache',null);if(c){SRC='server';return c;}}
+    SRC='lokal';let items=[];try{items=((await tx(o=>o.getAll()))||[]).map(x=>{const m=Object.assign({},x);delete m.blob;return m;}).sort((a,b)=>(a.urut||0)-(b.urut||0));}catch(e){}
+    return{info:st.get('bahanInfo',null),items};}
+  async function getBlob(it){if(it.url)return null;if(SRC==='server'){const j=await post({action:'bafile',id:it.id});return j.data?b64blob(j.data,it.tipe):null;}const r=await tx(o=>o.get(it.id));return r&&r.blob;}
+  const accByTitle=(pg,t)=>document.querySelector('#p-'+pg+' .pend-sub[data-title="'+t+'"]')||[...document.querySelectorAll('#p-'+pg+' > details.acc')].find(d=>{const x=d.querySelector('.acc-t');return x&&x.textContent.trim()===t;});
+  const lines=t=>String(t||'').split(/\r?\n/).map(x=>x.replace(/^\s*(?:\d+[.)]|[-•*])\s*/,'').trim()).filter(Boolean);
+  function applyInfo(i){if(!i||!i.materi)return;const M=i.materi;document.body.classList.toggle('no-bawaan',i.bawaan===false);
+    const h1=document.querySelector('#p-beranda h1');if(h1)h1.textContent=M.toUpperCase();
+    const ld=document.querySelector('#p-beranda .lead');if(ld)ld.textContent='Mata Pelajaran '+i.mapel+' · Fase '+i.fase+' · Kelas '+i.kelas;
+    if(i.bawaan===false){const hs=document.querySelector('#p-beranda .h1s');if(hs)hs.textContent=i.kurikulum;}
+    document.title='VIVABIOLOGY · E-Module '+M;
+    document.querySelectorAll('footer').forEach(f=>{f.innerHTML=f.innerHTML.replace(/· Pembelahan Sel ·/,'· '+E(M)+' ·');});
+    const A=accByTitle('pendahuluan','Identitas E-Module');
+    if(A&&i.penyusun)A.querySelector('.acc-body').innerHTML='<div class="tablewrap"><table class="t ident">'+[['Nama Penyusun',i.penyusun],['Kurikulum',i.kurikulum],['Mata Pelajaran',i.mapel],['Fase',i.fase],['Kelas',i.kelas],['Materi Pokok',M],['Alokasi Waktu',i.alokasi]].filter(r=>r[1]).map((r,k)=>'<tr><td>'+(k+1)+') '+r[0]+'</td><td>'+(k?E(r[1]):'<b>'+E(r[1])+'</b>')+'</td></tr>').join('')+'</table></div>';
+    else if(A){const tds=[...A.querySelectorAll('td')];const mi=tds.findIndex(t=>/Materi Pokok/.test(t.textContent));if(mi>=0&&tds[mi+1])tds[mi+1].textContent=M;}
+    const F=accByTitle('pendahuluan','Capaian Pembelajaran');if(F&&i.cp)F.querySelector('.acc-body').innerHTML='<div class="card">'+String(i.cp).split(/\n\s*\n|\r?\n/).filter(x=>x.trim()).map(p=>'<p style="margin:0 0 8px">'+E(p.trim())+'</p>').join('')+'</div>';
+    const G=accByTitle('pendahuluan','Tujuan Pembelajaran');if(G&&i.tp)G.querySelector('.acc-body').innerHTML='<div class="card"><p>Setelah mempelajari E-Module ini, murid diharapkan mampu:</p><ol style="margin-bottom:0">'+lines(i.tp).map(x=>'<li>'+E(x)+'</li>').join('')+'</ol></div>';
+    const H=accByTitle('pendahuluan','Alur Tujuan Pembelajaran');if(H&&i.atp){const L=String(i.atp).split(/\r?\n/).map(x=>x.trim()).filter(Boolean),tab=L.some(x=>/\||\t/.test(x));
+      H.querySelector('.acc-body').innerHTML=tab?'<div class="tablewrap"><table class="t"><tr><th style="width:110px">Pertemuan</th><th>Fokus Topik Utama</th><th>Output Pembelajaran</th></tr>'+L.map((x,k)=>{const c=x.split(/\s*\|\s*|\t/);if(c.length<3)c.unshift(String(k+1));return '<tr><td>'+E(c[0])+'</td><td>'+E(c[1]||'')+'</td><td>'+E(c.slice(2).join(' · '))+'</td></tr>';}).join('')+'</table></div>':'<div class="card"><ol style="margin:0">'+lines(i.atp).map(x=>'<li>'+E(x)+'</li>').join('')+'</ol></div>';}
+    const I=accByTitle('pendahuluan','Indikator Ketercapaian Tujuan Pembelajaran');if(I&&i.iktp){const L=String(i.iktp).split(/\r?\n/).map(x=>x.trim()).filter(Boolean),tab=L.some(x=>/\||\t/.test(x));
+      const kode=tab&&L.every(x=>/^\s*IKTP\s*[\d.]+\s*(\||\t)/i.test(x));
+      if(kode)I.querySelector('.iktp-box').innerHTML='<div class="tablewrap"><table class="t"><tr><th style="width:120px">Kode</th><th>Indikator Ketercapaian Tujuan Pembelajaran</th></tr>'+L.map(x=>{const c=x.split(/\s*\|\s*|\t/);return '<tr><td><b>'+E(c[0].replace(/\s+/g,' ').toUpperCase())+'</b></td><td>'+E(c.slice(1).join(' · '))+'</td></tr>';}).join('')+'</table></div>';
+      else if(tab){const g=[];L.forEach(x=>{const c=x.split(/\s*\|\s*|\t/),tp=c.length>1?c[0]:'',ind=(c.length>1?c.slice(1).join(' · '):c[0]).replace(/^\s*(?:\d+(?:\.\d+)*[.)]|[-•*])\s*/,'');const last=g[g.length-1];if(last&&last.tp===tp)last.ind.push(ind);else g.push({tp,ind:[ind]});});
+        I.querySelector('.iktp-box').innerHTML='<div class="tablewrap"><table class="t"><tr><th style="width:38%">Tujuan Pembelajaran</th><th>Indikator Ketercapaian Tujuan Pembelajaran</th></tr>'+g.map(r=>'<tr><td>'+E(r.tp)+'</td><td><ol class="vs-ab">'+r.ind.map(x=>'<li>'+E(x)+'</li>').join('')+'</ol></td></tr>').join('')+'</table></div>';}
+      else I.querySelector('.iktp-box').innerHTML='<div class="card"><p>Ketercapaian tujuan pembelajaran ditandai ketika murid mampu:</p><ol style="margin-bottom:0">'+lines(i.iktp).map(x=>'<li>'+E(x)+'</li>').join('')+'</ol></div>';}
+    if(i.penyusun){const AT=accByTitle('pendahuluan','Alur Tujuan Pembelajaran'),IK=accByTitle('pendahuluan','Indikator Ketercapaian Tujuan Pembelajaran');
+      if(AT)AT.style.display=String(i.atp||'').trim()?'':'none';
+      if(IK){const ada=!!String(i.iktp||'').trim(),bx=IK.querySelector('.iktp-box');if(bx)bx.style.display=ada?'':'none';IK.style.display=(ada||i.bawaan!==false)?'':'none';const vt=IK.querySelector('.vs-title');if(vt)vt.style.marginTop=ada?'':'0';}}
+    const rs=document.querySelector('#p-rangkuman .psub');if(rs)rs.textContent=i.bawaan===false?'Poin-poin penting materi '+M+'.':'Poin-poin penting '+M.toLowerCase()+'.';
+    const kz=document.querySelector('#p-kuis .kz-intro');if(kz)kz.textContent='Kuis ini dilakukan untuk mengukur pemahamanmu mengenai materi '+M;
+    const tl=document.querySelector('#p-tes .tx-intro .lead');if(tl)tl.textContent='Tes ini untuk mengukur pemahamanmu mengenai materi '+M;
+    if(i.bawaan===false){const ss=document.querySelector('#p-simulasi .psub');if(ss)ss.textContent='Aktivitas 3D interaktif dan media dari guru. Buka setiap judul untuk memulai.';
+      const ts=document.querySelector('#p-tantangan .psub');if(ts)ts.textContent='Tantangan dan aktivitas dari guru. Buka setiap judul untuk memulai.';
+      const ms=document.querySelector('#p-materi .psub');if(ms)ms.textContent='Klik salah satu judul untuk membuka materi dari guru.';}}
+  function markBawaan(){['#p-materi > details.acc','#p-simulasi .modebar','#p-simulasi .simframe','#p-simulasi .simlisten','#p-tantangan > details.acc','#p-rangkuman > ol.sum','#p-beranda .cover-wrap'].forEach(q=>document.querySelectorAll(q).forEach(e=>e.classList.add('bawaan')));
+    ['Deskripsi E-Module','Petunjuk Penggunaan Simulasi 3D','Karakteristik E-Module','Aspek, Indikator dan Implementasi Kemampuan Visual-Spasial'].forEach(t=>{const d=accByTitle('pendahuluan',t);if(d)d.classList.add('bawaan');});}
+  const HAL=['pendahuluan','materi','simulasi','tantangan','rangkuman'];let urls=[];
+  function renderItems(items,info){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];const off=info&&info.bawaan===false;
+    HAL.forEach(h=>{const box=$('gm-'+h);if(!box)return;const L=items.filter(x=>(x.hal||'materi')===h);
+      if(!L.length){box.hidden=!(off&&h!=='pendahuluan');box.innerHTML=off&&h!=='pendahuluan'?'<div class="gm-empty">Belum ada materi dari guru untuk halaman ini.</div>':'';return;}
+      box.hidden=false;box.innerHTML=(off?'':'<div class="gm-h">Materi dari guru</div>')+L.map((it,k)=>'<details class="acc gm-acc" data-g="gm-'+h+'" data-gm="'+E(it.id)+'"><summary><span class="k">'+(k+1)+'</span><span class="acc-t">'+E(it.judul)+'</span><span class="gm-badge">'+E(it.jenis)+'</span></summary><div class="acc-body">'+(it.ket?'<p class="gm-ket">'+E(it.ket)+'</p>':'')+'<div class="gm-body"><div class="gm-empty">Memuat materi…</div></div></div></details>').join('');
+      box.querySelectorAll('details.gm-acc').forEach(d=>d.addEventListener('toggle',async()=>{if(!d.open||d.dataset.done)return;d.dataset.done='1';const it=L.find(x=>x.id===d.dataset.gm),body=d.querySelector('.gm-body');
+        try{const bl=await getBlob(it);let u='';if(bl){u=URL.createObjectURL(bl);urls.push(u);}await VivaView.render(body,it,bl,u,()=>d.open);if(bl&&!/link/.test(VivaView.kind(it)))body.insertAdjacentHTML('beforeend','<div class="gm-dl"><a href="'+u+'" download="'+E(it.nama||'materi')+'">Unduh berkas</a></div>');}
+        catch(e){d.dataset.done='';body.innerHTML='<div class="gm-empty">Materi belum dapat dimuat: '+E(e.message)+'. Pastikan perangkat tersambung ke server guru, lalu buka lagi.</div>';}
+        try{window.vivaLog&&window.vivaLog.add&&window.vivaLog.add('Bahan ajar',{bagian:it.judul,detail:'Membuka materi dari guru ('+it.jenis+')'});}catch(e){}}));});}
+  async function run(){markBawaan();let r;try{r=await load();}catch(e){return;}const T=(r.info&&(r.info.topik||r.info.materi))||'Pembelahan Sel';applyInfo(r.info);renderItems((r.items||[]).filter(it=>(it.topik||'Pembelahan Sel')===T),r.info);}
+  window.vivaBahan=run;run();
+  window.addEventListener('online',()=>{if(api())run();});})();
 </script>
 </body>
 </html>

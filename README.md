@@ -12,9 +12,10 @@ Modul ini dilengkapi simulasi 3D struktur kromosom, mitosis, dan meiosis yang da
 | File | Fungsi |
 |---|---|
 | `index.html` | Halaman utama E-Module: Sampul (Beranda), Pendahuluan, Materi, Simulasi 3D, Tantangan Eksplorasi 3D, Rangkuman, Kuis, Tes (pretes & postes) |
+| `kuis-soal.js` | Bank 10 soal kuis bawaan (dapat diubah di Portal Guru > Kelola Kuis) |
 | `tes-soal.js` | Bank 30 soal pretes/postes berbasis model 3D interaktif beserta pembahasan (dimuat saat halaman Tes dibuka) |
 | `lib/` | pdf.js (Apache 2.0) untuk membaca soal PDF di Portal Guru |
-| `README.txt` | Catatan singkat password awal dan pengaturan password tes |
+| `README.txt` | Panduan lengkap: password guru, token tes, bank soal, dan mode jaringan lokal |
 | `sim-kromosom.html` | Simulasi 3D struktur kromosom (WebGL, tanpa pustaka eksternal) |
 | `sim-mitosis.html` | Simulasi 3D pembelahan mitosis (Three.js r169) beserta fitur Tebak Fase |
 | `sim-meiosis.html` | Simulasi 3D pembelahan meiosis (Three.js r169) beserta fitur Tebak Fase |
