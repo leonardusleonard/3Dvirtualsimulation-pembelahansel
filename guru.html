@@ -394,6 +394,12 @@ label.f .pwwrap{font-weight:400}
       <button data-t="tant" class="gsrc" hidden>Tantangan Eksplorasi 3D</button>
       <button data-t="tes" class="gsrc" hidden>Pretes &amp; Postes</button>
     </nav>
+    <div class="gs-lbl">Coba sebagai siswa</div>
+    <div class="gs-act gs-coba">
+      <button class="btn" type="button" data-coba="kuis" title="Buka 7. Kuis di E-Module langsung dari Portal Guru">Kuis</button>
+      <button class="btn" type="button" data-coba="pretes" title="Buka Pretes langsung (tanpa token; hasil tidak tercatat)">Pretes</button>
+      <button class="btn" type="button" data-coba="postes" title="Buka Postes langsung (tanpa token; hasil tidak tercatat)">Postes</button>
+    </div>
     <div class="gs-lbl">Aksi</div>
     <div class="gs-act">
       <button class="btn" id="bReload" type="button">Muat ulang</button>
@@ -464,6 +470,7 @@ label.f .pwwrap{font-weight:400}
     <label class="f etes">Aspek Kemampuan Visual-Spasial<select class="i" id="eTAsp"></select></label>
     <label class="f etes">Indikator Kemampuan Visual-Spasial<select class="i" id="eTIvs"></select></label>
     <label class="f etes">Level Kognitif<select class="i" id="eTLv"></select></label>
+    <label class="f etes" id="eTJnL">Dipakai pada<select class="i" id="eTJn"><option value="">Pretes dan Postes</option><option value="pretes">Pretes saja</option><option value="postes">Postes saja</option></select></label>
     <label class="f eqz">Aspek kemampuan visual-spasial<input class="i" id="eAsp" list="eAl" maxlength="80" placeholder="mis. 2. Rotasi Mental"><datalist id="eAl"></datalist></label>
     <label class="f eqz">Indikator<input class="i" id="eInd" maxlength="200" placeholder="mis. 2a · Memutar objek secara mental dalam berbagai arah"></label>
     <label class="f eqz">Tujuan pembelajaran (TP)<input class="i" id="eTpb" maxlength="20" placeholder="mis. TP 2"></label>
@@ -894,6 +901,7 @@ syncGrp();
 document.querySelectorAll('.modal').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))m.hidden=true;});});
 /* coba simulasi 3D sebuah soal langsung dari tabel bank soal / pratinjau unggah */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sim]');if(!b)return;e.preventDefault();const i=+b.dataset.sim,q=(b.dataset.src==='imp'?IMP:curB())[i];if(!q)return;const VM=window.VivaMedia;
+  if(q.scene&&SCNMAP[q.scene]&&b.dataset.src!=='imp'){const pv=b.closest('tr')&&b.closest('tr').querySelector('[data-pv]');if(pv){pv.click();return;}}
   $('mSimT').textContent='Coba simulasi 3D · Soal '+(i+1);
   $('mSimB').innerHTML='<p style="font-weight:600;margin:0 0 8px">'+esc(qSplitG(q)[0])+'</p>'+VM.stim(q)+(qSplitG(q)[1]?'<p style="font-weight:600">'+esc(qSplitG(q)[1])+'</p>':'')
     +'<ol type="A" class="sim-opts">'+[0,1,2,3,4].map(k=>'<li>'+esc(VM.showText(q,k)?(q.o[k]||''):'')+(VM.hasMedia(q,k)?'<div>'+VM.optMedia(q,k)+'</div>':'')+'</li>').join('')+'</ol>';
@@ -1406,6 +1414,7 @@ function rRoster(){const el=$('p-roster');if(!RS){el.innerHTML='<h2>Daftar Siswa
 
 /* ---------- Kelola Tes: token, pengaturan, bank soal (tambah/edit/hapus/unggah PDF atau Word) ---------- */
 const SCN=[['','Tanpa model 3D'],
+ ['vk1','Metafase spindel X + kamera K2 (atas)'],['vo2','Anafase spindel Y + kamera K1, K2, K3'],['vp3','Kromosom submetasentrik, penanda kuning (p, kiri) dan merah (q, kanan)'],['vk3','Kromosom submetasentrik, penanda kuning (p, kanan) dan merah (q, kiri)'],['vo3','Kromosom submetasentrik, penanda merah (p, kanan) dan kuning (q, kiri)'],['vp4','Metafase I, gen A/b di kutub atas'],['vk4','Metafase I, gen G/h di kutub atas'],['vo4','Metafase I, gen D/E di kutub atas'],['vp5','Metafase I 2n = 6, bivalen 3 ke kutub P'],['vk5','Metafase II n = 3, kromosom 2 ke kutub P'],['vo5','Metafase I 2n = 6, bivalen 1 ke kutub Q'],['vp6','Pengukuran anafase t = 0 dan 4 menit (skala µm)'],['vk6','Pengukuran anafase t = 0 dan 3 menit (skala µm)'],['vo6','Pengukuran anafase t = 0 dan 5 menit (skala µm)'],['vp7','Bivalen profase I, 4 kiasma'],['vk7','Bivalen profase I, 3 kiasma'],['vo7','Bivalen profase I, 2 kiasma'],['vp8','Anafase spindel X (2n = 6)'],['vk8','Metafase spindel Z (2n = 6)'],['vo8','Anafase spindel Y (2n = 6)'],['vp9','Perbesaran sentromer berlabel 1–5 (P kiri)'],['vk9','Perbesaran sentromer berlabel 1–5 (P kanan)'],['vo9','Perbesaran sentromer berlabel 1–5 (P atas)'],['vp11','Metafase I, gen A/B di kutub P'],['vk11','Metafase I, gen G/H di kutub P'],['vo11','Metafase I, gen D/e di kutub P'],['vp12','Metafase I dari kutub atas, pindah silang lengan panjang bivalen panjang'],['vk12','Metafase I dari kutub atas, pindah silang bivalen pendek'],['vo12','Metafase I dari kutub atas, pindah silang lengan pendek bivalen panjang'],
  ['s1','Metafase + kamera K1, K2, K3 dan sumbu XYZ'],['s2','Anafase + kamera atas (K2) dan sumbu XYZ'],['s3','Dua sel metafase: P (dari arah kutub) dan Q'],['s4','Metafase I, kutub P dan Q'],
  ['s5','Sitokinesis sel hewan (cincin) dan tumbuhan (lempeng sel)'],['s6','Kromosom merah dengan segmen biru di lengan panjang'],['s7','Metafase, kutub P/Q berwarna dan kromosom ★'],['s8','Metafase 6 kromosom (tampak roset dari kutub)'],
  ['s9','Bivalen profase I dengan tukar segmen'],['s10','Gambar 1 dan Gambar 2 (bayangan cermin)'],['s11','Prometafase berlabel 1–5'],['s12','Spindel miring 45° (P–Q), tanpa kromosom'],
@@ -1465,6 +1474,11 @@ function openPv(i,ed){ed=ed||'tes';const KZ=ed==='kuis',L=((KZ?QB:KB)||[]).map((
   try{localStorage.setItem('emodul-pembelahan:pvGuru',JSON.stringify(pack(false)));}catch(e){try{localStorage.setItem('emodul-pembelahan:pvGuru',JSON.stringify(pack(true)));}catch(e2){if(d==='ls'){alert('Pratinjau gagal dibuka: soal ini terlalu besar untuk penyimpanan browser.');return;}}}
   store.set('guruKembali',KZ?'kkuis':'kelola');try{sessionStorage.setItem('viva-guru-pw',PW);sessionStorage.setItem('viva-guru-nama',nama);}catch(e){}
   location.href='index.html?pratinjau-guru=1#pvd='+d;}
+/* Coba sebagai siswa: guru membuka kuis, pretes, atau postes di E-Module tanpa Portal Siswa */
+document.querySelectorAll('[data-coba]').forEach(b=>b.addEventListener('click',()=>{
+  try{sessionStorage.setItem('viva-guru-pw',PW);sessionStorage.setItem('viva-guru-nama',GNAMA||store.get('guruNama','')||'Guru');sessionStorage.removeItem('viva-ident');}catch(e){}
+  const t=$('gSide')&&$('gSide').querySelector('#tabs button.on');if(t&&t.dataset.t)store.set('guruKembali',t.dataset.t);
+  location.href='index.html?guru-coba='+b.dataset.coba+'#'+(b.dataset.coba==='kuis'?'kuis':'tes');}));
 function openPvModal(i){PVI=i;const m=$('mPv');m.hidden=false;if(!PVF){PVF=document.createElement('iframe');PVF.id='pvFrame';PVF.title='Pratinjau soal tes';PVF.src='index.html?pratinjau=tes';$('pvWrap').appendChild(PVF);}pvSend();setTimeout(()=>$('pvClose').focus(),50);}
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.type==='viva-pratinjau-siap'){PVready=true;pvSend();}});
 function builtinBank(){if(window.TES_Q)return Promise.resolve(window.TES_Q);return new Promise((res,rej)=>{const s=document.createElement('script');s.src='tes-soal.js';s.onload=()=>res(window.TES_Q||[]);s.onerror=()=>rej(new Error('tes-soal.js tidak dapat dimuat'));document.head.appendChild(s);});}
@@ -1536,7 +1550,7 @@ function bindKelola(){const el=$('p-kelola');bindS3(el,'tes');
   $('kClear').onclick=()=>{const n=filledN(KB);if(!n&&!(KB||[]).length){$('kBankMsg').textContent='Daftar soal sudah kosong.';return;}
     if(!confirm('Kosongkan seluruh daftar soal di Bank Soal Tes ('+n+' soal)? Daftar baru benar-benar kosong bagi siswa setelah Simpan bank soal. Simpan dulu ke Database Bank Soal atau unduh bank soal bila masih diperlukan.'))return;
     KB=padSlots([],tcfg().jumlah);KBdirty=true;KBclr=true;rKelola();$('kBankMsg').textContent='Daftar soal dikosongkan'+(KB.length?' (tersisa '+KB.length+' slot kosong sesuai jumlah soal yang diujikan)':'')+'. Isi soal baru, atau tekan Simpan bank soal untuk menyimpan bank soal kosong.';};
-  $('kReset').onclick=()=>{if(!confirm('Isi bank soal dengan 30 soal bawaan E-Module? Soal yang ada di daftar akan diganti setelah Simpan bank soal.'))return;builtinBank().then(b=>{KB=prepB(JSON.parse(JSON.stringify(b)));KBdirty=true;rKelola();});};
+  $('kReset').onclick=()=>{if(!confirm('Isi bank soal dengan 24 soal bawaan E-Module (12 pretes + 12 postes)? Soal yang ada di daftar akan diganti setelah Simpan bank soal.'))return;builtinBank().then(b=>{KB=prepB(JSON.parse(JSON.stringify(b)));KBdirty=true;rKelola();});};
   $('kSaveBank').onclick=saveBank;
   el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>openEdit(+b.dataset.e));
   el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const i=+b.dataset.x;if(!confirm((isBlank(KB[i])?'Hapus slot kosong nomor ':'Hapus soal nomor ')+(i+1)+'?'))return;const bl=isBlank(KB[i]);KB.splice(i,1);if(!bl)KBdirty=true;else{const c=tcfg();if(c.jumlah>0){const tc=Object.assign({},store.get('tesCfg',{}),{jumlah:Math.max(0,c.jumlah-1)});store.set('tesCfg',tc);if(TESCFG)TESCFG.jumlah=tc.jumlah;if(serverMode())post({action:'settes',pw:PW,jumlah:tc.jumlah}).catch(()=>{});}}rKelola();});
@@ -1732,8 +1746,8 @@ function openEdit(i){EDI=i;BKFOC={ed:ED==='kuis'?'kuis':'tes',i};const B=curB()|
   $('eTl').innerHTML=[...new Set((B||[]).map(x=>x.t).filter(Boolean))].map(t=>'<option value="'+esc(t)+'">').join('');
   {const qn=ED==='kuis'?kzNorm(q):q;$('eTTl').innerHTML=tpList().map(t=>'<option value="'+esc(t)+'">').join('');$('eTTp').value=qn.tp||'';$('eTInd').value=qn.ind||'';
     $('eTAsp').innerHTML='<option value="">— Pilih aspek —</option>'+VS_ASP.map(a=>'<option>'+esc(a[0])+'</option>').join('');$('eTAsp').value=qn.asp&&VS_ASP.some(a=>a[0]===qn.asp)?qn.asp:'';ivsFill(qn.ivs||'');
-    $('eTLv').innerHTML='<option value="">— Pilih level —</option>'+LVK.map(l=>'<option>'+l+'</option>').join('');$('eTLv').value=LVK.includes(qn.lv)?qn.lv:'';}$('eMsg').textContent='';
-  MSEL=q.m3d&&(q.m3d.data||q.m3d.html)?'m3d':(q.s3d?'img':'');
+    $('eTLv').innerHTML='<option value="">— Pilih level —</option>'+LVK.map(l=>'<option>'+l+'</option>').join('');$('eTLv').value=LVK.includes(qn.lv)?qn.lv:'';$('eTJn').value=q.jenis==='pretes'||q.jenis==='postes'?q.jenis:'';$('eTJnL').hidden=ED==='kuis';}$('eMsg').textContent='';
+  MSEL=q.m3d&&(q.m3d.data||q.m3d.html)?'m3d':(q.s3d?'img':(OLDSC?'old':''));
   EOM=[0,1,2,3,4].map(k=>{const m=q.om&&q.om[k];if(!m||!(m.img||m.tbl||m.m3d))return null;if(m.auto)$('eO'+k).value='';return m.m3d?{img:'',tbl:'',m3d:m.m3d,d3:false}:{img:m.img||'',tbl:m.tbl||'',d3:!!m.d3};});[0,1,2,3,4].forEach(eomShow);
   $('eStbl').value=q.stbl||'';S3D=!!q.s3d;EM3D=q.m3d&&(q.m3d.data||q.m3d.html)?Object.assign({},q.m3d):null;EM3DX=(q.m3dx||[]).filter(m=>m&&(m.data||m.html)).map(m=>Object.assign({},m));
   lenCheck();EIMG=q.img||'';$('eImgAlt').value=q.ia||'';showEImg();fillMSel();$('mEdit').hidden=false;setTimeout(()=>$('eQ').focus(),50);}
@@ -1749,10 +1763,10 @@ function fillMSel(){const sel=$('eS'),t=$('eStbl').value.trim();MLIB=mLib();cons
   if(EM3D)o.push('<option value="m3d">Model '+(EM3D.type==='glb'?'GLB':'HTML')+' yang diunggah pada soal ini'+(EM3D.name?': '+esc(EM3D.name):'')+'</option>');
   if(EIMG||t)o.push('<option value="img">'+(EIMG&&t?'Gambar dan tabel':EIMG?'Gambar':'Tabel')+' stimulus soal ini → model 3D</option>');
   if(MLIB.length)o.push('<optgroup label="Referensi dari soal lain di bank">'+MLIB.map(x=>'<option value="'+x.v+'">'+esc(x.t)+'</option>').join('')+'</optgroup>');
-  if(OLDSC)o.push('<optgroup label="Model bawaan sebelumnya"><option value="old">'+esc(OLDSC+' · '+(SCNMAP[OLDSC]||''))+'</option></optgroup>');
+  if(OLDSC)o.push('<optgroup label="Model 3D bawaan E-Module"><option value="old">'+esc(OLDSC+' · '+(SCNMAP[OLDSC]||''))+'</option></optgroup>');
   sel.innerHTML=o.join('');if(![...sel.options].some(x=>x.value===MSEL))MSEL=EM3D?'m3d':(S3D&&(EIMG||t)?'img':'');sel.value=MSEL;
   document.querySelector('input[name=eS3][value="'+(MSEL?1:0)+'"]').checked=true;sceneTog(true);
-  const n=$('eSNote');n.textContent=!MSEL&&!EM3D&&!EIMG&&!t&&!MLIB.length?'Unggah gambar, tabel, GLB, atau HTML pada Stimulus soal di bawah; model 3D-nya langsung dapat dipilih di sini.':(OLDSC&&MSEL!=='old'?'Model bawaan sebelumnya ('+OLDSC+') tidak dipakai lagi kecuali dipilih kembali.':'');}
+  const n=$('eSNote');n.textContent=!MSEL&&!EM3D&&!EIMG&&!t&&!MLIB.length?'Unggah gambar, tabel, GLB, atau HTML pada Stimulus soal di bawah; model 3D-nya langsung dapat dipilih di sini.':(OLDSC&&MSEL!=='old'?'Model 3D bawaan E-Module ('+OLDSC+') tidak dipakai lagi kecuali dipilih kembali.':'');}
 function sceneTog(keep){const on=document.querySelector('input[name=eS3]:checked').value==='1';$('eS').hidden=!on;$('eVW').hidden=!(on&&MSEL==='old');
   if(!keep){if(!on){MSEL='';S3D=false;$('eS').value='';updS3d(true);}else if(!MSEL){const opt=[...$('eS').options].find(x=>x.value);if(opt){$('eS').value=opt.value;applyMSel();}}}}
 function applyMSel(){const v=$('eS').value;MSEL=v;
@@ -1849,6 +1863,7 @@ $('eSave').onclick=()=>{const o=[0,1,2,3,4].map(k=>$('eO'+k).value.trim()),q=$('
   const v={id:EDI>=0&&!/^slot/.test(B[EDI].id||'')?B[EDI].id:qid(),t:$('eTp').value.trim()||'Umum',scene:s3on&&MSEL==='old'?OLDSC:'',q,o,a:+document.querySelector('input[name=eA]:checked').value,e:$('eE').value.trim(),ori:['tegak','mendatar','lurus','xyz'].filter(k=>$('eOr_'+k).checked),ket};
   if(s3on&&MSEL==='old'&&$('eV').value)v.v0=$('eV').value;if(EIMG){v.img=EIMG;const ia=$('eImgAlt').value.trim()||genAlt(q);if(ia)v.ia=ia;}{const m={tp:$('eTTp').value.trim(),ind:$('eTInd').value.trim(),asp:$('eTAsp').value,ivs:$('eTIvs').value,lv:$('eTLv').value};QMETA.forEach(k=>{if(m[k])v[k]=m[k];});}
   const stb=$('eStbl').value.trim();if(stb)v.stbl=stb;if(EM3D)v.m3d=EM3D;{const o0=EDI>=0?B[EDI]:null;if(o0&&o0.ip>=0&&EIMG&&o0.img===EIMG&&String(o0.q||'').trim()===q.trim())v.ip=o0.ip;}if(EM3D&&EM3DX.length)v.m3dx=EM3DX.slice();if(s3on&&S3D&&(EIMG||stb))v.s3d=true;if(om.some(Boolean))v.om=om;
+  if(ED!=='kuis'){const jn=$('eTJn').value;if(jn)v.jenis=jn;const o0=EDI>=0?B[EDI]:null;if(o0&&o0.fix)v.fix=true;if(o0&&o0.no)v.no=o0.no;}
   if(ED==='kuis')delete v.t;
   if(!v.e){v.e=genPemb(v);v.eAuto=1;}else if(EAUTO&&v.e===EAUTO)v.eAuto=1;
   if(EDI>=0)B[EDI]=v;else B.push(v);dirtyB();$('mEdit').hidden=true;reB();};
@@ -2074,7 +2089,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function bkRow(q,i,n,nd,mode,ed){const KZ=ed==='kuis',sh=KZ?strip:x=>x;if(isBlank(q))return '<tr class="slotrow"><td class="c">'+(i+1)+'</td><td colspan="7"><span class="pill warn">Belum diisi</span> <span class="note">Slot soal kosong · tekan ✏ untuk mengisi soal nomor '+(i+1)+'.</span></td><td class="c noprint" style="white-space:nowrap"><button class="btn sm" type="button" data-e="'+i+'" title="Isi soal">✏</button> <button class="btn sm" type="button" data-x="'+i+'" title="Hapus slot">🗑</button></td><td></td></tr>';
   const qq=KZ?kzNorm(q):q,ok=q.q&&q.o&&q.o.length===5&&q.o.every((o,k)=>o||(window.VivaMedia&&VivaMedia.hasMedia(q,k)))&&q.a>=0&&q.a<5,VM=window.VivaMedia,md=k=>optThumb(q,k);
   const st='';
-  return '<tr><td class="c">'+(i+1)+'</td><td class="bk-tp">'+tpCell(qq)+'</td><td class="bk-ind">'+(qq.ind?esc(qq.ind):'<span class="note">–</span>')+'</td><td class="bk-q">'+qStim(q,i,'data-s3',t=>esc(sh(t)),esc(sh(q.q)))+'<ol type="A" class="bk-o">'+(q.o||[]).map((o,k)=>'<li>'+(VM&&!VM.showText(q,k)?'':esc(sh(o)||'–'))+md(k)+'</li>').join('')+'</ol>'+(st?' '+st:'')+(ok?'':'<div class="pill bad">Belum lengkap</div>')+'</td><td class="c">'+(qq.lv?esc(qq.lv):'–')+'</td><td class="c"><b>'+(TL[q.a]||'?')+'</b></td><td class="bk-e">'+(q.e?esc(sh(q.e).length>220?sh(q.e).slice(0,220)+'…':sh(q.e))+(q.eAuto?'<div><span class="pill gray" title="Dibuat otomatis oleh aplikasi; periksa lewat ✏">otomatis</span></div>':''):'<span class="note">– <br>(dibuat otomatis saat disimpan)</span>')+'</td><td class="c">'+(mode==='acak'?'acak':i<nd?'✔':'–')+'</td>'
+  return '<tr><td class="c">'+(i+1)+(!KZ&&(q.jenis==='pretes'||q.jenis==='postes')?'<div><span class="pill gray" title="Soal ini hanya dipakai pada '+(q.jenis==='pretes'?'pretes':'postes')+'">'+(q.jenis==='pretes'?'Pretes':'Postes')+(q.no?' '+q.no:'')+'</span></div>':'')+'</td><td class="bk-tp">'+tpCell(qq)+'</td><td class="bk-ind">'+(qq.ind?esc(qq.ind):'<span class="note">–</span>')+'</td><td class="bk-q">'+qStim(q,i,'data-s3',t=>esc(sh(t)),esc(sh(q.q)))+'<ol type="A" class="bk-o">'+(q.o||[]).map((o,k)=>'<li>'+(VM&&!VM.showText(q,k)?'':esc(sh(o)||'–'))+md(k)+'</li>').join('')+'</ol>'+(st?' '+st:'')+(ok?'':'<div class="pill bad">Belum lengkap</div>')+'</td><td class="c">'+(qq.lv?esc(qq.lv):'–')+'</td><td class="c"><b>'+(TL[q.a]||'?')+'</b></td><td class="bk-e">'+(q.e?esc(sh(q.e).length>220?sh(q.e).slice(0,220)+'…':sh(q.e))+(q.eAuto?'<div><span class="pill gray" title="Dibuat otomatis oleh aplikasi; periksa lewat ✏">otomatis</span></div>':''):'<span class="note">– <br>(dibuat otomatis saat disimpan)</span>')+'</td><td class="c">'+(mode==='acak'?'acak':i<nd?'✔':'–')+'</td>'
    +'<td class="c noprint" style="white-space:nowrap"><button class="btn sm" type="button" data-e="'+i+'" title="Edit">✏</button> <button class="btn sm" type="button" data-u="'+i+'" title="Naik"'+(i?'':' disabled')+'>↑</button> <button class="btn sm" type="button" data-d="'+i+'" title="Turun"'+(i<n-1?'':' disabled')+'>↓</button> <button class="btn sm" type="button" data-x="'+i+'" title="Hapus">🗑</button></td><td class="c noprint"><button class="btn sm pv-eye" type="button" data-pv="'+i+'" title="Pratinjau soal nomor '+(i+1)+' seperti di '+(KZ?'7. Kuis':'8. Tes')+'" aria-label="Pratinjau soal nomor '+(i+1)+'">'+EYE+'</button></td></tr>';}
 function optThumb(q,k){const VM=window.VivaMedia;if(!(VM&&VM.hasMedia(q,k)))return '';const m=q.om[k];
   if(m.m3d)return '<span class="bk-media">model 3D '+(m.m3d.type==='glb'?'GLB':'HTML')+(m.m3d.name?' · '+esc(m.m3d.name):'')+'</span>';
@@ -2082,7 +2097,7 @@ function optThumb(q,k){const VM=window.VivaMedia;if(!(VM&&VM.hasMedia(q,k)))retu
 /* teks soal + stimulus pada posisinya (q.ip = posisi gambar di dalam teks soal, seperti di berkas Word) */
 function qStim(q,i,attr,fmt,full){const t=String(q.q||''),ip=q.img&&q.ip>=0&&q.ip<t.length?q.ip:-1;
   if(ip<0)return full+stimCell(q,i,attr);return (ip?'<div>'+fmt(t.slice(0,ip).trim())+'</div>':'')+stimCell(q,i,attr)+'<div>'+fmt(t.slice(ip).trim())+'</div>';}
-const has3dQ=q=>!!((q.m3d&&(q.m3d.data||q.m3d.html))||(q.s3d&&(q.img||q.stbl))||(q.om||[]).some(m=>m&&(m.m3d||m.d3)));
+const has3dQ=q=>!!((q.scene&&typeof SCNMAP!=='undefined'&&SCNMAP[q.scene])||(q.m3d&&(q.m3d.data||q.m3d.html))||(q.s3d&&(q.img||q.stbl))||(q.om||[]).some(m=>m&&(m.m3d||m.d3)));
 function stimCell(q,i,attr){const VM=window.VivaMedia;const sim=has3dQ(q)?'<button class="btn sm" type="button" data-sim="'+i+'" data-src="'+(attr==='data-is3'?'imp':'bank')+'">▶ Coba simulasi 3D</button>':'';if(!(q.img||q.stbl||q.m3d))return sim?'<div class="bk-stim">'+sim+'</div>':'';
   return '<div class="bk-stim">'+(q.m3d?'<span class="bk-media">model 3D '+(q.m3d.type==='glb'?'GLB':'HTML')+(q.m3d.name?' · '+esc(q.m3d.name):'')+'</span>'+(q.m3dx||[]).map(m=>'<span class="bk-media">model 3D '+(m.type==='glb'?'GLB':'HTML')+(m.name?' · '+esc(m.name):'')+'</span>').join(''):'')
    +(q.img?(q.s3d&&VM?VM.reg('img',q.img,q.ia||'Gambar stimulus',true):'<img src="'+q.img+'" alt="'+esc(q.ia||'Gambar stimulus soal nomor '+(i+1))+'" loading="lazy">'):'')

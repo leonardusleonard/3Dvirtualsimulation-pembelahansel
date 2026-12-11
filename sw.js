@@ -1,7 +1,7 @@
 // VIVABIOLOGY · Pembelahan Sel — service worker (PWA)
 // Menyimpan modul di perangkat agar tetap bisa dibuka tanpa internet setelah kunjungan pertama.
 // PENTING: naikkan nomor versi setiap kali file modul diperbarui (v2-1 → v2-2 → dst.).
-const CACHE = 'vivabiology-pembelahan-sel-v2-82';
+const CACHE = 'vivabiology-pembelahan-sel-v2-86';
 const FILES = [
   './', './index.html', './guru.html', './tes-soal.js',
   './sim-kromosom.html', './sim-mitosis.html', './sim-meiosis.html',

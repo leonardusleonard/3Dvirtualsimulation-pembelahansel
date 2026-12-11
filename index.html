@@ -261,6 +261,10 @@ ol.sum li::before{content:counter(s);position:absolute;left:14px;top:12px;width:
 .q .exp{display:none;font-size:14px;color:#334;background:#f8fafc;border-radius:9px;padding:9px 12px;margin-top:8px}
 .q.done .exp{display:block}
 .q .meta span.ind{color:#0b6e66;background:#ecfdf5;font-weight:600}
+/* label kisi-kisi pada soal tes, sama seperti kuis */
+.tx-meta{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px}.tx-meta span{font-size:11.5px;font-weight:700;color:var(--brand);background:var(--soft);padding:2px 9px;border-radius:999px}.tx-meta span.tp{color:#7c3aed;background:#f3e8ff}.tx-meta span.ind{color:#0b6e66;background:#ecfdf5;font-weight:600}
+/* keterangan arah kuis = ukuran pada tes */
+.panel .ori-mini li,.q .ori-mini li{font-size:13.5px;margin:2px 0}.q .ori-mini{font-size:13.5px}
 .q3d{display:flex;flex-direction:column;margin:10px 0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#ffffff 0%,#eef6f6 70%,#e2eef0 100%)}
 .q3d-stage{position:relative;height:clamp(340px,60vh,620px);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .q3d-stage:active{cursor:grabbing}
@@ -268,7 +272,7 @@ ol.sum li::before{content:counter(s);position:absolute;left:14px;top:12px;width:
 .q3d-lbls{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .q3d-l{position:absolute;left:0;top:0;font:700 12.5px/1.2 system-ui,sans-serif;color:#0f3b3a;background:rgba(255,255,255,.88);border:1px solid #9cc9c6;padding:2px 7px;border-radius:999px;white-space:nowrap;transition:opacity .15s}
 .q3d-l.sm{font-weight:600;font-size:11px;color:#475569;border-color:#cbd5e1}
-.q3d-l.ax{background:none;border:none;font-size:13px;padding:0}.q3d-l.ax.x{color:#e0605e}.q3d-l.ax.y{color:#16803a}.q3d-l.ax.z{color:#4f7fd6}
+.q3d-l.ax{background:none;border:none;font-size:13px;padding:0}.q3d-l.ax.x{color:#e0605e}.q3d-l.ax.y{color:#16803a}.q3d-l.ax.z{color:#4f7fd6}.q3d-l.num{background:#2f5d50;color:#fff;border-color:#2f5d50;min-width:22px;text-align:center}.q3d-l.gen{font-size:16px;background:rgba(255,255,255,.75);border:none;padding:0 5px}.q3d-l.gr{color:#c0392b}.q3d-l.gb{color:#2457c5}.q3d-l.tick{background:none;border:none;font-size:10.5px;font-weight:600;color:#334155;padding:0}
 .q3d-hint{position:absolute;right:10px;bottom:8px;font-size:11px;color:#64748b;background:rgba(255,255,255,.75);padding:2px 8px;border-radius:999px;pointer-events:none}
 .q3d-bar{order:-1;display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:#f8fafc;border-bottom:1px solid var(--line)}
 .q3d-bar button{font:600 12.5px system-ui,sans-serif;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:#1e293b;cursor:pointer}
@@ -1095,7 +1099,7 @@ window.VIVA_API_URL = '';
         <h3>Petunjuk Pengerjaan</h3>
         <ol class="tx-ins">
           <li><b>Pretes</b> dikerjakan sebelum dan <b>Postes</b> sesudah mempelajari E-Module. Identitasmu tercatat otomatis bersama nilai.</li>
-          <li><b><span class="txN">30</span> soal pilihan ganda</b> (A–E), waktu <b><span class="txDur">75</span> menit</b> sejak tombol Mulai ditekan. Jawaban otomatis dikumpulkan saat waktu habis. Jawaban benar bernilai 1.</li>
+          <li><b><span class="txN">12</span> soal pilihan ganda</b> (A–E), waktu <b><span class="txDur">75</span> menit</b> sejak tombol Mulai ditekan. Jawaban otomatis dikumpulkan saat waktu habis. Jawaban benar bernilai 1.</li>
           <li>Setiap soal memuat <b>model 3D</b>: seret untuk memutar, Ctrl + scroll atau cubit untuk memperbesar, atau gunakan tombol putar 90°, putar 180° sumbu Y/X, dan Atur ulang.</li>
           <li>Pindah soal dengan <b>Sebelumnya</b>/<b>Berikutnya</b> atau peta nomor, tandai <b>Ragu-ragu</b> bila perlu, lalu periksa sebelum <b>Kumpulkan</b>. Nilai dan pembahasan langsung tampil.</li>
           <li>Tes berjalan dalam <b>layar penuh</b>. Keluar layar penuh, pindah tab, salin/tempel, atau klik kanan dihitung pelanggaran; pada pelanggaran ke-<span class="txMax">3</span> jawaban <b>otomatis dikumpulkan</b>.</li>
@@ -1218,6 +1222,7 @@ window.VIVA_API_URL = '';
     <div class="tx-xgrid" id="txQuiz" hidden>
       <div class="tx-qcard" id="txQCard">
         <div class="tx-qhead"><b id="txQNo"></b><span id="txQTag"></span></div>
+        <div class="tx-meta" id="txQMeta" hidden></div>
         <p class="tx-qtext" id="txQText"></p>
         <figure class="tx-qfig" id="txQFig" hidden><img id="txQImg" alt=""><figcaption id="txQCap"></figcaption></figure>
         <p class="tx-qtext" id="txQText2" hidden></p>
@@ -1602,6 +1607,85 @@ function miniCell(F,st,o){o=o||{};const P=[[-0.9,0,0],[0.9,0,0]],ch=o.ch||CH4,cc
 function chromAt(S,cx,blue,cols){[-1,1].forEach(s=>{const x=cx+s*0.09,col=cols?cols[s<0?0:1]:RED;rod(S,[x,0.35,0],[x,0.75,0],0.07,col);rod(S,[x,0.35,0],[x,-0.85,0],0.07,col);
   if(blue===s)rod(S,[x,-0.45,0],[x,-0.85,0],0.074,BLUE);});ball(S,[cx,0.35,0],0.075,CEN);}
 
+/* ---------- pembantu adegan soal bawaan kuis/pretes/postes (instrumen visual-spasial) ---------- */
+const YEL=[0.98,0.78,0.16],HOM=[0.32,0.62,0.4,0.55];
+/* tabung halus: rangkaian bola sepanjang ruas a–b (tampak seperti kapsul) */
+function tube(S,a,b,r,c){const d=sub(b,a),L=len(d),n=Math.max(1,Math.ceil(L/(r*0.55)));for(let i=0;i<=n;i++)S.solids.push({m:makeModel(add(a,mul(d,i/n)),...I3,[r,r,r]),c});}
+function perpTo(d){const t=Math.abs(d[1])<0.9?[0,1,0]:[1,0,0];const u=norm(cross(d,t));return[u,cross(d,u)];}
+/* benang spindel polar melengkung antara dua kutub */
+function arcs(S,A,B,R,n,col){const d=norm(sub(B,A)),[u,w]=perpTo(d);for(let k=0;k<n;k++){const a=k/n*6.2832,o=add(mul(u,Math.cos(a)),mul(w,Math.sin(a)));let prev=A;
+  for(let i=1;i<=10;i++){const t=i/10,p=add(add(A,mul(sub(B,A),t)),mul(o,R*Math.sin(Math.PI*t)));line(S,prev,p,col||[0.32,0.62,0.4,0.42]);prev=p;}}}
+/* aster: benang pendek memancar di kutub */
+function aster(S,p,d,n){const[u,w]=perpTo(d);for(let k=0;k<n;k++){const a=k/n*6.2832;line(S,p,add(p,mul(norm(add(mul(d,-0.5),add(mul(u,Math.cos(a)),mul(w,Math.sin(a))))),0.2)),[0.32,0.62,0.4,0.5]);}}
+/* lingkaran putus-putus pada bidang dengan normal nrm */
+function dring(S,c,r,nrm,col){const[u,w]=perpTo(norm(nrm)),n=48;for(let k=0;k<n;k+=2){const a1=k/n*6.2832,a2=(k+1)/n*6.2832;
+  line(S,add(c,add(mul(u,r*Math.cos(a1)),mul(w,r*Math.sin(a1)))),add(c,add(mul(u,r*Math.cos(a2)),mul(w,r*Math.sin(a2)))),col||[0.45,0.5,0.55,0.75]);}}
+/* cakram bidang ekuator transparan (normal = arah spindel) */
+function disk(S,c,r,nrm){const d=norm(nrm),[u,w]=perpTo(d);S.trans.push({m:makeModel(c,d,u,w,[0.012,r,r]),c:[0.55,0.7,0.72],a:0.16,hi:true});}
+/* kromatid berbentuk V (anafase): p = sentromer, d = arah ke kutub */
+function vch(S,p,d,L,col,u){d=norm(d);u=u||perpTo(d)[0];const a=add(p,add(mul(d,-L*0.72),mul(u,L*0.42))),b=add(p,add(mul(d,-L*0.72),mul(u,-L*0.42)));
+  tube(S,p,a,0.034,col);tube(S,p,b,0.034,col);ball(S,p,0.04,KIN);}
+/* satu kromatid: base = sentromer, ax = arah lengan pendek; tipP/tipQ = warna ujung lengan p/q (pindah silang) */
+function ctd(S,base,ax,Lp,Lq,r,col,tipP,tipQ,f){f=f||0.3;const top=add(base,mul(ax,Lp)),bot=add(base,mul(ax,-Lq));
+  if(tipP){const m=add(base,mul(ax,Lp*(1-f)));tube(S,base,m,r,col);tube(S,m,top,r*0.99,tipP);}else tube(S,base,top,r,col);
+  if(tipQ){const m=add(base,mul(ax,-Lq*(1-f)));tube(S,base,m,r,col);tube(S,m,bot,r*0.99,tipQ);}else tube(S,base,bot,r,col);}
+/* kromosom (2 kromatid) dengan arah lengan ax dan arah pemisah kromatid q */
+function kro(S,c,o){const ax=norm(o.ax||[0,1,0]),q=norm(o.q||[1,0,0]),sep=o.sep||0.04,r=o.r||0.036,Lp=o.Lp||0.18,Lq=o.Lq||0.3,ks=[];
+  [-1,1].forEach((s,i)=>{const b=add(c,mul(q,s*sep));const tp=o.tp&&o.tp[i],tq=o.tq&&o.tq[i];ctd(S,b,ax,Lp,Lq,r,o.col,tp,tq,o.f);
+    if(o.kin!==false){const k=add(c,mul(q,s*(sep+r*0.9)));S.solids.push({m:makeModel(k,q,ax,cross(q,ax),[r*0.35,r*0.8,r*0.8]),c:KIN});ks.push(k);}});
+  ball(S,c,r*0.95,CEN);return ks;}
+function lab(S,t,p,cls){S.labels.push({t,p,cls});}
+/* sel metafase I dengan spindel tegak (sumbu Y): dua bivalen berlabel gen */
+function metaIgen(top,bot,o){o=o||{};const S=scene();shell(S,[0,0,0],[1.18,1.18,1.18],MEM);const P=[[0,1.02,0],[0,-1.02,0]];P.forEach(p=>cent2(S,p,DARK));
+  arcs(S,P[0],P[1],0.62,7);aster(S,P[0],[0,-1,0],10);aster(S,P[1],[0,1,0],10);dring(S,[0,0,0],1.1,[0,1,0]);
+  [-0.46,0.46].forEach((x,b)=>{[[0.115,top[b]],[-0.115,bot[b]]].forEach(([y,g],h)=>{const col=g.c==='b'?BLUE:RED;
+      kro(S,[x,y,0],{ax:[1,0,0],q:[0,1,0],Lp:0.2,Lq:0.2,sep:0.034,r:0.033,col,kin:false});line(S,P[h],[x,y+(h?-0.05:0.05),0],FIB);
+      lab(S,g.t,[x+(b?0.36:-0.36),y,0],'gen '+(g.c==='b'?'gb':'gr'));});
+    lab(S,'bivalen '+(b+1),[x,-0.36,0],'sm');});
+  lab(S,o.p||'kutub atas',[0.32,1.12,0]);lab(S,o.q||'kutub bawah',[0.34,-1.12,0]);lab(S,'bidang ekuator',[0,0.02,1.08],'sm');S.dist=4.5;return S;}
+/* sel metafase I (2n = 6) / metafase II (n = 3), spindel mendatar P–Q */
+function metaBiv(list,o){o=o||{};const S=scene();shell(S,[0,0,0],[1.45,0.95,0.95],MEM);const P=[[-1.32,0,0],[1.32,0,0]];P.forEach((p,i)=>{cent2(S,p,ORANGE);aster(S,p,[i?-1:1,0,0],10);});
+  disk(S,[0,0,0],0.82,[1,0,0]);arcs(S,P[0],P[1],0.55,6);
+  list.forEach(b=>{if(b.single){const ks=kro(S,[b.x,b.y,b.z||0],{ax:[0,1,0],q:[1,0,0],Lp:0.17,Lq:0.17,sep:0.045,r:0.036,col:b.col});
+      line(S,P[b.to[0]],ks[0]);line(S,P[b.to[1]],ks[1]);lab(S,String(b.n),[b.x-0.32,b.y+0.18,0],'num');return;}
+    [[-0.075,RED,b.to[0]],[0.075,BLUE,b.to[1]]].forEach(([dx,col,pi],h)=>{const c=[b.x+dx,b.y,b.z||0];const ks=kro(S,c,{ax:[0,1,0],q:[1,0,0],Lp:0.15,Lq:0.15,sep:0.03,r:0.03,col});line(S,P[pi],ks[pi]);});
+    lab(S,String(b.n),[b.x-0.36,b.y+0.18,0],'num');});
+  lab(S,'Kutub P',[-1.32,0.22,0]);lab(S,'Kutub Q',[1.32,0.22,0]);lab(S,'bidang ekuator',[0,-0.78,0.25],'sm');S.dist=4.8;return S;}
+/* dua tangkapan layar pengukuran (t = 0 dan t = n) dengan skala µm */
+function measure(r0,r1,t1){const S=scene(),X=v=>(v-15)*0.1;const ys=[0.5,-0.3];
+  [[r0,'t = 0 menit'],[r1,t1]].forEach(([r,tt],i)=>{const y=ys[i],A=[X(r.P),y,0],B=[X(r.Q),y,0];cent2(S,A,ORANGE);cent2(S,B,ORANGE);aster(S,A,[1,0,0],8);aster(S,B,[-1,0,0],8);arcs(S,A,B,0.12,6);
+    lab(S,tt,[-1.55,y+0.25,0],'sm');lab(S,'Kutub P',[X(r.P),y-0.2,0],'sm');lab(S,'Kutub Q',[X(r.Q),y-0.2,0],'sm');
+    if(r.c!=null)kro(S,[X(r.c),y,0],{ax:[0,1,0],q:[1,0,0],Lp:0.12,Lq:0.12,sep:0.03,r:0.03,col:RED,kin:false});
+    else{vch(S,[X(r.l),y,0],[-1,0,0],0.2,RED,[0,1,0]);vch(S,[X(r.r),y,0],[1,0,0],0.2,RED,[0,1,0]);}
+    [r.P,r.Q].concat(r.c!=null?[r.c]:[r.l,r.r]).forEach(v=>dashed(S,[X(v),y-0.08,0],[X(v),-0.95,0],[0.45,0.48,0.52,0.6],18));});
+  line(S,[X(0),-0.95,0],[X(30),-0.95,0],[0.2,0.22,0.25,1]);for(let v=0;v<=30;v++){line(S,[X(v),-0.95,0],[X(v),v%2?-0.99:-1.02,0],[0.2,0.22,0.25,1]);if(v%2===0)lab(S,String(v),[X(v),-1.1,0],'tick');}
+  lab(S,'µm',[X(30)+0.12,-1.1,0],'tick');S.dist=4.3;return S;}
+/* bivalen profase I: kromatid 1–4, kiasma antara kromatid 2 dan 3 pada ketinggian ky */
+function bivKiasma(ky){const S=scene(),xs=[-0.33,-0.11,0.11,0.33],col=[RED,RED,BLUE,BLUE],cy=0.35;
+  xs.forEach((x,i)=>{tube(S,[x,cy,0],[x,0.8,0],0.055,col[i]);tube(S,[x,cy,0],[x,-0.9,0],0.055,col[i]);lab(S,String(i+1),[x,-1.06,0]);});
+  [-0.22,0.22].forEach(x=>{S.solids.push({m:makeModel([x,cy,0],...I3,[0.14,0.06,0.07]),c:DARK});ball(S,[x-0.13,cy,0],0.045,YEL);ball(S,[x+0.13,cy,0],0.045,YEL);});
+  ky.forEach((y,k)=>{tube(S,[-0.11,y-0.06,0.06],[0.11,y+0.06,0.06],0.04,RED);tube(S,[0.11,y-0.06,-0.06],[-0.11,y+0.06,-0.06],0.04,BLUE);ball(S,[0,y,0],0.028,DARK);lab(S,'kiasma '+(k+1),[0.62,y,0],'sm');});
+  lab(S,'lengan pendek (p)',[-0.75,0.62,0],'sm');lab(S,'lengan panjang (q)',[-0.78,-0.35,0],'sm');lab(S,'homolog merah',[-0.22,-1.22,0],'sm');lab(S,'homolog biru',[0.22,-1.22,0],'sm');S.dist=3.5;return S;}
+/* kromosom submetasentrik dengan penanda ujung: o = {p:[sisi,warna], q:[sisi,warna]}, sisi -1 kiri / 1 kanan */
+function markChrom(o){const S=scene(),cy=0.25;[-1,1].forEach(s=>{const b=[s*0.07,cy,0],top=[s*0.17,0.85,0],bot=[s*0.24,-0.95,0];
+    const seg=(a,e,tip)=>{if(tip){const m=add(a,mul(sub(e,a),0.82));tube(S,a,m,0.085,TEAL2);tube(S,m,e,0.086,tip);}else tube(S,a,e,0.085,TEAL2);};
+    seg(b,top,o.p[0]===s?o.p[1]:null);seg(b,bot,o.q[0]===s?o.q[1]:null);
+    S.solids.push({m:makeModel([s*0.16,cy,0],[1,0,0],[0,1,0],[0,0,1],[0.03,0.065,0.065]),c:YEL});});
+  ball(S,[0,cy,0],0.075,DARK);lab(S,'lengan pendek (p)',[-0.72,0.62,0],'sm');lab(S,'lengan panjang (q)',[-0.75,-0.5,0],'sm');lab(S,'sentromer',[0.55,cy,0],'sm');S.dist=3.2;return S;}
+const TEAL2=[0.3,0.58,0.9];
+/* perbesaran daerah sentromer + mikrotubulus; vert = kromatid tegak; lb = label bernomor */
+function cenZoom(vert,lb,ends){const S=scene();const ax=vert?[0,1,0]:[1,0,0],q=vert?[1,0,0]:[0,1,0];
+  [-1,1].forEach(s=>{const b=mul(q,s*0.09);ctd(S,b,ax,0.75,0.75,0.085,TEAL2);const k=mul(q,s*0.17);S.solids.push({m:makeModel(k,q,ax,cross(q,ax),[0.035,0.07,0.07]),c:YEL});
+    for(let m=0;m<6;m++){const off=add(mul(ax,(m-2.5)*0.12),[0,0,(m%2?1:-1)*0.05]);line(S,k,add(mul(q,s*1.45),off),[0.25,0.42,0.33,0.95]);}});
+  ball(S,[0,0,0],0.095,DARK);lb.forEach(L=>lab(S,L[0],L[1],'num'));lab(S,ends[0],mul(q,-1.3),'sm');lab(S,ends[1],mul(q,1.3),'sm');S.dist=3.4;return S;}
+/* metafase I dilihat dari kutub atas: bivalen panjang & pendek di bidang ekuator, spindel sumbu Y */
+function metaITop(o){const S=scene();shell(S,[0,0,0],[1.2,0.8,1.2],MEM);const P=[[0,0.9,0],[0,-0.9,0]];P.forEach(p=>cent2(S,p,DARK));arcs(S,P[0],P[1],0.5,6);dring(S,[0,0,0],1.12,[0,1,0]);
+  [[-0.52,0.68,o.L],[0.46,0.42,o.S]].forEach(([x,len,B],bi)=>{const sg=bi?-1:1,xc=x-sg*len*0.15;[[1,B.up],[-1,B.up===RED?BLUE:RED]].forEach(([h,col])=>{const other=col===RED?BLUE:RED,y=h*0.065;
+      [0.055,-0.055].forEach((z,j)=>{const inner=j===1;ctd(S,[xc,y,z],[sg,0,0],len*0.35,len*0.65,0.04,col,inner&&B.x==='p'?other:null,inner&&B.x==='q'?other:null,0.3);});
+      ball(S,[xc,y,0],0.036,CEN);line(S,P[h>0?0:1],[xc,y,0],FIB);});
+    lab(S,bi?'bivalen pendek':'bivalen panjang',[x,-0.32,0.4],'sm');});
+  lab(S,'kutub atas',[0.3,1.0,0]);lab(S,'kutub bawah',[0.34,-1.0,-0.55]);S.dist=4.2;return S;}
+
 const SCENES={
  q1:()=>metaMitosis([{t:'P',p:[1.08,0.12,0]},{t:'Lempeng metafase',p:[0,-0.8,0],cls:'sm'}]),
  q4:()=>metaMitosis([{t:'K1',p:[-1.1,0.13,0]},{t:'K2',p:[1.1,0.13,0]}]),
@@ -1752,6 +1836,36 @@ const SCENES={
      else if(st==='metaI')miniCell(F,'metaI',{ring:true});
      else{F.shell([0,0,0],[1,1,1],MEM);F.cent([-0.9,0,0]);F.cent([0.9,0,0]);[{y:0.25,L:0.46},{y:-0.25,L:0.34}].forEach(c=>[RED,BLUE].forEach((col,j)=>[-1,1].forEach(s=>{const p=[s*0.55,c.y+(j?-0.08:0.08),j?0.12:-0.12];F.v(p,s,c.L,col);F.line([s*0.9,0,0],p,FIB);})));}
      F.lab('Panel '+t,[0,1.18,0]);});S.dist=4.6;return S;},
+ /* ---------- adegan 3D soal bawaan instrumen visual-spasial: vp = pretes, vk = kuis, vo = postes ---------- */
+ vk1:()=>{const S=scene();const F=Fr(S,[0,0,0],1.15);miniCell(F,'meta',{aster:true});disk(S,[0,0,0],0.8,[1,0,0]);cam(S,[0,1.85,0],'K2 (atas)');lab(S,'bidang ekuator',[0.3,-0.86,0.3],'sm');lab(S,'Sentriol',[1.04,0.22,0],'sm');S.dist=6.2;return S;},
+ vo2:()=>{const S=scene();const F=Fr(S,[0,0,0],1.05,[0,1,0],[1,0,0]);miniCell(F,'ana',{aster:true});cam(S,[-2.05,0,0],'K1');cam(S,[0,2.05,0],'K2');cam(S,[2.05,0,0],'K3');S.dist=6.2;return S;},
+ vp3:()=>markChrom({p:[-1,YEL],q:[1,RED]}),
+ vk3:()=>markChrom({p:[1,YEL],q:[-1,RED]}),
+ vo3:()=>markChrom({p:[1,RED],q:[-1,YEL]}),
+ vp4:()=>metaIgen([{t:'A',c:'r'},{t:'b',c:'b'}],[{t:'a',c:'b'},{t:'B',c:'r'}]),
+ vk4:()=>metaIgen([{t:'G',c:'r'},{t:'h',c:'b'}],[{t:'g',c:'b'},{t:'H',c:'r'}]),
+ vo4:()=>metaIgen([{t:'D',c:'r'},{t:'E',c:'b'}],[{t:'d',c:'b'},{t:'e',c:'r'}]),
+ vp5:()=>metaBiv([{n:1,x:0,y:0.42,to:[0,1]},{n:2,x:0,y:0.05,z:0.15,to:[0,1]},{n:3,x:-0.55,y:-0.38,to:[0,0]}]),
+ vo5:()=>metaBiv([{n:1,x:0.55,y:0.4,to:[1,1]},{n:2,x:0,y:0.02,z:0.12,to:[0,1]},{n:3,x:0,y:-0.4,to:[0,1]}]),
+ vk5:()=>{const S=metaBiv([{n:1,x:0,y:0.42,single:1,col:RED,to:[0,1]},{n:2,x:-0.6,y:0.02,single:1,col:BLUE,to:[0,0]},{n:3,x:0,y:-0.42,z:0.1,single:1,col:RED,to:[0,1]}]);S.labels=S.labels.filter(L=>L.t!=='bidang ekuator');lab(S,'bidang ekuator',[0,-0.78,0.25],'sm');lab(S,'metafase II (n = 3)',[0,0.95,0],'sm');return S;},
+ vp6:()=>measure({P:4,Q:24,c:14},{P:2,Q:26,l:5,r:23},'t = 4 menit'),
+ vk6:()=>measure({P:5,Q:25,c:15},{P:5,Q:25,l:8,r:22},'t = 3 menit'),
+ vo6:()=>measure({P:3,Q:27,c:15},{P:2,Q:29,l:6,r:24},'t = 5 menit'),
+ vp7:()=>bivKiasma([0.68,0.52,0.02,-0.55]),
+ vk7:()=>bivKiasma([0.6,0.0,-0.55]),
+ vo7:()=>bivKiasma([0.6,-0.3]),
+ vp8:()=>{const S=scene();const F=Fr(S,[0,0,0],1.15);miniCell(F,'ana',{ch:CH6,aster:true});lab(S,'Kutub P',[-1.05,0.22,0],'sm');lab(S,'Kutub Q',[1.05,0.22,0],'sm');S.dist=4.8;return S;},
+ vk8:()=>{const S=scene();const F=Fr(S,[0,0,0],1.15,[0,0,1],[0,1,0]);miniCell(F,'meta',{ch:CH6,aster:true});lab(S,'Kutub P',[0.2,0.18,-1.05],'sm');lab(S,'Kutub Q',[0.2,0.18,1.05],'sm');S.dist=4.8;return S;},
+ vo8:()=>{const S=scene();const F=Fr(S,[0,0,0],1.15,[0,1,0],[0,0,1]);miniCell(F,'ana',{ch:CH6,aster:true});lab(S,'Kutub P',[0.25,-1.05,0],'sm');lab(S,'Kutub Q',[0.25,1.05,0],'sm');S.dist=4.8;return S;},
+ vp9:()=>cenZoom(true,[['1',[0.42,-0.6,0]],['2',[0.05,-0.3,0.15]],['3',[-0.3,-0.12,0]],['4',[-0.8,0.18,0]],['5',[-0.38,0.6,0]]],['← ke kutub P','ke kutub Q →']),
+ vk9:()=>cenZoom(true,[['1',[-0.85,0.22,0]],['2',[0.3,0.12,0]],['3',[-0.38,0.6,0]],['4',[0.22,-0.2,0.15]],['5',[0.42,-0.6,0]]],['← ke kutub Q','ke kutub P →']),
+ vo9:()=>cenZoom(false,[['1',[0.12,0.28,0]],['2',[0.25,-0.85,0]],['3',[0.22,-0.12,0.15]],['4',[-0.6,-0.3,0]],['5',[0.6,0.3,0]]],['↓ ke kutub Q','↑ ke kutub P']),
+ vp12:()=>metaITop({L:{up:RED,x:'q'},S:{up:BLUE}}),
+ vk12:()=>metaITop({L:{up:RED},S:{up:RED,x:'q'}}),
+ vo12:()=>metaITop({L:{up:BLUE,x:'p'},S:{up:RED}}),
+ vp11:()=>metaIgen([{t:'A',c:'r'},{t:'B',c:'r'}],[{t:'a',c:'b'},{t:'b',c:'b'}],{p:'kutub P',q:'kutub Q'}),
+ vk11:()=>metaIgen([{t:'G',c:'r'},{t:'H',c:'r'}],[{t:'g',c:'b'},{t:'h',c:'b'}],{p:'kutub P',q:'kutub Q'}),
+ vo11:()=>metaIgen([{t:'D',c:'r'},{t:'e',c:'b'}],[{t:'d',c:'b'},{t:'E',c:'r'}],{p:'kutub P',q:'kutub Q'}),
 };
 /* satu kromosom submetasentrik besar (lengan p pendek di atas) */
 function single(o){const S=scene();S.dist=o.dist||3.2;const c=[0,0.25,0],r=0.1;const kin=[];
@@ -1827,6 +1941,7 @@ const ORI={tegak:['↕','o-v','<b>Tegak</b>: searah atas–bawah layar, seperti 
 /* teks soal dibelah di posisi gambar stimulus (sesuai berkas Word guru) */
 window.qSplit=function(q){const t=String((q&&q.q)||''),ip=q&&q.img&&!q.s3d&&q.ip>=0&&q.ip<t.length?q.ip:-1;return ip<0?[t,'']:[t.slice(0,ip).trim(),t.slice(ip).trim()];};
 const ORI_ALL=['tegak','mendatar','lurus','xyz'];
+window.vivaMetaHtml=function(q){q=q||{};const e=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;');return (q.asp?'<span>'+e(q.asp)+'</span>':'')+(q.ind?'<span class="ind">'+e(q.ind)+'</span>':'')+(q.tp?'<span class="tp">'+e(q.tp)+'</span>':'');};
 window.vivaOriOf=function(q){q=q||{};const has3d=(typeof Q3D!=='undefined'&&Q3D.has?Q3D.has(q.scene):!!q.scene)||!!(q.m3d&&(q.m3d.data||q.m3d.html))||!!(q.s3d&&(q.img||q.stbl))||(q.om||[]).some(m=>m&&(m.m3d||m.d3));return has3d?ORI_ALL:[];};
 function oriBox(l){return l&&l.length?'<div class="ori-mini"><b>🧭 Keterangan arah</b><ul>'+l.map(k=>'<li><i class="'+ORI[k][1]+'">'+ORI[k][0]+'</i> '+ORI[k][2]+'</li>').join('')+'</ul>'+(l.some(k=>k!=='xyz')?'<small>Arah tegak dan mendatar dilihat dari layar pengamat. Jika model diputar, arah suatu struktur dapat berubah.</small>':'')+'</div>':'';}
 function ketBox(k){return k&&k.length?'<div class="ket"><b>📘 Keterangan istilah</b><ul>'+k.map(x=>'<li><b>'+x[0]+'</b>: '+x[1]+'</li>').join('')+'</ul></div>':'';}
@@ -1895,8 +2010,10 @@ const TES=(function(){
     if(!src&&u)src=store.get('tesBankCache',null);
     if(!src){const lb=await getBig('tesBank',null),c=store.get('tesCfg',{});src={bank:lb&&lb.length?lb:null,jumlah:+c.jumlah||0,mode:c.mode||'urut',tokenOn:!!(c.tokenOn!==false&&store.get('tokenCfg',null))};}
     let bank=src.bank&&src.bank.length?src.bank:[];if(!bank.length&&!src.bank){try{bank=await builtin();}catch(e){bank=[];}}BANK=prep(bank);BCFG={jumlah:src.jumlah,mode:src.mode,tokenOn:src.tokenOn};
-    const n=nSoal();document.querySelectorAll('.txN').forEach(e=>e.textContent=n);tokUI();}
-  const nSoal=()=>Math.min(BANK.length,BCFG.jumlah>0?BCFG.jumlah:BANK.length);
+    const n=nSoal('pretes');document.querySelectorAll('.txN').forEach(e=>e.textContent=n);tokUI();}
+  /* soal ber-field jenis hanya dipakai pada tes itu (pretes/postes); soal tanpa jenis dipakai pada keduanya */
+  const pool=j=>range(BANK.length).filter(i=>!BANK[i].jenis||!j||BANK[i].jenis===j);
+  const nSoal=j=>{const m=pool(j).length;return Math.min(m,BCFG.jumlah>0?BCFG.jumlah:m);};
   /* token: 5 huruf kapital, berganti setiap 5 menit (rumus sama dengan server) */
   function tokenFor(sec,w){let h=2166136261;const s=sec+':'+w;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}let t='';for(let k=0;k<5;k++){h^=h<<13;h>>>=0;h^=h>>>17;h^=h<<5;h>>>=0;t+=String.fromCharCode(65+h%26);}return t;}
   function verifyToken(raw){const t=String(raw||'').trim().toUpperCase();if(!/^[A-Z]{5}$/.test(t))return Promise.reject(new Error('Token terdiri atas 5 huruf kapital.'));
@@ -1914,8 +2031,10 @@ const TES=(function(){
       .catch(err=>{TOK={ok:false,at:0};m.textContent=err.message;LOG.add('Tes - token',{bagian:'Token',detail:'Token ditolak sebelum tes',hasil:'Salah'});});};
   $('txToken').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('txTokenBtn').click();}});
   const TOPICS=()=>[...new Set(Q.map(q=>q.t))];
+  /* peserta: identitas siswa, atau guru yang masuk dari Portal Guru (uji coba; hasil tidak dicatat) */
+  const who=()=>LOG.ident||(window.vivaGuru&&vivaGuru()?{nama:vivaGuru(),kelas:'Guru (uji coba)',nisn:'',tanggal:new Date().toISOString().slice(0,10),guru:1}:null);
   /* ---------- tampilan beranda tes ---------- */
-  function home(){loadQ().catch(()=>{});tokUI();const id=LOG.ident;$('txWho').innerHTML=id?'Peserta: <b>'+esc(id.nama)+'</b> · Kelas '+esc(id.kelas)+(id.nisn?' · NISN '+esc(/^\*/.test(id.nisn)?id.nisn:'******'+String(id.nisn).slice(-4)):'')+' · '+new Date(id.tanggal).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'';
+  function home(){loadQ().catch(()=>{});tokUI();const id=who();$('txWho').innerHTML=id&&id.guru?'Mode guru: <b>'+esc(id.nama)+'</b> · uji coba pretes/postes tanpa token. Hasil tidak dikirim dan tidak tercatat sebagai nilai siswa.':id?'Peserta: <b>'+esc(id.nama)+'</b> · Kelas '+esc(id.kelas)+(id.nisn?' · NISN '+esc(/^\*/.test(id.nisn)?id.nisn:'******'+String(id.nisn).slice(-4)):'')+' · '+new Date(id.tanggal).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'';
     const c=Object.assign({},DEF,store.get('tesCfg',{}));document.querySelectorAll('.txDur').forEach(e=>e.textContent=c.durasi);document.querySelectorAll('.txMax').forEach(e=>e.textContent=c.maxPel);
     const h=store.get('tesHasil',[]).filter(r=>id&&r.nama===id.nama&&r.kelas===id.kelas);
     $('txRiwayat').innerHTML=h.length?'<div class="tx-hist"><b>Riwayat tesmu di perangkat ini</b>'+h.map(r=>'<div><span>'+JN[r.jenis]+' · '+esc(r.selesai)+'</span><b>'+fmtN(r.nilai)+'</b></div>').join('')+'</div>':'';
@@ -1940,9 +2059,11 @@ const TES=(function(){
       .then(j=>{if(!j.ok)throw Object.assign(new Error(j.error||'Password salah'),{srv:1});if(j.jumlah!=null){BCFG.jumlah=+j.jumlah||0;BCFG.mode=j.mode||'urut';BCFG.tokenOn=!!j.tokenOn;}return{durasi:+j.durasi||75,maxPel:+j.maxPel||3,kkm:+j.kkm||75};})
       .catch(e=>{if(e.srv)throw e;return local();});}
   async function askPw(jenis){const m=$('txMsg');m.textContent='';
-    if(!LOG.ident){m.textContent=window.vivaGuru&&vivaGuru()?'Mode guru: pretes dan postes hanya dapat dikerjakan oleh siswa. Masuk lewat Portal Siswa untuk mencobanya.':'Isi identitas siswa terlebih dahulu.';return;}
+    const ID=who();if(!ID){m.textContent='Isi identitas siswa terlebih dahulu.';return;}
     try{await loadQ();}catch(e){m.textContent=e.message;return;}
     if(!BANK||!BANK.length){m.textContent='Soal pretes/postes belum disiapkan guru. Mintalah guru mengisi soal di Portal Guru › Kelola Tes.';return;}
+    if(ID.guru){if(store.get('tesSesi',null)){m.textContent='Masih ada tes yang belum selesai. Tekan tombol Lanjutkan di atas.';return;}
+      const c=Object.assign({},DEF,store.get('tesCfg',{}));ready(jenis,{durasi:+c.durasi||75,maxPel:+c.maxPel||3,kkm:+store.get('kkm',75)});return;}
     if(BCFG.tokenOn&&!(TOK.ok&&Date.now()-TOK.at<300000)){m.textContent='Masukkan token dari guru terlebih dahulu, lalu tekan Masukkan token.';$('txToken').focus();return;}
     if(!$('txSetuju').checked){m.textContent='Centang pernyataan kejujuran terlebih dahulu untuk memulai.';$('txSetuju').focus();return;}
     if(store.get('tesSesi',null)){m.textContent='Masih ada tes yang belum selesai. Tekan tombol Lanjutkan di atas.';return;}
@@ -1953,10 +2074,10 @@ const TES=(function(){
     try{const cfg=await verify(jenis,null,null);m.textContent='';ready(jenis,cfg);}catch(e){m.textContent=/token/i.test(e.message)?e.message:'Masukkan token dari guru terlebih dahulu, lalu tekan Masukkan token.';if(/token/i.test(e.message)){BCFG.tokenOn=true;tokUI();}}}
   document.querySelectorAll('[data-tes]').forEach(b=>b.addEventListener('click',()=>askPw(b.dataset.tes)));
   /* ---------- siap mulai ---------- */
-  function ready(jenis,cfg){const id=LOG.ident;const n=nSoal();let ix=range(BANK.length);ix=BCFG.mode==='acak'?shuffle(ix).slice(0,n).sort((a,b)=>a-b):ix.slice(0,n);
+  function ready(jenis,cfg){const id=who();const n=nSoal(jenis);let ix=pool(jenis);ix=BCFG.mode==='acak'?shuffle(ix).slice(0,n).sort((a,b)=>a-b):ix.slice(0,n);
     Q=ix.map(i=>BANK[i]);N=Q.length;
     S={qdata:Q,id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),jenis,nama:id.nama,kelas:id.kelas,nisn:id.nisn||'',tanggal:id.tanggal,durasi:cfg.durasi,maxPel:cfg.maxPel,kkm:cfg.kkm,
-       order:shuffle(range(N)),opt:Q.map(q=>q.fix?range(q.o.length):shuffle(range(q.o.length))),ans:Array(N).fill(null),ragu:Array(N).fill(false),cur:0,mulai:0,deadline:0,pel:0,log:[]};
+       order:shuffle(range(N)),opt:Q.map(q=>q.fix?range(q.o.length):shuffle(range(q.o.length))),ans:Array(N).fill(null),ragu:Array(N).fill(false),cur:0,mulai:0,deadline:0,pel:0,log:[],guru:id.guru?1:0};
     X.hidden=false;document.body.classList.add('tx-on');$('txQuiz').hidden=true;$('txReady').hidden=false;
     $('txXJenis').textContent=JN[jenis];$('txXNama').textContent=id.nama+' · '+id.kelas;$('txTimer').textContent=cfg.durasi+':00';$('txPel').textContent='Pelanggaran 0/'+cfg.maxPel;
     $('txReadyT').textContent=JN[jenis]+' siap dimulai';
@@ -1975,7 +2096,7 @@ const TES=(function(){
   const qsrc=q=>q.imgM&&matchMedia('(max-width:700px)').matches?q.imgM:q.img;
   window.vivaTesKit={ketBox:ketBox,oriBox:oriBox,Q3D:Q3D};
   function renderQ(){const qi=S.order[S.cur],q=Q[qi];
-    $('txQNo').textContent='Soal '+(S.cur+1)+' dari '+N;$('txQTag').textContent=q.t;{const sp=qSplit(q);$('txQText').textContent=sp[0];$('txQText').hidden=!sp[0];$('txQText2').textContent=sp[1];$('txQText2').hidden=!sp[1];}
+    $('txQNo').textContent='Soal '+(S.cur+1)+' dari '+N;$('txQTag').textContent=q.t;{const mh=vivaMetaHtml(q);$('txQMeta').innerHTML=mh;$('txQMeta').hidden=!mh;}{const sp=qSplit(q);$('txQText').textContent=sp[0];$('txQText').hidden=!sp[0];$('txQText2').textContent=sp[1];$('txQText2').hidden=!sp[1];}
     if(lastQi!==qi){lastQi=qi;$('txQExtra').innerHTML=ketBox(q.ket)+oriBox(vivaOriOf(q));const fg=$('txQFig');if(q.img&&/^data:image\//.test(q.img)&&!q.s3d){$('txQImg').src=q.img;$('txQImg').alt=q.ia||'Gambar referensi soal';$('txQCap').textContent=q.ia||'';fg.hidden=false;}else{fg.hidden=true;$('txQImg').removeAttribute('src');}$('txQ3d').innerHTML=VM.stim(q)+(Q3D.has(q.scene)?'<div class="q3d" data-scene="'+q.scene+'"'+(q.v0?' data-v0="'+q.v0+'"':'')+'></div>':'');Q3D.mountAll($('txQ3d'));VM.mountAll($('txQ3d'));}
     $('txOpts').innerHTML=S.opt[qi].map((oi,pos)=>'<button type="button" class="tx-opt" role="radio" aria-checked="'+(S.ans[qi]===oi)+'" data-o="'+oi+'"'+(VM.showText(q,oi)?'':' aria-label="'+L[pos]+'. '+esc(q.o[oi])+'"')+'><span class="k">'+L[pos]+'</span><span>'+(VM.showText(q,oi)?esc(q.o[oi]):'')+VM.optMedia(q,oi)+'</span></button>').join('');VM.mountAll($('txOpts'));
     $('txRagu').setAttribute('aria-pressed',String(S.ragu[qi]));$('txPrev').disabled=S.cur===0;$('txNext').textContent=S.cur===N-1?'Kumpulkan ›':'Berikutnya ›';
@@ -2027,9 +2148,11 @@ const TES=(function(){
     const nilai=Math.round(benar/N*1000)/10,kkm=S.kkm||75;
     const rec={id:S.id,jenis:S.jenis,nama:S.nama,kelas:S.kelas,tanggal:S.tanggal,benar,salah:N-benar-kosong,kosong,nilai,status:nilai>=kkm?'Tuntas':'Belum Tuntas',kkm,
       durasi:Math.round((Math.min(now,S.deadline)-S.mulai)/1000),pelanggaran:S.pel,catatan:S.log.join('; '),mulai:fmtDT(S.mulai),selesai:fmtDT(now),alasan,jawaban};
+    rec.guru=S.guru?1:0;if(!S.guru){
     LOG.add('Tes - '+JN[S.jenis],{bagian:JN[S.jenis],detail:alasan+' · '+S.pel+' pelanggaran',jawaban:jawaban.map((a,i)=>(i+1)+':'+(a||'-')).join(' '),hasil:benar+'/'+N+' benar · '+rec.status,nilai,durasi:rec.durasi,
       info:{jenis:S.jenis,qids:Q.map(q=>q.id),kunci:Q.map(q=>L[q.a]),jawaban,benar,salah:rec.salah,kosong,pelanggaran:S.pel,catatan:rec.catatan,mulai:rec.mulai,selesai:rec.selesai,alasan,kkm}});
     LOG.flush();const h=store.get('tesHasil',[]);h.push(Object.assign({},rec,{jawaban:undefined}));store.set('tesHasil',h.slice(-30));
+    }
     const order=S.order;store.set('tesSesi',null);try{localStorage.removeItem('emodul-pembelahan:tesSesi');}catch(e){}S=null;
     exitFS();X.hidden=true;document.body.classList.remove('tx-on','tx-active');$('txSetuju').checked=false;
     if(location.hash!=='#tes')location.hash='#tes';showResult(rec,order);}
@@ -2042,7 +2165,7 @@ const TES=(function(){
     const weak=TOPICS().map(t=>{const ix=range(N).filter(i=>Q[i].t===t);return{t,p:ix.filter(i=>rec.jawaban[i]===L[Q[i].a]).length/ix.length};}).filter(x=>x.p<.6).map(x=>x.t);
     $('txRMsg').textContent=p+(weak.length?' Subtopik yang perlu diulang: '+weak.join(', ')+'.':'');
     $('txRStats').innerHTML=[['Benar',rec.benar],['Salah',rec.salah],['Kosong',rec.kosong],['Durasi',fmtDur(rec.durasi)]].map(([a,b])=>'<div><b>'+b+'</b><span>'+a+'</span></div>').join('');
-    $('txRSend').textContent=api()?'Hasil dikirim ke Portal Guru.':'Hasil tersimpan di perangkat ini dan tercatat di Portal Guru.';
+    $('txRSend').textContent=rec.guru?'Uji coba guru: hasil tidak dikirim dan tidak tercatat di Portal Guru.':api()?'Hasil dikirim ke Portal Guru.':'Hasil tersimpan di perangkat ini dan tercatat di Portal Guru.';
     $('txHome').hidden=true;$('txRes').hidden=false;setChips();renderRev();scrollTo(0,0);}
   function renderRev(){const {rec,order,f}=RES;
     $('txRev').innerHTML=order.map((qi,pos)=>{const q=Q[qi],y=rec.jawaban[qi],ok=y===L[q.a];if(f==='x'&&ok||f==='b'&&!ok)return'';const yt=y?q.o[L.indexOf(y)]:null;
@@ -2053,10 +2176,15 @@ const TES=(function(){
   function setChips(){document.querySelectorAll('#txFilters [data-f]').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.f===RES.f)));}
   $('txFilters').onclick=e=>{const c=e.target.closest('[data-f]');if(!c)return;RES.f=c.dataset.f;setChips();renderRev();};
   $('txRHome').onclick=()=>{RES=null;$('txRes').hidden=true;$('txHome').hidden=false;home();scrollTo(0,0);};
-  return{home,prefetch:()=>loadQ().catch(()=>{}),get active(){return active;}};
+  return{home,coba:askPw,prefetch:()=>loadQ().catch(()=>{}),get active(){return active;}};
 })();
 
 window.TESmod=TES;if(location.hash==='#tes'){TES.home();TES.prefetch();}
+(function(){const QS=new URLSearchParams(location.search),c=QS.get('guru-coba');if(!c)return;
+  try{history.replaceState(null,'',location.pathname+location.hash);}catch(_){}
+  if(!(window.vivaGuru&&vivaGuru())){location.hash='#beranda';return;}
+  if(c==='kuis'){if(location.hash!=='#kuis')location.hash='#kuis';setTimeout(()=>{const b=$('kzMulai');if(b&&!$('kzStart').hidden)b.click();},400);return;}
+  if(c==='pretes'||c==='postes'){if(location.hash!=='#tes')location.hash='#tes';setTimeout(()=>TES.coba(c),400);}})();
 renderQuiz();
 
 setupMode('kromosom');showPage();
@@ -2196,7 +2324,7 @@ try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/clau
   document.documentElement.classList.add('pv-mode');let last='';const K=()=>window.vivaTesKit||{};
   function show(d){const q=d.q||{};g('tesExam').hidden=false;g('txReady').hidden=true;g('txQuiz').hidden=false;
     g('txXJenis').textContent='Pratinjau 8. Tes';g('txXNama').textContent=' · Soal '+d.no+' dari '+d.n;
-    g('txQNo').textContent='Soal '+d.no+' dari '+d.n;g('txQTag').textContent=q.t||'';{const sp=qSplit(q);g('txQText').textContent=sp[0]||(sp[1]?'':'(teks soal belum diisi)');g('txQText').hidden=!g('txQText').textContent;const t2=g('txQText2');if(t2){t2.textContent=sp[1];t2.hidden=!sp[1];}}
+    g('txQNo').textContent='Soal '+d.no+' dari '+d.n;g('txQTag').textContent=q.t||'';if(g('txQMeta')){const mh=vivaMetaHtml(q);g('txQMeta').innerHTML=mh;g('txQMeta').hidden=!mh;}{const sp=qSplit(q);g('txQText').textContent=sp[0]||(sp[1]?'':'(teks soal belum diisi)');g('txQText').hidden=!g('txQText').textContent;const t2=g('txQText2');if(t2){t2.textContent=sp[1];t2.hidden=!sp[1];}}
     const key=JSON.stringify([q.scene,q.v0,q.ket,q.ori,q.img,q.ia]);
     if(key!==last){last=key;g('txQExtra').innerHTML=K().ketBox(q.ket)+K().oriBox(vivaOriOf(q));const fg=g('txQFig');
       if(q.img&&/^data:image\//.test(q.img)&&!q.s3d){g('txQImg').src=q.img;g('txQImg').alt=q.ia||'Gambar referensi soal';g('txQCap').textContent=q.ia||'';fg.hidden=false;}else{fg.hidden=true;g('txQImg').removeAttribute('src');}

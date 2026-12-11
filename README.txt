@@ -17,7 +17,7 @@ DAFTAR ISI
   Bagian 11. Jadwal pemakaian di kelas (ringkas)
   Bagian 12. Pemecahan masalah
   Bagian 13. Mode Jaringan Lokal (Node.js): tes di daerah tanpa internet
-  Lampiran A. Kunci jawaban 30 soal bawaan
+  Lampiran A. Kunci jawaban 24 soal bawaan (12 pretes + 12 postes)
 
 
 BAGIAN 1. ISI FOLDER
@@ -29,8 +29,8 @@ BAGIAN 1. ISI FOLDER
   sim-meiosis.html           Simulasi 3D meiosis
   viva-viewer.js             Penampil berkas (PDF, slide, video, Word, Aktivitas 3D) untuk Portal Guru & E-Module
   viva-media.js              Media soal: stimulus & pilihan berupa gambar/tabel/diagram, dan model 3D dari gambar guru
-  kuis-soal.js               Bank 10 soal kuis bawaan (dapat diubah di Portal Guru > Kelola Kuis)
-  tes-soal.js                Bank 30 soal bawaan pretes/postes berbasis model 3D
+  kuis-soal.js               Bank 12 soal kuis bawaan bermodel 3D (dapat diubah di Portal Guru > Kelola Kuis)
+  tes-soal.js                Bank soal bawaan: 12 soal pretes + 12 soal postes (instrumen tes visual-spasial)
   lib/                       Pembaca PDF (pdf.js, lisensi Apache 2.0) untuk unggah soal
   server/Code.gs             Kode server Google Apps Script
   sw.js, manifest.webmanifest, logo*.png, .nojekyll   File pendukung aplikasi
@@ -206,8 +206,8 @@ kolom "Jumlah soal yang diujikan/dikerjakan". Selama kosong, siswa melihat pesan
     menampilkan 12 slot kosong bertanda "Belum diisi". Tekan ✏ (atau "＋ Tambah
     soal") untuk mengisi slot, lalu "💾 Simpan bank soal/kuis". Slot yang belum
     diisi tidak diujikan; siswa mendapat soal yang sudah terisi saja.
-  - "⬆ Unggah soal (Word/Excel/PDF)", atau "↺ Isi dengan soal bawaan" (30 soal tes /
-    10 soal kuis bawaan E-Module).
+  - "⬆ Unggah soal (Word/Excel/PDF)", atau "↺ Isi dengan soal bawaan" (24 soal tes: 12 pretes + 12 postes /
+    12 soal kuis bawaan E-Module).
   - "Kosongkan daftar soal" (Bank Soal Tes) menghapus seluruh soal di tabel setelah
     konfirmasi; bila jumlah soal yang diujikan sudah diatur, tersisa slot kosong
     sejumlah itu. Perubahan berlaku bagi siswa setelah "💾 Simpan bank soal" (ada
@@ -328,7 +328,8 @@ Portal Guru > tab "Kelola Tes" > kotak "📚 Bank soal".
      memakai huruf standar, sehingga beberapa simbol khusus diganti (★ → *,
      ↻ → (putar), ✂ → (gunting), − → -). Gambar soal ikut tampil di Word dan
      PDF, tetapi perlu ditambahkan ulang lewat ✏ bila berkas diunggah kembali.
-  D. Menekan "↺ Kembalikan soal bawaan" mengembalikan bank ke 30 soal bawaan.
+  D. Menekan "↺ Isi dengan soal bawaan" mengembalikan bank ke 24 soal bawaan
+     (12 pretes + 12 postes).
   E. WAJIB tekan "💾 Simpan bank soal" agar perubahan berlaku bagi siswa.
 
   Catatan:
@@ -587,7 +588,7 @@ BAGIAN 9. ALUR SISWA
      Salah = ✗ + garis putus-putus, Dipilih = ● + garis tebal), dan tanpa warna
      mencolok agar nyaman bagi siswa buta warna, low vision, maupun yang peka
      terhadap rangsangan visual.
-  C. Kuis (7. Kuis): tekan "Mulai Kuis", kerjakan 10 soal bermodel 3D, tekan
+  C. Kuis (7. Kuis): tekan "Mulai Kuis", kerjakan 12 soal bermodel 3D, tekan
      "Periksa Jawaban". Waktu pengerjaan tampil di bagian atas halaman (tetap
      terlihat saat menggulir) dan di bagian bawah, di samping tombol Periksa
      Jawaban. "Ulangi Kuis" atau "Keluar" mengembalikan waktu ke nol.
@@ -750,50 +751,93 @@ BAGIAN 13. MODE JARINGAN LOKAL (NODE.JS): TES DI DAERAH TANPA INTERNET
        dengan Wi-Fi/hotspot; alamat lain ditampilkan di baris "Jaringan lain".
 
 
-LAMPIRAN A. KUNCI JAWABAN PRETES DAN POSTES (30 SOAL)
-----------------------------------------------------
-Pretes dan postes memakai soal yang sama. Setiap soal memuat model 3D yang dapat diputar,
-diperbesar, dan diperkecil. Huruf di bawah adalah kunci menurut urutan pilihan pada bank soal
-(tes-soal.js). Saat tes berlangsung, urutan soal dan pilihan diacak untuk setiap siswa, tetapi
-penilaian dan Portal Guru selalu memakai kunci ini.
+LAMPIRAN A. KUNCI JAWABAN PRETES DAN POSTES (12 + 12 SOAL)
+----------------------------------------------------------
+Sumber: Instrumen Tes Kemampuan Visual-Spasial (lembar validasi ahli, 12 butir, C4–C5).
+Pretes dan postes memakai soal paralel yang berbeda dengan kisi-kisi yang sama. Di bank soal,
+setiap soal diberi tanda "Pretes" atau "Postes" (kolom Nomor Soal) dan hanya muncul pada tes
+tersebut; soal tanpa tanda dipakai pada keduanya. Urutan soal diacak untuk setiap siswa. Urutan
+pilihan juga diacak, kecuali soal yang pilihannya merujuk label gambar (no. 3, 7, 12).
+Huruf di bawah adalah kunci menurut urutan pilihan pada bank soal (tes-soal.js).
 
-  No  Kunci  Subtopik               Jawaban benar
-   1   C     Orientasi ruang 3D     K3 saja, kamera yang segaris sumbu spindel
-   2   B     Orientasi ruang 3D     dua kelompok kromatid di kiri dan kanan, spindel memanjang di tengah
-   3   B     Orientasi ruang 3D     kurang tepat, sebab sel P dapat berupa metafase yang dilihat dari arah kutub
-   4   A     Meiosis                tiap homolog tetap menghadap kutub semula; hanya letak tampaknya berubah
-   5   E     Mitosis & sitokinesis  benar untuk sel hewan, salah untuk sel tumbuhan yang lempengnya melebar
-   6   D     Orientasi ruang 3D     lengan panjang ke kiri; segmen biru di ujung kromatid yang di atas
-   7   E     Orientasi ruang 3D     P di bawah; kromosom bertanda di kiri
-   8   A     Orientasi ruang 3D     kedua kutub bertumpuk segaris pandang; kromosom tampak melingkar (roset)
-   9   A     Meiosis                biru di kiri, merah di kanan; lengan panjang di atas; tukar tetap di dalam
-  10   C     Orientasi ruang 3D     siswa B benar; Gambar 2 setara Gambar 1 yang dibalik dalam 3D
-  11   A     Mitosis & sitokinesis  prometafase; selubung inti (1) terurai, kinetokor mulai ditangkap
-  12   B     Mitosis & sitokinesis  garis miring 45° berlawanan arah sumbu, tepat di tengah P–Q
-  13   E     Meiosis                X metafase mitosis dan Y metafase I, dilihat dari letak sentromernya
-  14   C     Kesalahan pembelahan   salah; satu sel anak 2n + 1 (5) dan sel lainnya 2n − 1 (3)
-  15   A     Spindel & kinetokor    I saja, sebab kedua kinetokor terhubung ke kutub berlawanan
-  16   E     Mitosis & sitokinesis  V, J, I
-  17   D     Mitosis & sitokinesis  tiap sel: panjang merah, panjang biru, pendek merah, pendek biru
-  18   B     Meiosis                merah utuh, biru utuh, merah berujung biru, biru berujung merah
-  19   E     Meiosis                dua sel tak identik; hanya satu sel mendapat kromatid bersegmen biru
-  20   D     Mitosis & sitokinesis  model salah; yang tampak adalah ciri anafase I, bukan anafase mitosis
-  21   B     Spindel & kinetokor    X astral, Y kinetokor, Z polar
-  22   E     Spindel & kinetokor    terbentuk spindel monopolar; kromosom radial dan kromatid gagal berpisah
-  23   A     Spindel & kinetokor    d1 bertambah karena kutub menjauh, d2 berkurang karena kromatid mendekati kutub
-  24   D     Spindel & kinetokor    salah; spindel anastral tetap terbentuk dan memisahkan kromatid
-  25   C     Spindel & kinetokor    R bergeser ke arah Q karena tarikan ke Q tidak lagi diimbangi
-  26   D     Mitosis & sitokinesis  II – V – I – IV – III
-  27   D     Mitosis & sitokinesis  metafase: sentromer di ekuator; anafase: sentromer memimpin ke kutub
-  28   B     Meiosis                AB dan ab; setelah dibalik menjadi Ab dan aB
-  29   C     Orientasi ruang 3D     salah; agar berhadapan dengan P, Q harus berada pada sisi 6
-  30   C     Meiosis                panel 3 salah; yang seharusnya berpisah adalah homolog
+PRETES
+  No  Kunci  Aspek                  Jawaban benar
+   1   E     Orientasi Spasial      dua kelompok kromatid di kiri dan kanan, spindel memanjang di tengah
+   2   E     Orientasi Spasial      K3 saja, bidang pandang yang segaris sumbu spindel.
+   3   B     Rotasi Mental          A dan E.
+   4   C     Rotasi Mental          salah; setelah diputar A memang tampak di bawah, tetapi A tetap satu k
+   5   E     Persepsi Spasial       proses pembelahan sel berpotensi terhenti karena kedua homolog pada bi
+   6   D     Persepsi Spasial       kromatid kiri berpindah 9 µm ke kiri, jaraknya ke kutub P berkurang 7 
+   7   C     Visualisasi Spasial    gambar pilihan C
+   8   C     Visualisasi Spasial    anafase dengan sumbu spindel sejajar arah kiri–kanan (sumbu x)
+   9   B     Hubungan Spasial       kinetokor (3) menghadap kutub P, sedangkan kinetokor kromatid saudaran
+  10   C     Hubungan Spasial       kurang tepat karena spindel hanya dihasilkan pada salah satu kutub saj
+  11   B     Transformasi Spasial   Hasil simulasi 1: AB dan ab; Hasil simulasi 2: Ab dan aB
+  12   A     Transformasi Spasial   gambar pilihan A
+Ringkas: 1E 2E 3B 4C 5E 6D 7C 8C 9B 10C 11B 12A
 
-Ringkas: 1C 2B 3B 4A 5E 6D 7E 8A 9A 10C 11A 12B 13E 14C 15A 16E 17D 18B 19E 20D
-         21B 22E 23A 24D 25C 26D 27D 28B 29C 30C
+POSTES
+  No  Kunci  Aspek                  Jawaban benar
+   1   B     Orientasi Spasial      kromatid membentuk lingkaran di tengah, kedua kutub tampak bertumpuk
+   2   C     Orientasi Spasial      K1 dan K3, bidang pandang yang tegak lurus sumbu spindel.
+   3   D     Rotasi Mental          E dan B.
+   4   B     Rotasi Mental          salah; setelah diputar 90° searah jarum jam, D dan E tetap menghadap k
+   5   B     Persepsi Spasial       proses pembelahan sel berpotensi terhenti karena kedua homolog pada bi
+   6   C     Persepsi Spasial       kromatid kanan berpindah 9 µm ke kanan, jaraknya ke kutub Q berkurang 
+   7   D     Visualisasi Spasial    gambar pilihan D
+   8   D     Visualisasi Spasial    anafase dengan sumbu spindel sejajar arah atas–bawah (sumbu y)
+   9   B     Hubungan Spasial       mikrotubulus (2) melekat pada kinetokor kromatid (4) dan menghubungkan
+  10   C     Hubungan Spasial       salah, karena sentrosom tidak memisah sehingga kedua kromatid saudara 
+  11   A     Transformasi Spasial   Hasil simulasi 1: De dan dE; Hasil simulasi 2: DE dan de
+  12   C     Transformasi Spasial   gambar pilihan C
+Ringkas: 1B 2C 3D 4B 5B 6C 7D 8D 9B 10C 11A 12C
+
+Catatan penyesuaian dari naskah Word:
+  - Pretes no. 11: kunci di naskah tertulis C (Aa dan Bb), tetapi meiosis I memisahkan
+    kromosom homolog sehingga A dan a tidak mungkin berada dalam satu sel. Berdasarkan
+    gambar (A dan B menghadap kutub atas), jawaban yang benar adalah B
+    (simulasi 1: AB dan ab; simulasi 2: Ab dan aB). Kunci di bank soal memakai B.
+  - Pretes no. 3: naskah menyebut "penanda biru", sedangkan gambar memakai penanda merah;
+    teks soal disesuaikan menjadi "penanda merah".
+  - Salah ketik diperbaiki: "Bagaianakah" menjadi "Bagaimanakah" (pretes 11) dan
+    "sentrome" menjadi "sentromer" (postes 9, pilihan E).
+
+
+KUIS (12 SOAL) · sumber: Soal Kuis Kemampuan Visual-Spasial
+  No  Kunci  Aspek                  Model 3D
+   1   D     Orientasi Spasial      vk1
+   2   E     Orientasi Spasial      s1
+   3   E     Rotasi Mental          vk3
+   4   E     Rotasi Mental          vk4
+   5   B     Persepsi Spasial       vk5
+   6   D     Persepsi Spasial       vk6
+   7   B     Visualisasi Spasial    vk7
+   8   B     Visualisasi Spasial    vk8
+   9   D     Hubungan Spasial       vk9
+  10   D     Hubungan Spasial       s22
+  11   E     Transformasi Spasial   vk11
+  12   E     Transformasi Spasial   vk12
+Ringkas: 1D 2E 3E 4E 5B 6D 7B 8B 9D 10D 11E 12E
+Catatan kuis: no. 6 di naskah menyebut "t = 5 menit", padahal gambar dan keterangan posisinya
+t = 3 menit; teks soal disesuaikan menjadi t = 3 menit. Indikator soal no. 11 di naskah
+(tentang skala pemadatan DNA) tidak sesuai dengan butirnya; diganti dengan indikator kisi-kisi
+no. 11 (orientasi bivalen hasil rotasi dan kombinasi gen).
+
+MODEL 3D BAWAAN SOAL (kuis, pretes, postes)
+  Setiap soal bawaan memuat model 3D yang dapat diputar (seret, ↻/↺ 90°, ⇆/⇅ 180°, ＋/－,
+  Depan/Samping/Atas, Atur ulang) di bawah gambar stimulusnya. Kode model (vp = pretes,
+  vk = kuis, vo = postes; s1, s2, s22 = model lama) tampil di kolom "Model 3D" tabel bank soal
+  dan dapat dipilih ulang di Edit soal › Model 3D › "Model 3D bawaan E-Module". Tombol
+  "▶ Coba simulasi 3D" di tabel bank soal membuka pratinjau soal lengkap dengan model 3D-nya.
+  Postes no. 1 memakai model HTML S1postes.html.
 
 
 PEMBARUAN PENYEDERHANAAN (Desember 2026)
+  - Portal Guru › "Coba sebagai siswa": tombol Kuis, Pretes, dan Postes membuka
+    kuis atau tes di E-Module langsung, tanpa Portal Siswa. Pretes/postes guru tidak
+    memerlukan token atau password tes, tampil sama seperti siswa (layar penuh,
+    pengawasan, nilai, dan pembahasan), tetapi hasilnya tidak dikirim dan tidak
+    tercatat sebagai nilai siswa. Kembali dengan tombol "← Kembali ke Portal Guru".
   - Pendahuluan kini 4 bagian: A. Identitas, Deskripsi, dan Karakteristik;
     B. Petunjuk Penggunaan E-Module dan Simulasi 3D; C. Capaian, Tujuan, dan
     Indikator Pembelajaran; D. Alur Tujuan Pembelajaran. Isi tidak berubah.
